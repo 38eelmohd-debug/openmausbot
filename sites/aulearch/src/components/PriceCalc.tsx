@@ -113,7 +113,6 @@ export default function PriceCalc() {
   );
   const root = useRef<HTMLElement>(null);
 
-
   const result = useMemo(() => {
     const base = estimate({
       area,
@@ -499,10 +498,16 @@ export default function PriceCalc() {
                     نفس الأساسية، ومعها متابعة رخصة البناء حتى تستلمها
                   </small>
                   <span className="tabular" dir="ltr">
+                    {result.launch && result.full > result.integrated ? (
+                      <s className="was">{fmt(result.full)}</s>
+                    ) : null}{" "}
                     {fmt(result.integrated)}
                   </span>
                 </button>
               </div>
+              {result.launch ? (
+                <p className="muted launch">{pricing.launch.label}</p>
+              ) : null}
               <p className="total">
                 <span className="tabular" dir="ltr">
                   {fmt(result.total)}

@@ -1,25 +1,46 @@
 /**
- * Public price inputs for the calculator, copied from the Sheet
- * "AuleArch — الموقع والتسعير" (Settings and Rates tabs) on 12 Dec 2026.
- * A pricing study is under way: swap the numbers here and nothing else changes.
- * minBasic and minIntegrated are the floors the old Apps Script derived from
- * supplier costs at the minimum margin; only the resulting public floors live here.
+ * Public price inputs for the calculator. Pricing model v4, approved by Aqeel
+ * on 13 Dec 2026 as the initial model (/mnt/project-files/aulearch-pricing/
+ * pricing-config-v4.json). Prices carry no tax line: nothing about tax is
+ * shown on the site. Change numbers here only; the calculator reads them all.
+ *
+ * Area (مسطح) = land × coverage (by land band) × floors factor.
+ * Integrated = max(min, base + tiered rate × area) × style × shape × level
+ *   × units × launch, floored at min again, rounded to 50.
+ * Basic = max(basicMin, integrated before launch − basicDeduction).
  */
 export const pricing = {
-  rates: [
-    { to: 500, rate: 21.8, coverage: 0.7 },
-    { to: 600, rate: 21.3, coverage: 0.685 },
-    { to: 700, rate: 20.7, coverage: 0.66 },
-    { to: 800, rate: 20.2, coverage: 0.635 },
-    { to: 900, rate: 19.6, coverage: 0.61 },
-    { to: 1000, rate: 19, coverage: 0.585 },
-    { to: 1100, rate: 18.5, coverage: 0.56 },
-    { to: 1200, rate: 17.9, coverage: 0.535 },
-    { to: 1300, rate: 17.4, coverage: 0.51 },
-    { to: 1400, rate: 16.8, coverage: 0.485 },
-    { to: 1500, rate: 16.2, coverage: 0.46 },
-    { to: Infinity, rate: 15.7, coverage: 0.445 },
+  coverage: [
+    { to: 500, coverage: 0.7 },
+    { to: 600, coverage: 0.685 },
+    { to: 700, coverage: 0.66 },
+    { to: 800, coverage: 0.635 },
+    { to: 900, coverage: 0.61 },
+    { to: 1000, coverage: 0.585 },
+    { to: 1100, coverage: 0.56 },
+    { to: 1200, coverage: 0.535 },
+    { to: 1300, coverage: 0.51 },
+    { to: 1400, coverage: 0.485 },
+    { to: 1500, coverage: 0.46 },
+    { to: Infinity, coverage: 0.445 },
   ],
+  baseFee: 9000,
+  minPrice: 21000,
+  tiers: [
+    { upTo: 1000, rate: 18 },
+    { upTo: 2000, rate: 12 },
+    { upTo: Infinity, rate: 8 },
+  ],
+  basicDeduction: 4500,
+  basicMin: 16500,
+  launch: {
+    factor: 0.9,
+    // Ends after the first 5 signed contracts or on `until`, whichever comes
+    // first: set active to false then (the page is prerendered, so no clock).
+    active: true,
+    until: "2027-03-31",
+    label: "سعر الإطلاق: خصم 10% لأول 5 عقود أو حتى 31 مارس 2027",
+  },
   floors: { "1.5": 1.5, "2": 2, "2.5": 2.5, "3": 3, "3.5": 3.5 } as Record<
     string,
     number
@@ -31,14 +52,12 @@ export const pricing = {
   >,
   level: { flat: 1, slope: 1.05, steep: 1.1 } as Record<string, number>,
   unitStep: 0.05,
-  basicFactor: 0.8,
-  interiorRate: 45,
+  interiorRate: 55,
   interiorShare: 0.5,
   range: 0.07,
   roundTo: 50,
-  minBasic: 11700,
-  minIntegrated: 20750,
   conceptPct: 0.02,
+  conceptMin: 420,
   payments: [
     { pct: 0.25, label: "بعد توقيع العقد" },
     { pct: 0.2, label: "بعد استلام التصميم المبدئي كاملاً" },
@@ -62,24 +81,37 @@ const round = (x: number, m: number) => Math.round(x / m) * m;
 
 export function estimate(q: Quote) {
   const p = pricing;
-  const r = p.rates.find((x) => q.area <= x.to) ?? p.rates[p.rates.length - 1];
-  const gfa = q.area * r.coverage * (p.floors[q.floors] ?? 2.5);
+  const band =
+    p.coverage.find((x) => q.area <= x.to) ?? p.coverage[p.coverage.length - 1];
+  const gfa = q.area * band.coverage * (p.floors[q.floors] ?? 2.5);
+  let fee = p.baseFee;
+  let from = 0;
+  for (const t of p.tiers) {
+    if (gfa <= from) break;
+    fee += (Math.min(gfa, t.upTo) - from) * t.rate;
+    from = t.upTo;
+  }
   const mult =
     (p.style[q.style] ?? 1) *
     (p.shape[q.shape] ?? 1) *
     (p.level[q.level] ?? 1) *
     (1 + (q.units - 1) * p.unitStep);
-  const value = gfa * r.rate * mult;
+  const value = Math.max(p.minPrice, fee) * mult;
+  const launch = p.launch.active;
   const interior = round(q.interiorArea * p.interiorRate, p.roundTo);
+  const full = round(value, p.roundTo) + interior;
   const integrated =
-    round(Math.max(value, p.minIntegrated), p.roundTo) + interior;
+    round(
+      Math.max(p.minPrice, value * (launch ? p.launch.factor : 1)),
+      p.roundTo,
+    ) + interior;
   const basic =
-    round(Math.max(value * p.basicFactor, p.minBasic), p.roundTo) + interior;
-  return { gfa, basic, integrated, interior };
+    round(Math.max(p.basicMin, value - p.basicDeduction), p.roundTo) + interior;
+  return { gfa, basic, integrated, full, interior, launch };
 }
 
 export const conceptFee = (total: number) =>
-  round(total * pricing.conceptPct, 10);
+  Math.max(pricing.conceptMin, round(total * pricing.conceptPct, 10));
 export const priceRange = (total: number) => [
   round(total * (1 - pricing.range), 50),
   round(total * (1 + pricing.range), 50),

@@ -1397,6 +1397,15 @@ img {
   }
 }
 
+.pkg .was {
+  opacity: 0.55;
+  font-size: 0.8em;
+  margin-inline-end: 0.35em;
+}
+.calc-result .launch {
+  margin-bottom: 0.25rem;
+}
+
 /* Latest posts */
 .latest {
   background: var(--color-sand);
