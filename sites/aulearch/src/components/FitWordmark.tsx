@@ -13,8 +13,12 @@ export default function FitWordmark({ text }: { text: string }) {
     const fit = () => {
       node.style.fontSize = `${PROBE}px`;
       const cs = getComputedStyle(parent);
-      const available = parent.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      if (node.offsetWidth > 0) node.style.fontSize = `${(PROBE * available) / node.offsetWidth}px`;
+      const available =
+        parent.clientWidth -
+        parseFloat(cs.paddingLeft) -
+        parseFloat(cs.paddingRight);
+      if (node.offsetWidth > 0)
+        node.style.fontSize = `${(PROBE * available) / node.offsetWidth}px`;
     };
     fit();
     document.fonts?.ready.then(fit);

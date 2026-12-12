@@ -223,5 +223,25 @@ export const latest: {
     tiktok: "افتح الفيديو في تيك توك",
     x: "افتح التغريدة في إكس",
   },
-  posts: [],
+  posts: [
+    { platform: "instagram", url: "https://www.instagram.com/reel/DgnEpKYpEyZ/" },
+    { platform: "tiktok", url: "https://www.tiktok.com/@aule_arch/video/7716198296431299860" },
+  ],
+};
+
+export const ticker = [
+  "الدمام",
+  "الظهران",
+  "الخفجي",
+  "مودرن",
+  "نيوكلاسيك",
+  "فناء داخلي",
+  "حتى 20 اجتماع أونلاين",
+  "مخططات تنفيذية خلال 45 يوم عمل",
+  "من الفكرة إلى الرخصة",
+];
+
+export const dock = {
+  whatsapp: "ابدأ على الواتساب",
+  book: "احجز اجتماع أونلاين",
 };

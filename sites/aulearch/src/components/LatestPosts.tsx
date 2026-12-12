@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import SocialIcon from "@/components/SocialIcon";
+import SplitTitle from "@/components/SplitTitle";
 import { brand, latest, type Platform } from "@/content";
 
 const ROTATE_MS = 12000;
@@ -98,7 +99,7 @@ export default function LatestPosts() {
         <div data-reveal>
           <p className="eyebrow">{latest.eyebrow}</p>
           <h2 id="latest-title" className="section-title">
-            {latest.title}
+            <SplitTitle text={latest.title} />
           </h2>
           <p className="lead">{post ? latest.text : latest.emptyText}</p>
           {post ? (

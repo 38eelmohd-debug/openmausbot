@@ -5,6 +5,9 @@ import {
   MagneticButtons,
 } from "@/components/FooterLive";
 import HeroStage from "@/components/HeroStage";
+import MobileDock from "@/components/MobileDock";
+import SplitTitle from "@/components/SplitTitle";
+import Ticker from "@/components/Ticker";
 import LatestPosts from "@/components/LatestPosts";
 import ProcessPath from "@/components/ProcessPath";
 import ScrollRoot from "@/components/ScrollRoot";
@@ -47,7 +50,7 @@ export default function Home() {
             </div>
             <div>
               <h2 className="section-title" data-reveal>
-                {story.title}
+                <SplitTitle text={story.title} />
               </h2>
               <p className="lead" data-reveal>
                 {story.body}
@@ -83,6 +86,8 @@ export default function Home() {
           </div>
         </section>
 
+        <Ticker />
+
         <WorkReel />
 
         <ProcessPath />
@@ -99,7 +104,9 @@ export default function Home() {
             </div>
             <div>
               <p className="eyebrow">{offer.eyebrow}</p>
-              <h2 className="section-title">{offer.title}</h2>
+              <h2 className="section-title">
+                <SplitTitle text={offer.title} />
+              </h2>
               <p className="lead">{offer.text}</p>
               <a
                 className="btn btn-primary"
@@ -118,7 +125,9 @@ export default function Home() {
           <div className="wrap faq-grid">
             <div data-reveal>
               <p className="eyebrow">{faq.eyebrow}</p>
-              <h2 className="section-title">{faq.title}</h2>
+              <h2 className="section-title">
+                <SplitTitle text={faq.title} />
+              </h2>
             </div>
             <div>
               {faq.items.map((item) => (
@@ -137,7 +146,9 @@ export default function Home() {
           <div className="cta-band" data-reveal>
             <div className="cta-copy">
               <p className="eyebrow eyebrow-light">{closing.eyebrow}</p>
-              <h2 className="closing-title">{closing.title}</h2>
+              <h2 className="closing-title">
+                <SplitTitle text={closing.title} />
+              </h2>
               <p className="closing-text">{closing.text}</p>
               <div className="actions">
                 <a
@@ -258,6 +269,7 @@ export default function Home() {
         </div>
       </footer>
       <MagneticButtons />
+      <MobileDock />
     </>
   );
 }

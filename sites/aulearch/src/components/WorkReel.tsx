@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { projects, work } from "@/content";
 import { clamp, drive, range } from "@/lib/scroll";
 
-const frames = projects.flatMap((project) => project.frames.map((frame) => ({ ...frame, project })));
+const frames = projects.flatMap((project) =>
+  project.frames.map((frame) => ({ ...frame, project })),
+);
 const pad = (n: number) => String(n).padStart(2, "0");
 // The reel runs right to left: the focus line sits left of centre, mirroring an LTR reel.
 const FOCUS = 0.4;
@@ -39,7 +41,8 @@ export default function WorkReel() {
         const a = clamp(Math.abs(off) * 1.5);
         cards[i].style.opacity = String(1 - a * 0.5);
         cards[i].style.transform = `scale(${1 - a * 0.06})`;
-        imgs[i].style.transform = `translate3d(${off * -50}px, 0, 0) scale(1.12)`;
+        imgs[i].style.transform =
+          `translate3d(${off * -50}px, 0, 0) scale(1.12)`;
         if (Math.abs(off) < best) {
           best = Math.abs(off);
           nearest = i;
@@ -88,11 +91,20 @@ export default function WorkReel() {
         </div>
         <ol ref={track} className="reel-track">
           {frames.map((frame, i) => (
-            <li key={frame.src} className="reel-card" style={{ "--ar": `${frame.w} / ${frame.h}` } as React.CSSProperties}>
+            <li
+              key={frame.src}
+              className="reel-card"
+              style={
+                { "--ar": `${frame.w} / ${frame.h}` } as React.CSSProperties
+              }
+            >
               <figure>
                 <div className="reel-frame">
                   <picture>
-                    <source media="(max-width: 767px)" srcSet={`${frame.src}-800.webp`} />
+                    <source
+                      media="(max-width: 767px)"
+                      srcSet={`${frame.src}-800.webp`}
+                    />
                     <img
                       src={`${frame.src}-1600.webp`}
                       alt={frame.alt}
@@ -105,7 +117,8 @@ export default function WorkReel() {
                   <span className="tag">{work.tag}</span>
                 </div>
                 <figcaption>
-                  <span dir="ltr">{frame.project.code}</span> · {frame.project.place}
+                  <span dir="ltr">{frame.project.code}</span> ·{" "}
+                  {frame.project.place}
                 </figcaption>
               </figure>
             </li>

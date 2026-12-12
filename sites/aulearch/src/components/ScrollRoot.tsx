@@ -9,7 +9,9 @@ export default function ScrollRoot() {
     const stop = startScroll();
     const stopReveals = watchReveals(document.body);
     const onClick = (ev: MouseEvent) => {
-      const a = (ev.target as HTMLElement).closest?.<HTMLAnchorElement>('a[href^="#"]');
+      const a = (ev.target as HTMLElement).closest?.<HTMLAnchorElement>(
+        'a[href^="#"]',
+      );
       const hash = a?.getAttribute("href");
       if (!hash || hash === "#") return;
       ev.preventDefault();

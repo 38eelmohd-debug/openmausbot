@@ -32,10 +32,19 @@ export function KhobarClock({ label }: { label: string }) {
 
 export function BackToTop({ label }: { label: string }) {
   return (
-    <button type="button" className="to-top" onClick={() => scrollToTarget("#top")}>
+    <button
+      type="button"
+      className="to-top"
+      onClick={() => scrollToTarget("#top")}
+    >
       <span>{label}</span>
       <svg viewBox="0 0 16 16" aria-hidden="true">
-        <path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        <path
+          d="M8 13V3M3.5 7.5 8 3l4.5 4.5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+        />
       </svg>
     </button>
   );
@@ -43,10 +52,14 @@ export function BackToTop({ label }: { label: string }) {
 
 export function MagneticButtons() {
   useEffect(() => {
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const fine = window.matchMedia(
+      "(hover: hover) and (pointer: fine)",
+    ).matches;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!fine || still) return;
-    const items = [...document.querySelectorAll<HTMLElement>("[data-magnetic]")].map((el) => ({
+    const items = [
+      ...document.querySelectorAll<HTMLElement>("[data-magnetic]"),
+    ].map((el) => ({
       el,
       tx: 0,
       ty: 0,
@@ -67,7 +80,12 @@ export function MagneticButtons() {
       for (const it of items) {
         it.x += (it.tx - it.x) * 0.18;
         it.y += (it.ty - it.y) * 0.18;
-        if (Math.abs(it.x) < 0.05 && Math.abs(it.y) < 0.05 && it.tx === 0 && it.ty === 0) {
+        if (
+          Math.abs(it.x) < 0.05 &&
+          Math.abs(it.y) < 0.05 &&
+          it.tx === 0 &&
+          it.ty === 0
+        ) {
           if (it.el.style.translate) it.el.style.translate = "";
           continue;
         }
