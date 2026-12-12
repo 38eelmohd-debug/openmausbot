@@ -5,6 +5,7 @@ import {
   MagneticButtons,
 } from "@/components/FooterLive";
 import HeroStage from "@/components/HeroStage";
+import LatestPosts from "@/components/LatestPosts";
 import ProcessPath from "@/components/ProcessPath";
 import ScrollRoot from "@/components/ScrollRoot";
 import SiteNav from "@/components/SiteNav";
@@ -85,6 +86,8 @@ export default function Home() {
         <WorkReel />
 
         <ProcessPath />
+
+        <LatestPosts />
 
         <section className="section offer">
           <div className="wrap offer-card" data-reveal>

@@ -938,6 +938,204 @@ img {
   }
 }
 
+/* Latest posts */
+.latest {
+  background: var(--color-sand);
+}
+.latest-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+}
+.latest-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 30px;
+}
+.latest-btn {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--color-line);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition:
+    border-color 200ms var(--ease-out),
+    scale 160ms var(--ease-out);
+}
+.latest-btn:hover {
+  border-color: var(--color-ink);
+}
+.latest-btn:active {
+  scale: 0.94;
+}
+.latest-btn svg {
+  width: 16px;
+  height: 16px;
+}
+.latest-dots {
+  list-style: none;
+  display: flex;
+  gap: 6px;
+}
+.latest-dots button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  background: none;
+  color: var(--color-ink-2);
+  opacity: 0.5;
+  cursor: pointer;
+  transition:
+    opacity 200ms var(--ease-out),
+    background-color 200ms var(--ease-out);
+}
+.latest-dots button[aria-current] {
+  opacity: 1;
+  background: var(--color-paper);
+}
+.latest-dots .social-icon {
+  width: 18px;
+  height: 18px;
+  color: currentColor;
+}
+.latest-frame {
+  position: relative;
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  padding: 18px;
+  overflow: hidden;
+}
+.latest-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: var(--color-ink-2);
+  margin-bottom: 14px;
+}
+.latest-platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.latest-platform .social-icon {
+  color: var(--color-clay);
+}
+.latest-timer {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--color-clay);
+  transform-origin: right center;
+  animation: latest-timer var(--ms) linear both;
+}
+.latest-timer.is-paused {
+  animation-play-state: paused;
+  opacity: 0.35;
+}
+@keyframes latest-timer {
+  from {
+    transform: scaleX(0);
+  }
+}
+.latest-embed {
+  display: flex;
+  justify-content: center;
+  min-height: 460px;
+  animation: latest-in 600ms var(--ease-out);
+}
+.latest-embed > * {
+  margin: 0 auto !important;
+  max-width: 100% !important;
+}
+@keyframes latest-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+}
+.latest-open {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--color-clay-2);
+}
+.latest-accounts {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.latest-accounts a {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding: 22px;
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  transition:
+    border-color 200ms var(--ease-out),
+    transform 300ms var(--ease-out);
+}
+.latest-accounts a:hover {
+  border-color: var(--color-ink);
+  transform: translateY(-3px);
+}
+.latest-accounts .social-icon {
+  width: 26px;
+  height: 26px;
+  color: var(--color-clay);
+  margin-bottom: 10px;
+}
+.latest-accounts small {
+  color: var(--color-ink-2);
+  font-size: 14px;
+}
+.latest-accounts span {
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 13px;
+  color: var(--color-ink-2);
+  justify-self: start;
+  text-align: end;
+}
+@media (max-width: 860px) {
+  .latest-grid {
+    grid-template-columns: 1fr;
+  }
+  .latest-accounts {
+    grid-template-columns: 1fr;
+  }
+  .latest-embed {
+    min-height: 420px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .latest-timer {
+    display: none;
+  }
+  .latest-embed,
+  .latest-accounts a,
+  .latest-btn {
+    animation: none;
+    transition: none;
+  }
+}
+
 /* Offer */
 .offer-card {
   display: grid;

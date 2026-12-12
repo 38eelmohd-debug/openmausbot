@@ -198,3 +198,30 @@ export const closing = {
   clockLabel: "الوقت الآن في الخبر",
   top: "للأعلى",
 };
+
+export type Platform = "instagram" | "tiktok" | "x";
+
+/**
+ * Posts shown in the "latest posts" box, newest first. Paste the post's own
+ * link (open the post, then Share > Copy link). The box rotates through
+ * them in this order; with no posts it shows the three accounts instead.
+ */
+export const latest: {
+  eyebrow: string;
+  title: string;
+  text: string;
+  emptyText: string;
+  open: Record<Platform, string>;
+  posts: { platform: Platform; url: string }[];
+} = {
+  eyebrow: "من حساباتنا",
+  title: "آخر ما نشرناه",
+  text: "منشور من إنستقرام، ومرة من تيك توك، ومرة من إكس. تتبدّل وحدها، وتقدر تتنقّل بينها.",
+  emptyText: "كل حساب له طابعه: الصور في إنستقرام، والجولات في تيك توك، والنصائح في إكس.",
+  open: {
+    instagram: "افتح المنشور في إنستقرام",
+    tiktok: "افتح الفيديو في تيك توك",
+    x: "افتح التغريدة في إكس",
+  },
+  posts: [],
+};
