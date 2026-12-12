@@ -3,6 +3,7 @@ import { BackToTop, KhobarClock, MagneticButtons } from "@/components/FooterLive
 import HeroStage from "@/components/HeroStage";
 import ProcessPath from "@/components/ProcessPath";
 import ScrollRoot from "@/components/ScrollRoot";
+import SiteNav from "@/components/SiteNav";
 import WorkReel from "@/components/WorkReel";
 import { brand, closing, faq, nav, offer, story } from "@/content";
 
@@ -20,26 +21,7 @@ export default function Home() {
   return (
     <>
       <ScrollRoot />
-      <header className="nav">
-        <div className="wrap nav-row">
-          <a href="#top" className="lockup" aria-label={`${brand.nameAr}، الصفحة الرئيسية`}>
-            <span className="lockup-latin" dir="ltr">
-              {brand.nameLatin}
-            </span>
-            <span className="lockup-ar">{brand.nameAr}</span>
-          </a>
-          <nav aria-label="أقسام الصفحة" className="nav-links">
-            {nav.links.map((l) => (
-              <a key={l.href} href={l.href}>
-                {l.label}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </header>
-      <a className="btn btn-primary btn-sm nav-cta" href={brand.calendly} target="_blank" rel="noopener">
-        {nav.cta}
-      </a>
+      <SiteNav />
 
       <main>
         <HeroStage />

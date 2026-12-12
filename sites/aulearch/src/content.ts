@@ -25,6 +25,10 @@ export const nav = {
     { href: "#faq", label: "أسئلة" },
   ],
   cta: "احجز اجتماعك الأول",
+  menu: "القائمة",
+  close: "إغلاق القائمة",
+  menuTitle: "تنقّل في الصفحة",
+  home: "البداية",
 };
 
 export const hero = {

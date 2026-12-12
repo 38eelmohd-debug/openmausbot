@@ -75,3 +75,15 @@ export function scrollToTarget(hash: string) {
   if (lenis) lenis.scrollTo(target, { duration: 1.6 });
   else target.scrollIntoView();
 }
+
+export function lockScroll(locked: boolean) {
+  document.documentElement.classList.toggle("is-locked", locked);
+  if (locked) lenis?.stop();
+  else lenis?.start();
+}
+
+/** Progress through the whole document, 0 at the top and 1 at the bottom. */
+export function pageProgress() {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  return clamp(window.scrollY / Math.max(1, max));
+}
