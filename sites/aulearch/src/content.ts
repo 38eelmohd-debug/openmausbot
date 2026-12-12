@@ -11,9 +11,27 @@ export const brand = {
   whatsappText: "السلام عليكم، أبغى عرض سعر لتصميم فيلتي",
   calendly: "https://calendly.com/aulearch/1",
   socials: [
-    { label: "Instagram", href: "https://instagram.com/aulearch", handle: "@aulearch" },
-    { label: "X", href: "https://x.com/AuleArch", handle: "@AuleArch" },
-    { label: "TikTok", href: "https://www.tiktok.com/@aule_arch", handle: "@aule_arch" },
+    {
+      id: "instagram",
+      label: "إنستقرام",
+      href: "https://instagram.com/aulearch",
+      handle: "@aulearch",
+      note: "صور مشاريعنا وتصاميم الفلل",
+    },
+    {
+      id: "tiktok",
+      label: "تيك توك",
+      href: "https://www.tiktok.com/@aule_arch",
+      handle: "@aule_arch",
+      note: "جولات فيديو داخل التصاميم",
+    },
+    {
+      id: "x",
+      label: "إكس",
+      href: "https://x.com/AuleArch",
+      handle: "@AuleArch",
+      note: "نصائح وأخبار عن تصميم البيت",
+    },
   ],
 };
 

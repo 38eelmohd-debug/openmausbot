@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import SocialIcon from "@/components/SocialIcon";
 import { brand, nav } from "@/content";
 import { lockScroll, onFrame, pageProgress } from "@/lib/scroll";
 
@@ -239,19 +240,24 @@ export default function SiteNav() {
             >
               {nav.cta}
             </a>
-            <p className="menu-socials">
+            <ul className="menu-socials">
               {brand.socials.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener"
-                  dir="ltr"
-                >
-                  {s.handle}
-                </a>
+                <li key={s.id}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={`${s.label}، ${s.note}`}
+                  >
+                    <SocialIcon id={s.id} />
+                    <span>
+                      <strong>{s.label}</strong>
+                      <small>{s.note}</small>
+                    </span>
+                  </a>
+                </li>
               ))}
-            </p>
+            </ul>
           </div>
         </div>
       </div>

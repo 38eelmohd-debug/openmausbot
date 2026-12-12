@@ -1,9 +1,14 @@
 import FitWordmark from "@/components/FitWordmark";
-import { BackToTop, KhobarClock, MagneticButtons } from "@/components/FooterLive";
+import {
+  BackToTop,
+  KhobarClock,
+  MagneticButtons,
+} from "@/components/FooterLive";
 import HeroStage from "@/components/HeroStage";
 import ProcessPath from "@/components/ProcessPath";
 import ScrollRoot from "@/components/ScrollRoot";
 import SiteNav from "@/components/SiteNav";
+import SocialIcon from "@/components/SocialIcon";
 import WorkReel from "@/components/WorkReel";
 import { brand, closing, faq, nav, offer, story } from "@/content";
 
@@ -12,7 +17,12 @@ const whatsapp = `https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(bran
 function Arrow() {
   return (
     <svg className="btn-arrow" viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M13 8H3M7.5 3.5 3 8l4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path
+        d="M13 8H3M7.5 3.5 3 8l4.5 4.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
     </svg>
   );
 }
@@ -43,7 +53,11 @@ export default function Home() {
               </p>
               <dl className="facts">
                 {story.facts.map((fact, i) => (
-                  <div key={fact.label} data-reveal style={{ "--i": i } as React.CSSProperties}>
+                  <div
+                    key={fact.label}
+                    data-reveal
+                    style={{ "--i": i } as React.CSSProperties}
+                  >
                     <dt className="tabular" dir="ltr">
                       {fact.value}
                     </dt>
@@ -55,7 +69,11 @@ export default function Home() {
           </div>
           <div className="wrap chapters">
             {story.chapters.map((c, i) => (
-              <article key={c.kicker} data-reveal style={{ "--i": i } as React.CSSProperties}>
+              <article
+                key={c.kicker}
+                data-reveal
+                style={{ "--i": i } as React.CSSProperties}
+              >
                 <small>{c.kicker}</small>
                 <h3>{c.title}</h3>
                 <p>{c.text}</p>
@@ -80,7 +98,12 @@ export default function Home() {
               <p className="eyebrow">{offer.eyebrow}</p>
               <h2 className="section-title">{offer.title}</h2>
               <p className="lead">{offer.text}</p>
-              <a className="btn btn-primary" href={whatsapp} target="_blank" rel="noopener">
+              <a
+                className="btn btn-primary"
+                href={whatsapp}
+                target="_blank"
+                rel="noopener"
+              >
                 {offer.cta}
                 <Arrow />
               </a>
@@ -114,18 +137,33 @@ export default function Home() {
               <h2 className="closing-title">{closing.title}</h2>
               <p className="closing-text">{closing.text}</p>
               <div className="actions">
-                <a className="btn btn-primary btn-lg" data-magnetic href={whatsapp} target="_blank" rel="noopener">
+                <a
+                  className="btn btn-primary btn-lg"
+                  data-magnetic
+                  href={whatsapp}
+                  target="_blank"
+                  rel="noopener"
+                >
                   {closing.whatsapp}
                   <Arrow />
                 </a>
-                <a className="btn btn-ghost-light" href={brand.calendly} target="_blank" rel="noopener">
+                <a
+                  className="btn btn-ghost-light"
+                  href={brand.calendly}
+                  target="_blank"
+                  rel="noopener"
+                >
                   {closing.book}
                 </a>
               </div>
             </div>
             <ol className="cta-steps">
               {closing.steps.map((step, i) => (
-                <li key={step} data-reveal style={{ "--i": i + 1 } as React.CSSProperties}>
+                <li
+                  key={step}
+                  data-reveal
+                  style={{ "--i": i + 1 } as React.CSSProperties}
+                >
                   <span className="tabular" dir="ltr">
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -142,7 +180,12 @@ export default function Home() {
             <span>{closing.founderRole}</span>
             <KhobarClock label={closing.clockLabel} />
           </div>
-          <nav className="foot-col" aria-label={closing.sitemapTitle} data-reveal style={{ "--i": 1 } as React.CSSProperties}>
+          <nav
+            className="foot-col"
+            aria-label={closing.sitemapTitle}
+            data-reveal
+            style={{ "--i": 1 } as React.CSSProperties}
+          >
             <h3>{closing.sitemapTitle}</h3>
             {nav.links.map((l) => (
               <a key={l.href} className="ulink" href={l.href}>
@@ -150,20 +193,53 @@ export default function Home() {
               </a>
             ))}
           </nav>
-          <div className="foot-col" data-reveal style={{ "--i": 2 } as React.CSSProperties}>
+          <div
+            className="foot-col"
+            data-reveal
+            style={{ "--i": 2 } as React.CSSProperties}
+          >
             <h3>{closing.contactTitle}</h3>
             <a className="ulink" href={whatsapp} target="_blank" rel="noopener">
-              <span dir="ltr">+{brand.whatsapp.replace(/^(\d{3})(\d{2})(\d{3})(\d{4})$/, "$1 $2 $3 $4")}</span>
+              <span dir="ltr">
+                +
+                {brand.whatsapp.replace(
+                  /^(\d{3})(\d{2})(\d{3})(\d{4})$/,
+                  "$1 $2 $3 $4",
+                )}
+              </span>
             </a>
-            <a className="ulink" href={brand.calendly} target="_blank" rel="noopener">
+            <a
+              className="ulink"
+              href={brand.calendly}
+              target="_blank"
+              rel="noopener"
+            >
               Calendly
             </a>
           </div>
-          <div className="foot-col" data-reveal style={{ "--i": 3 } as React.CSSProperties}>
+          <div
+            className="foot-col"
+            data-reveal
+            style={{ "--i": 3 } as React.CSSProperties}
+          >
             <h3>{closing.socialTitle}</h3>
             {brand.socials.map((s) => (
-              <a key={s.label} className="ulink" href={s.href} target="_blank" rel="noopener">
-                <span dir="ltr">{s.handle}</span>
+              <a
+                key={s.id}
+                className="social"
+                href={s.href}
+                target="_blank"
+                rel="noopener"
+                aria-label={`${s.label} ${s.handle}، ${s.note}`}
+              >
+                <SocialIcon id={s.id} />
+                <span className="social-text">
+                  <strong>{s.label}</strong>
+                  <small>{s.note}</small>
+                  <small dir="ltr" className="social-handle">
+                    {s.handle}
+                  </small>
+                </span>
               </a>
             ))}
           </div>

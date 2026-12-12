@@ -352,12 +352,67 @@ img {
   animation-delay: calc(120ms + var(--i) * 60ms);
 }
 .menu-socials {
-  display: flex;
-  gap: 18px;
+  list-style: none;
+  display: grid;
+  gap: 14px;
   width: 100%;
-  margin-top: 16px;
-  font-size: 14px;
+  margin-top: 22px;
+}
+.menu-socials a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.menu-socials span {
+  display: grid;
+  line-height: 1.35;
+}
+.menu-socials strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.menu-socials small {
+  font-size: 13px;
   color: #b3aca2;
+}
+.social-icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--color-dune);
+}
+.social {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-block: 4px;
+  transition: color 200ms var(--ease-out);
+}
+.social .social-icon {
+  margin-top: 2px;
+  transition: transform 300ms var(--ease-out);
+}
+.social:hover .social-icon {
+  transform: scale(1.12);
+}
+.social-text {
+  display: grid;
+  line-height: 1.4;
+}
+.social-text strong {
+  font-weight: 600;
+  font-size: 15px;
+}
+.social-text small {
+  font-size: 13px;
+  color: #b3aca2;
+}
+.social-text .social-handle {
+  color: #8f978f;
+  justify-self: start;
+}
+.social:hover strong {
+  color: var(--color-dune);
 }
 .menu-open .nav-cta {
   opacity: 0;
