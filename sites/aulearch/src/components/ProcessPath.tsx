@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import SplitTitle from "@/components/SplitTitle";
+import StepIcon from "@/components/StepIcon";
 import { process } from "@/content";
 import { drive, passProgress, range } from "@/lib/scroll";
 
@@ -39,7 +41,9 @@ export default function ProcessPath() {
       <div className="wrap process-grid">
         <div className="process-head" data-reveal>
           <p className="eyebrow">{process.eyebrow}</p>
-          <h2 className="section-title">{process.title}</h2>
+          <h2 className="section-title">
+            <SplitTitle text={process.title} />
+          </h2>
           <p className="lead">{process.lead}</p>
         </div>
         <div className="process-path">
@@ -48,7 +52,12 @@ export default function ProcessPath() {
           </span>
           <ol ref={list}>
             {process.steps.map((s, i) => (
-              <li key={s.title} data-reveal style={{ "--i": i } as React.CSSProperties}>
+              <li
+                key={s.title}
+                data-reveal
+                style={{ "--i": i } as React.CSSProperties}
+              >
+                <StepIcon index={i} />
                 <small>{s.when}</small>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>

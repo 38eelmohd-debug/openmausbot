@@ -11,9 +11,27 @@ export const brand = {
   whatsappText: "السلام عليكم، أبغى عرض سعر لتصميم فيلتي",
   calendly: "https://calendly.com/aulearch/1",
   socials: [
-    { label: "Instagram", href: "https://instagram.com/aulearch", handle: "@aulearch" },
-    { label: "X", href: "https://x.com/AuleArch", handle: "@AuleArch" },
-    { label: "TikTok", href: "https://www.tiktok.com/@aule_arch", handle: "@aule_arch" },
+    {
+      id: "instagram",
+      label: "إنستقرام",
+      href: "https://instagram.com/aulearch",
+      handle: "@aulearch",
+      note: "صور مشاريعنا وتصاميم الفلل",
+    },
+    {
+      id: "tiktok",
+      label: "تيك توك",
+      href: "https://www.tiktok.com/@aule_arch",
+      handle: "@aule_arch",
+      note: "جولات فيديو داخل التصاميم",
+    },
+    {
+      id: "x",
+      label: "إكس",
+      href: "https://x.com/AuleArch",
+      handle: "@AuleArch",
+      note: "نصائح وأخبار عن تصميم البيت",
+    },
   ],
 };
 
@@ -25,6 +43,10 @@ export const nav = {
     { href: "#faq", label: "أسئلة" },
   ],
   cta: "احجز اجتماعك الأول",
+  menu: "القائمة",
+  close: "إغلاق القائمة",
+  menuTitle: "تنقّل في الصفحة",
+  home: "البداية",
 };
 
 export const hero = {
@@ -175,4 +197,51 @@ export const closing = {
   socialTitle: "تابعنا",
   clockLabel: "الوقت الآن في الخبر",
   top: "للأعلى",
+};
+
+export type Platform = "instagram" | "tiktok" | "x";
+
+/**
+ * Posts shown in the "latest posts" box, newest first. Paste the post's own
+ * link (open the post, then Share > Copy link). The box rotates through
+ * them in this order; with no posts it shows the three accounts instead.
+ */
+export const latest: {
+  eyebrow: string;
+  title: string;
+  text: string;
+  emptyText: string;
+  open: Record<Platform, string>;
+  posts: { platform: Platform; url: string }[];
+} = {
+  eyebrow: "من حساباتنا",
+  title: "آخر ما نشرناه",
+  text: "منشور من إنستقرام، ومرة من تيك توك، ومرة من إكس. تتبدّل وحدها، وتقدر تتنقّل بينها.",
+  emptyText: "كل حساب له طابعه: الصور في إنستقرام، والجولات في تيك توك، والنصائح في إكس.",
+  open: {
+    instagram: "افتح المنشور في إنستقرام",
+    tiktok: "افتح الفيديو في تيك توك",
+    x: "افتح التغريدة في إكس",
+  },
+  posts: [
+    { platform: "instagram", url: "https://www.instagram.com/reel/DgnEpKYpEyZ/" },
+    { platform: "tiktok", url: "https://www.tiktok.com/@aule_arch/video/7716198296431299860" },
+  ],
+};
+
+export const ticker = [
+  "الدمام",
+  "الظهران",
+  "الخفجي",
+  "مودرن",
+  "نيوكلاسيك",
+  "فناء داخلي",
+  "حتى 20 اجتماع أونلاين",
+  "مخططات تنفيذية خلال 45 يوم عمل",
+  "من الفكرة إلى الرخصة",
+];
+
+export const dock = {
+  whatsapp: "ابدأ على الواتساب",
+  book: "احجز اجتماع أونلاين",
 };

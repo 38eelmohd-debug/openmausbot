@@ -17,9 +17,10 @@ Source: Scrolltide's public skill and house style, measured across 317 of their 
    active frame, the reached process step).
 4. **Pinned stages in `svh`** (hero 440svh, reel 100svh + 52svh per frame) so mobile browser bars don't resize them.
 5. **Real media, two cuts.** The studio's own renders, served at 1600 and 800 wide; no grey boxes, no stock.
-6. **Quiet ground, one accent.** Paper `#fbf9f5` and ink `#1e2629` grounds, `clay` as the only accent (buttons,
-   the reached line), `dune` only for the one serif word over the render.
-7. **The serif word.** One word per headline in Cormorant: «بيتك يبدأ من *فنائه*».
+6. **Quiet ground, one accent.** Per the AuleArch handover (chosen by Aqeel over the design-system artifact on
+   12 Dec 2026): mist `#efefef` ground, graphite `#323232` text and dark sections, hairlines in `#ddd3c4`, and
+   `clay` used once on the page (the 2% offer figure). No gradients or shadows.
+7. **One family.** IBM Plex Sans Arabic only, headings at 700, Latin included.
 8. **Fitted wordmark.** The closing «Aulē» is sized by measurement to the container, not by `vw`.
 9. **Reveals never leave a blank page.** Hidden only after a `js` class is set; `prefers-reduced-motion` shows
    every final state, turns off smoothing and keeps the scroll mapping.

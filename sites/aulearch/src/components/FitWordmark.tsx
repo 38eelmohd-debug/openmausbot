@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-// Sized by measurement, not vw: Cormorant's advance widths make vw guesses overflow or fall short.
+// Sized by measurement, not vw: glyph advance widths make vw guesses overflow or fall short.
 export default function FitWordmark({ text }: { text: string }) {
   const el = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -13,8 +13,12 @@ export default function FitWordmark({ text }: { text: string }) {
     const fit = () => {
       node.style.fontSize = `${PROBE}px`;
       const cs = getComputedStyle(parent);
-      const available = parent.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      if (node.offsetWidth > 0) node.style.fontSize = `${(PROBE * available) / node.offsetWidth}px`;
+      const available =
+        parent.clientWidth -
+        parseFloat(cs.paddingLeft) -
+        parseFloat(cs.paddingRight);
+      if (node.offsetWidth > 0)
+        node.style.fontSize = `${(PROBE * available) / node.offsetWidth}px`;
     };
     fit();
     document.fonts?.ready.then(fit);

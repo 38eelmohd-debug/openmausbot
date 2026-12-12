@@ -8,7 +8,12 @@ import { drive, easeOutCubic, lerp, range, smoothstep } from "@/lib/scroll";
 // 0.04–0.56  the courtyard opening widens until the villa fills the screen
 // 0.46–0.70  the second headline and actions resolve over the render
 // 0.00–0.08  the scroll hint fades
-const BEATS = { intro: [0, 0.2], open: [0.04, 0.56], resolve: [0.46, 0.7], hint: [0, 0.08] } as const;
+const BEATS = {
+  intro: [0, 0.2],
+  open: [0.04, 0.56],
+  resolve: [0.46, 0.7],
+  hint: [0, 0.08],
+} as const;
 
 function aperture(w: number, vh: number) {
   return w < 768
@@ -56,7 +61,12 @@ export default function HeroStage() {
   }, []);
 
   return (
-    <section ref={stage} id="top" className="hero-stage" aria-label={hero.title}>
+    <section
+      ref={stage}
+      id="top"
+      className="hero-stage"
+      aria-label={hero.title}
+    >
       <div className="stage-pin">
         <div ref={word} className="hero-word" aria-hidden="true" dir="ltr">
           {brand.nameLatin.toLowerCase()}
@@ -69,7 +79,10 @@ export default function HeroStage() {
 
         <div ref={shot} className="hero-shot">
           <picture>
-            <source media="(max-width: 767px)" srcSet="/projects/hero-800.webp" />
+            <source
+              media="(max-width: 767px)"
+              srcSet="/projects/hero-800.webp"
+            />
             <img
               ref={img}
               src="/projects/hero-1600.webp"
@@ -86,11 +99,17 @@ export default function HeroStage() {
 
         <div ref={resolve} className="hero-resolve wrap">
           <h2 className="hero-resolve-title">
-            {hero.resolveLead} <em className="serif-word">{hero.resolveWord}</em>
+            {hero.resolveLead}{" "}
+            <em className="serif-word">{hero.resolveWord}</em>
           </h2>
           <p className="hero-sub">{hero.sub}</p>
           <div className="actions">
-            <a className="btn btn-primary" href={brand.calendly} target="_blank" rel="noopener">
+            <a
+              className="btn btn-primary"
+              href={brand.calendly}
+              target="_blank"
+              rel="noopener"
+            >
               {hero.primary}
             </a>
             <a className="btn btn-ghost-light" href="#work">
@@ -102,7 +121,10 @@ export default function HeroStage() {
         <div className="hero-hud" aria-hidden="true">
           <span dir="ltr">{hero.coords}</span>
           <span>
-            الفناء <span ref={readout} className="tabular" dir="ltr">40%</span>
+            الفناء{" "}
+            <span ref={readout} className="tabular" dir="ltr">
+              40%
+            </span>
           </span>
         </div>
         <p ref={hint} className="hero-hint" aria-hidden="true">
