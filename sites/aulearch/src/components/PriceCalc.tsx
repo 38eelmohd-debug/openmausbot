@@ -3,7 +3,13 @@
 import { useMemo, useRef, useState } from "react";
 import SplitTitle from "@/components/SplitTitle";
 import { brand } from "@/content";
-import { conceptFee, estimate, priceRange, pricing } from "@/pricing";
+import {
+  conceptFee,
+  estimate,
+  paymentAmounts,
+  priceRange,
+  pricing,
+} from "@/pricing";
 
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 
@@ -534,14 +540,14 @@ export default function PriceCalc() {
               </p>
               <table className="pay">
                 <tbody>
-                  {pricing.payments.map((p) => (
+                  {pricing.payments.map((p, i) => (
                     <tr key={p.label}>
                       <td>
                         {p.label}{" "}
                         <span dir="ltr">({Math.round(p.pct * 100)}%)</span>
                       </td>
                       <td className="tabular" dir="ltr">
-                        {fmt(result.total * p.pct)}
+                        {fmt(paymentAmounts(result.total)[i])}
                       </td>
                     </tr>
                   ))}

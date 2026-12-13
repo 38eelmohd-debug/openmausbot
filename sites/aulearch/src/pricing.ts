@@ -116,3 +116,10 @@ export const priceRange = (total: number) => [
   round(total * (1 - pricing.range), 50),
   round(total * (1 + pricing.range), 50),
 ];
+
+export function paymentAmounts(total: number) {
+  const parts = pricing.payments.map((p) => round(total * p.pct, 10));
+  parts[parts.length - 1] =
+    total - parts.slice(0, -1).reduce((a, b) => a + b, 0);
+  return parts;
+}
