@@ -9,6 +9,7 @@ import MobileDock from "@/components/MobileDock";
 import SplitTitle from "@/components/SplitTitle";
 import Ticker from "@/components/Ticker";
 import LatestPosts from "@/components/LatestPosts";
+import PriceCalc from "@/components/PriceCalc";
 import ProcessPath from "@/components/ProcessPath";
 import ScrollRoot from "@/components/ScrollRoot";
 import SiteNav from "@/components/SiteNav";
@@ -92,6 +93,8 @@ export default function Home() {
 
         <ProcessPath />
 
+        <PriceCalc />
+
         <LatestPosts />
 
         <section className="section offer">
@@ -108,12 +111,7 @@ export default function Home() {
                 <SplitTitle text={offer.title} />
               </h2>
               <p className="lead">{offer.text}</p>
-              <a
-                className="btn btn-primary"
-                href={whatsapp}
-                target="_blank"
-                rel="noopener"
-              >
+              <a className="btn btn-primary" href="#calc">
                 {offer.cta}
                 <Arrow />
               </a>

@@ -11,14 +11,18 @@ export default function MobileDock() {
   useEffect(() => {
     const story = document.querySelector<HTMLElement>("#story");
     const end = document.querySelector<HTMLElement>(".closing");
+    const calc = document.querySelector<HTMLElement>("#calc");
     let last = false;
     return onFrame(() => {
       const vh = window.innerHeight;
       const past = (story?.getBoundingClientRect().top ?? vh) < vh * 0.5;
       const atEnd = (end?.getBoundingClientRect().top ?? vh) < vh;
+      const c = calc?.getBoundingClientRect();
+      const inCalc = !!c && c.top < vh * 0.8 && c.bottom > vh * 0.2;
       const next =
         past &&
         !atEnd &&
+        !inCalc &&
         !document.documentElement.classList.contains("menu-open");
       if (next !== last) {
         last = next;
