@@ -111,6 +111,7 @@ export default function PriceCalc() {
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">(
     "idle",
   );
+  const [errCode, setErrCode] = useState("");
   const root = useRef<HTMLElement>(null);
 
   const result = useMemo(() => {
@@ -198,8 +199,13 @@ export default function PriceCalc() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify(payload),
       });
+      if (!res.ok) {
+        const j = await res.json().catch(() => null);
+        setErrCode(String(j?.error ?? res.status));
+      }
       setStatus(res.ok ? "done" : "error");
     } catch {
+      setErrCode("network");
       setStatus("error");
     }
   }
@@ -670,7 +676,12 @@ export default function PriceCalc() {
                       <a href={wa} target="_blank" rel="noopener">
                         أرسله على الواتساب
                       </a>
-                      .
+                      .{" "}
+                      {errCode ? (
+                        <small className="muted" dir="ltr">
+                          ({errCode})
+                        </small>
+                      ) : null}
                     </p>
                   ) : null}
                 </form>

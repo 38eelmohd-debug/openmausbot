@@ -55,9 +55,15 @@ export async function POST(request: Request) {
       signal: AbortSignal.timeout(8000),
     });
     if (!res.ok)
-      return Response.json({ ok: false, error: "upstream" }, { status: 502 });
+      return Response.json(
+        { ok: false, error: `upstream-${res.status}` },
+        { status: 502 },
+      );
   } catch {
-    return Response.json({ ok: false, error: "upstream" }, { status: 502 });
+    return Response.json(
+      { ok: false, error: "upstream-unreachable" },
+      { status: 502 },
+    );
   }
   return Response.json({ ok: true });
 }
