@@ -115,6 +115,25 @@ export default function RegionGame() {
     } catch {}
   }, []);
 
+  const [presence, setPresence] = useState({ online: 1, waiting: false });
+  useEffect(() => {
+    if (phase !== "home") return;
+    let stop = false;
+    const ping = () => {
+      if (document.hidden) return;
+      post("/api/game/presence", { me: myId() })
+        .then((p: { online: number; waiting: boolean }) => !stop && setPresence(p))
+        .catch(() => {});
+    };
+    const first = setTimeout(ping, 0);
+    const t = setInterval(ping, 30_000);
+    return () => {
+      stop = true;
+      clearTimeout(first);
+      clearInterval(t);
+    };
+  }, [phase]);
+
   useEffect(() => {
     queueMicrotask(() => {
       const saved = localStorage.getItem(KEY) as RegionId | null;
@@ -827,6 +846,16 @@ export default function RegionGame() {
               ))}
             </div>
           </fieldset>
+
+          <div className="g-online" aria-live="polite">
+            <span className="g-dot" aria-hidden="true" />
+            <span>{ar(presence.online)} أونلاين الحين</span>
+            {presence.waiting && !inviteRoom && !inviteGhost && (
+              <button className="g-waiting" onClick={seek} disabled={!region}>
+                عجّل، خصم ينتظرك ←
+              </button>
+            )}
+          </div>
 
           <div className="g-modes">
             {inviteRoom ? (

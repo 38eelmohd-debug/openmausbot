@@ -906,3 +906,12 @@
 .g-recap li.g-recap-head b {
   font-weight: 600;
 }
+
+/* Live presence + "opponent waiting" call */
+.g-online { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 4px 0 12px; font-size: 14px; }
+.g-dot { width: 8px; height: 8px; border-radius: 50%; background: #323232; animation: g-pulse 1.6s ease-in-out infinite; }
+@keyframes g-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+.g-waiting { margin-inline-start: auto; background: #323232; color: #efefef; border: 0; border-radius: 999px; padding: 8px 16px; font: inherit; font-weight: 700; cursor: pointer; animation: g-nudge 1.2s ease-in-out infinite; }
+.g-waiting:disabled { opacity: .5; cursor: not-allowed; animation: none; }
+@keyframes g-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-4px); } }
+@media (prefers-reduced-motion: reduce) { .g-dot, .g-waiting { animation: none; } }
