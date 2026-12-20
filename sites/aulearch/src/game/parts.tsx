@@ -19,7 +19,8 @@ export function loadWiki(title: string) {
           if (!j) return null;
           const thumb: string | null = j.thumbnail?.source ?? null;
           const orig = j.originalimage as { source: string; width: number } | undefined;
-          const img = orig && orig.width <= 1400 ? orig.source : thumb ? thumb.replace(/\/\d+px-/, "/800px-") : null;
+          // Wikimedia only serves thumbnails at its standard widths (960 is one of them).
+          const img = orig && orig.width <= 960 ? orig.source : thumb ? thumb.replace(/\/\d+px-/, "/960px-") : null;
           return { title: j.title, page: j.content_urls?.desktop?.page ?? "", img, small: thumb };
         })
         .catch(() => null),
