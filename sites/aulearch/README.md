@@ -35,3 +35,13 @@ node scripts/optimize-images.mjs /path/to/renders
 ```
 
 and add the frames to `projects` in `src/content.ts`.
+
+## Games: `/tahaddi` and `/khabeer`
+
+- `/tahaddi`: «أي منطقة تعرف عمارتها؟», five timed questions; every score counts for the player's region.
+- `/khabeer`: «عندك خبير؟», ten questions for people about to build; four levels.
+- Questions live in `src/game/data.ts`. The server re-scores every answer from that file.
+- The region leaderboard, opponents and "better than X%" need an Upstash Redis database.
+  In Vercel: Storage → Create → Upstash for Redis → connect it to this project (it adds
+  `KV_REST_API_URL` and `KV_REST_API_TOKEN`), then redeploy. Without it both games still play;
+  the leaderboard just stays empty.
