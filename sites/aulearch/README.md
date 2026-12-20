@@ -38,8 +38,12 @@ and add the frames to `projects` in `src/content.ts`.
 
 ## Games: `/tahaddi` and `/khabeer`
 
-- `/tahaddi`: «أي منطقة تعرف عمارتها؟», five timed questions; every score counts for the player's region.
-- `/khabeer`: «عندك خبير؟», ten questions for people about to build; four levels.
+- `/tahaddi`: «أي منطقة تعرف عمارتها؟», six timed questions opening with a Saudi-series question; every
+  score counts for the player's region. Modes: live head-to-head (`/api/duel`, random opponent or a friend
+  room by 4-digit code), solo against a recorded player, and a "same questions" challenge link.
+- `/khabeer`: «عندك خبير؟», 15 of 41 questions for people about to build; four levels.
+- Photos and source links come from Arabic Wikipedia's summary API, fetched by the player's browser.
+- Objections land in Redis; read them at `/api/game/report?key=…` once `REPORTS_KEY` is set in Vercel.
 - Questions live in `src/game/data.ts`. The server re-scores every answer from that file.
 - The region leaderboard, opponents and "better than X%" need an Upstash Redis database.
   In Vercel: Storage → Create → Upstash for Redis → connect it to this project (it adds

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { EXPERT_ROUND, levelFor, levels, order, pickExpert, type Q } from "./data";
+import { Options, ReportBox, Source } from "./parts";
 import { ar, download, GameHeader, resultCard, shareOrCopy } from "./ui";
 
 /** Share of earlier players who got fewer right answers than `correct`. */
@@ -44,7 +45,7 @@ export default function ExpertGame() {
   const correct = answers.filter((a) => qs.find((q) => q.id === a.id)?.a === a.choice).length;
 
   const answer = (k: number) => {
-    if (picked !== null) return;
+    if (picked !== null || !qs[i]) return;
     setPicked(k);
     setAnswers((a) => [...a, { id: qs[i].id, choice: k }]);
   };
@@ -120,20 +121,12 @@ export default function ExpertGame() {
             </div>
           </div>
           <h2 key={q.id} className="g-q">{q.q}</h2>
-          <div key={`o-${q.id}`} className="g-opts">
-            {order(seed, q.id).map((k) => {
-              const state = !done ? "" : k === q.a ? "is-right" : k === picked ? "is-wrong" : "is-dim";
-              return (
-                <button key={k} className={`g-opt ${state}`} onClick={() => answer(k)} disabled={done}>
-                  {q.o[k]}
-                </button>
-              );
-            })}
-          </div>
+          <Options q={q} ord={order(seed, q.id)} picked={picked} reveal={done} onPick={answer} />
           {done && (
             <div className="g-after" role="status">
               <p className="g-verdict">{picked === q.a ? "صح عليك" : "لا، الصح هو المظلل"}</p>
               <p className="g-note">{q.note}</p>
+              <Source q={q} />
               <button className="btn btn-primary g-next" onClick={next} autoFocus>
                 {i + 1 < EXPERT_ROUND ? "التالي" : "شوف مستواك"}
               </button>
@@ -177,6 +170,7 @@ export default function ExpertGame() {
               أسئلة ثانية
             </button>
           </div>
+          <ReportBox qs={qs} />
           <div className="g-cross">
             <Link href="/#calc" className="g-cross-card">
               <small>من أوليه أرتش</small>
@@ -203,7 +197,7 @@ export default function ExpertGame() {
           <p className="eyebrow">للمقبل على البنيان</p>
           <h1 className="g-title">عندك خبير؟</h1>
           <p className="lead">
-            عشرة أسئلة بسيطة عن الأرض والرخصة والهيكل والعزل. لو ناوي تبني، تعرف لبنيانك ولا تحتاج شور؟
+            خمسة عشر سؤال عن الأرض والرخصة والهيكل والخرسانة والعزل. لو ناوي تبني، تعرف لبنيانك ولا تحتاج شور؟
           </p>
           <ol className="g-ladder" aria-label="المستويات">
             {levels.map((l) => (
@@ -218,7 +212,7 @@ export default function ExpertGame() {
               ابدأ الاختبار
             </button>
           </div>
-          <p className="muted g-small">بدون تسجيل. دقيقتين وتعرف مستواك.</p>
+          <p className="muted g-small">بدون تسجيل. ثلاث دقايق وتعرف مستواك.</p>
         </div>
       </section>
     </main>
