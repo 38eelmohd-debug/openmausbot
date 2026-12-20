@@ -326,6 +326,34 @@ export default function RegionGame() {
     }
   };
 
+  type Mode = "solo" | "seek" | "host" | "join" | "ghost";
+  const [pending, setPending] = useState<Mode | null>(null);
+  const pickRegion = (r: RegionId) => choose(r);
+  const go = (m: Mode) => {
+    if (!region) {
+      setPending(m);
+      flash("اختر ديرتك ونبدأ على طول");
+      document.querySelector(".g-regions")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (m === "solo") startSolo();
+    else if (m === "seek") seek();
+    else if (m === "host") host();
+    else if (m === "join" && link?.kind === "room") join(link.code);
+    else if (m === "ghost" && link?.kind === "ghost") startSolo(link);
+  };
+  // Picked a mode before a region: start it the moment a region is chosen.
+  useEffect(() => {
+    if (!region || !pending) return;
+    const m = pending;
+    queueMicrotask(() => {
+      setPending(null);
+      go(m);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [region, pending]);
+
+
   useEffect(() => {
     if (phase !== "duel" || !room) return;
     let alive = true;
@@ -810,13 +838,18 @@ export default function RegionGame() {
       {header}
       <section className="g-home wrap">
         <div className="g-intro">
-          <p className="eyebrow">تحدي مناطق المملكة الـ١٣ في العمارة</p>
-          <h1 className="g-title">أي منطقة تعرف عمارتها؟</h1>
-          <p className="g-hook">تابعت العاصوف؟ خيوط المعازيب؟ شارع الأعشى؟ خلنا نشوف إذا كنت مركّز.</p>
+          <p className="eyebrow">تحدي الشباب بين مناطق المملكة الـ١٣</p>
+          <h1 className="g-title">مين ولد بطنها؟</h1>
+          <p className="g-hook">تعرف ديرتك من حويها لأبراجها؟ ماضيها وحاضرها؟ وريهم.</p>
           <p className="lead">
-            {ar(ROUND)} أسئلة تبدأ من المسلسلات وتمر على الحوي والدروازة والروشان والأبراج والشوارع. الصح له نقاط،
-            والأسرع ياخذ أكثر، وكل نقطة تنكتب باسم ديرتك.
+            {ar(ROUND)} أسئلة خفيفة، دقيقة وحدة: من العاصوف وشارع الأعشى، للحوي والدروازة، لين الماستر والبرقولة
+            والأبراج. نقاطك تنكتب باسم ديرتك.
           </p>
+          <ul className="g-easy">
+            <li>بدون تسجيل</li>
+            <li>محد يشوف غلطاتك</li>
+            <li>دقيقة وتخلص</li>
+          </ul>
 
           {inviteRoom && (
             <p className="g-invite">
@@ -831,7 +864,7 @@ export default function RegionGame() {
           )}
 
           <fieldset className="g-regions">
-            <legend>{region ? "تلعب باسم" : "اختر ديرتك"}</legend>
+            <legend>{region ? "تلعب باسم" : "وين ديرتك؟"}</legend>
             <div className="g-chips">
               {regions.map((r) => (
                 <button
@@ -839,7 +872,7 @@ export default function RegionGame() {
                   type="button"
                   className="g-chip"
                   aria-pressed={region === r.id}
-                  onClick={() => choose(r.id)}
+                  onClick={() => pickRegion(r.id)}
                 >
                   {r.name}
                 </button>
@@ -851,7 +884,7 @@ export default function RegionGame() {
             <span className="g-dot" aria-hidden="true" />
             <span>{ar(presence.online)} أونلاين الحين</span>
             {presence.waiting && !inviteRoom && !inviteGhost && (
-              <button className="g-waiting" onClick={seek} disabled={!region}>
+              <button className="g-waiting" onClick={() => go("seek")}>
                 عجّل، خصم ينتظرك ←
               </button>
             )}
@@ -859,35 +892,43 @@ export default function RegionGame() {
 
           <div className="g-modes">
             {inviteRoom ? (
-              <button className="g-mode is-main" onClick={() => join(inviteRoom.code)} disabled={!region}>
+              <button className="g-mode is-main" onClick={() => go("join")}>
                 <strong>ادخل غرفة صاحبك</strong>
                 <span>المواجهة تبدأ أول ما تدخل</span>
               </button>
             ) : inviteGhost ? (
-              <button className="g-mode is-main" onClick={() => startSolo(inviteGhost)} disabled={!region}>
+              <button className="g-mode is-main" onClick={() => go("ghost")}>
                 <strong>اقبل التحدي</strong>
                 <span>نفس الأسئلة اللي جاوبها</span>
               </button>
             ) : (
-              <button className="g-mode is-main" onClick={seek} disabled={!region}>
-                <strong>تحدي مباشر راس براس</strong>
-                <span>خصم أونلاين، نفس الأسئلة بنفس اللحظة</span>
+              <button className="g-mode is-main" onClick={() => go("solo")}>
+                <strong>يلا نلعب</strong>
+                <span>تبدأ على طول، ضد لاعب من منطقة ثانية</span>
               </button>
             )}
-            <button className="g-mode" onClick={host} disabled={!region}>
-              <strong>تحدّ صديق</strong>
-              <span>افتح غرفة وأرسل له الرابط</span>
+            <button className="g-mode" onClick={() => go("seek")}>
+              <strong>راس براس أونلاين</strong>
+              <span>نفس الأسئلة بنفس اللحظة، والأسرع يكسب</span>
             </button>
-            <button className="g-mode" onClick={() => startSolo()} disabled={!region}>
-              <strong>العب لحالك</strong>
-              <span>ضد لاعب سابق من منطقة ثانية</span>
+            <button className="g-mode" onClick={() => go("host")}>
+              <strong>تحدّ ربعك</strong>
+              <span>افتح غرفة وأرسل الرابط للقروب</span>
             </button>
           </div>
           <p className="muted g-small">
-            {region ? "بدون تسجيل. دقيقة وتخلص." : "اختر ديرتك أول، وبعدها طريقة اللعب."}
-            {board?.on && board.live > 0 && `، و${ar(board.live)} لعبة آخر ١٠ دقايق`}
+            {board?.on && board.live > 0
+              ? `${ar(board.live)} لعبة آخر ١٠ دقايق. لا تخلي ديرتك ورى.`
+              : "كل لعبة ترفع ديرتك في الترتيب. لا تخليها ورى."}
           </p>
         </div>
+
+        <button
+          className="g-sticky"
+          onClick={() => go(inviteRoom ? "join" : inviteGhost ? "ghost" : "solo")}
+        >
+          {inviteRoom ? "ادخل غرفة صاحبك" : inviteGhost ? "اقبل التحدي" : "يلا نلعب"}
+        </button>
 
         <aside className="g-board" aria-labelledby="board-title">
           <Crenel />
