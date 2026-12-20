@@ -915,3 +915,14 @@
 .g-waiting:disabled { opacity: .5; cursor: not-allowed; animation: none; }
 @keyframes g-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-4px); } }
 @media (prefers-reduced-motion: reduce) { .g-dot, .g-waiting { animation: none; } }
+
+/* Reassurance chips under the intro */
+.g-easy { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 10px 0 18px; }
+.g-easy li { border: 1px solid #ddd3c4; border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+
+/* Phone: the play button stays in reach while scrolling the home screen */
+.g-sticky { display: none; }
+@media (max-width: 720px) {
+  .g-sticky { display: block; position: fixed; inset-inline: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 20; background: #323232; color: #efefef; border: 0; border-radius: 999px; padding: 16px; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; }
+  .g-home { padding-bottom: 96px; }
+}
