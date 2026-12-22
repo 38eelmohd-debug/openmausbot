@@ -6,6 +6,7 @@ import {
 } from "@/components/FooterLive";
 import HeroStage from "@/components/HeroStage";
 import MobileDock from "@/components/MobileDock";
+import JourneyTeaser from "@/journey/JourneyTeaser";
 import SplitTitle from "@/components/SplitTitle";
 import Ticker from "@/components/Ticker";
 import LatestPosts from "@/components/LatestPosts";
@@ -123,6 +124,8 @@ export default function Home() {
         </section>
 
         <PriceCalc />
+
+        <JourneyTeaser />
 
         <LatestPosts />
 
