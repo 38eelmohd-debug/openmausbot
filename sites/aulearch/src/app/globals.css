@@ -1723,6 +1723,31 @@ details p {
   }
 }
 
+/* Drawings register */
+.register-needs {
+  margin-top: clamp(40px, 5vw, 72px);
+}
+.register-needs h3 {
+  font-size: 22px;
+  font-weight: 700;
+}
+.register-needs ul {
+  list-style: none;
+  margin: 18px 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  column-gap: 32px;
+}
+.register-needs li {
+  border-bottom: 1px solid var(--color-line);
+  padding-block: 14px;
+}
+.register-needs p {
+  color: var(--color-ink-2);
+  max-width: 70ch;
+}
+
 /* Closing */
 .closing {
   background: var(--color-ink);

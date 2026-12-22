@@ -15,7 +15,7 @@ import ScrollRoot from "@/components/ScrollRoot";
 import SiteNav from "@/components/SiteNav";
 import SocialIcon from "@/components/SocialIcon";
 import WorkReel from "@/components/WorkReel";
-import { brand, closing, faq, nav, offer, story } from "@/content";
+import { brand, closing, faq, nav, offer, register, story } from "@/content";
 
 const whatsapp = `https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(brand.whatsappText)}`;
 
@@ -92,6 +92,35 @@ export default function Home() {
         <WorkReel />
 
         <ProcessPath />
+
+        <section id="register" className="section register">
+          <div className="wrap faq-grid">
+            <div data-reveal>
+              <p className="eyebrow">{register.eyebrow}</p>
+              <h2 className="section-title">
+                <SplitTitle text={register.title} />
+              </h2>
+              <p className="lead">{register.lead}</p>
+            </div>
+            <div>
+              {register.sheets.map((s, i) => (
+                <details key={s.q} open={i === 0}>
+                  <summary>{s.q}</summary>
+                  <p>{s.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+          <div className="wrap register-needs" data-reveal>
+            <h3>{register.needTitle}</h3>
+            <ul>
+              {register.needs.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+            <p>{register.permit}</p>
+          </div>
+        </section>
 
         <PriceCalc />
 
