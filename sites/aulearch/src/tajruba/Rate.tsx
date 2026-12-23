@@ -9,6 +9,8 @@ import { copy } from "./copy";
 
 type Vote = "up" | "down";
 type Answer = { vote?: Vote; note: string };
+type UsId = (typeof copy.us.who)[number]["id"];
+type ShareId = (typeof copy.us.share)[number]["id"];
 type Person = { key: string; name: string; place?: string; own?: boolean };
 
 const listed = stages.map((s) => ({
@@ -134,6 +136,9 @@ export default function Rate() {
   const [own, setOwn] = useState<Partial<Record<StageId, Person[]>>>({});
   const [answers, setAnswers] = useState<Record<string, Answer>>({});
   const [consent, setConsent] = useState(false);
+  const [us, setUs] = useState<Partial<Record<UsId, string>>>({});
+  const [share, setShare] = useState<ShareId | null>(null);
+  const [name, setName] = useState("");
   const [error, setError] = useState("");
 
   const groups = listed.map((g) => ({ ...g, people: [...g.people, ...(own[g.id] ?? [])] }));
@@ -160,6 +165,19 @@ export default function Rate() {
     setAnswers((old) => ({ ...old, [key]: { note: "" } }));
   };
 
+  const told = copy.us.who.filter((w) => us[w.id]?.trim());
+  const toggleUs = (id: UsId) => {
+    setError("");
+    setUs((old) => ({ ...old, [id]: old[id] === undefined ? "" : undefined }));
+  };
+  const problem = () => {
+    if (waiting) return copy.needsVote(waiting.name);
+    if (!total && !told.length) return copy.empty;
+    if (told.length && !share) return copy.us.needsShare;
+    if (told.length && share === "named" && !name.trim()) return copy.us.needsName;
+    return "";
+  };
+
   const message = [
     copy.message.open,
     ...groups.flatMap((g) => {
@@ -175,8 +193,11 @@ export default function Rate() {
         }),
       ];
     }),
-    "",
-    consent ? copy.message.yes : copy.message.no,
+    ...(total ? ["", consent ? copy.message.yes : copy.message.no] : []),
+    ...told.flatMap((w) => ["", `*${copy.message.us(w.label)}*`, us[w.id]!.trim()]),
+    ...(told.length && share
+      ? ["", share === "named" ? copy.message.named(name.trim()) : copy.message[share]]
+      : []),
   ].join("\n");
 
   return (
@@ -216,20 +237,89 @@ export default function Rate() {
           );
         })}
 
-        <div className="rate-send">
-          <label>
+        {total ? (
+          <label className="rate-consent">
             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
             <span>{copy.consent}</span>
           </label>
+        ) : null}
+
+        <section className="rate-us" aria-labelledby="us-title">
+          <h2 id="us-title">{copy.us.title}</h2>
+          <p>{copy.us.lead}</p>
+          <div className="rate-chips">
+            {copy.us.who.map((w) => (
+              <button key={w.id} type="button" aria-pressed={us[w.id] !== undefined} onClick={() => toggleUs(w.id)}>
+                {w.label}
+              </button>
+            ))}
+          </div>
+          {copy.us.who.map((w) =>
+            us[w.id] === undefined ? null : (
+              <div key={w.id} className="rate-note">
+                <label htmlFor={`us-${w.id}`}>
+                  <b>{copy.us.write(w.label)}</b>
+                </label>
+                <textarea
+                  id={`us-${w.id}`}
+                  rows={4}
+                  maxLength={1000}
+                  value={us[w.id]}
+                  onChange={(e) => {
+                    setError("");
+                    setUs((old) => ({ ...old, [w.id]: e.target.value }));
+                  }}
+                />
+              </div>
+            ),
+          )}
+          {told.length ? (
+            <fieldset>
+              <legend>{copy.us.shareLabel}</legend>
+              {copy.us.share.map((s) => (
+                <label key={s.id}>
+                  <input
+                    type="radio"
+                    name="share"
+                    checked={share === s.id}
+                    onChange={() => {
+                      setError("");
+                      setShare(s.id);
+                    }}
+                  />
+                  <span>{s.label}</span>
+                </label>
+              ))}
+              {share === "named" ? (
+                <div className="rate-name">
+                  <label htmlFor="us-name">{copy.us.name}</label>
+                  <input
+                    id="us-name"
+                    type="text"
+                    autoComplete="name"
+                    maxLength={60}
+                    value={name}
+                    onChange={(e) => {
+                      setError("");
+                      setName(e.target.value);
+                    }}
+                  />
+                </div>
+              ) : null}
+            </fieldset>
+          ) : null}
+        </section>
+
+        <div className="rate-send">
           <a
             className="btn btn-primary"
             href={`https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(message)}`}
             target="_blank"
             rel="noopener"
             onClick={(e) => {
-              const problem = waiting ? copy.needsVote(waiting.name) : total ? "" : copy.empty;
-              if (problem) e.preventDefault();
-              setError(problem);
+              const missing = problem();
+              if (missing) e.preventDefault();
+              setError(missing);
             }}
           >
             {copy.send}
