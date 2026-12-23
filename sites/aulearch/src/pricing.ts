@@ -8,6 +8,8 @@
  * Integrated = max(min, base + tiered rate × area) × style × shape × level
  *   × units × launch, floored at min again, rounded to 50.
  * Basic = max(basicMin, integrated before launch − basicDeduction).
+ * Lots over maxArea, villas over maxValue and groups of 2+ villas get a special
+ * price on contact instead of a number (Aqeel, 23 Dec 2026, until 2028).
  * No package goes below 21,000 (Aqeel, 23 Dec 2026; v4 first had basicMin 16,500).
  */
 export const pricing = {
@@ -25,6 +27,8 @@ export const pricing = {
     { to: 1500, coverage: 0.46 },
     { to: Infinity, coverage: 0.445 },
   ],
+  maxArea: 1000,
+  maxValue: 45000,
   baseFee: 9000,
   minPrice: 21000,
   tiers: [
@@ -110,7 +114,7 @@ export function estimate(q: Quote) {
     ) + interior;
   const basic =
     round(Math.max(p.basicMin, value - p.basicDeduction), p.roundTo) + interior;
-  return { gfa, basic, integrated, full, interior, launch };
+  return { gfa, value, basic, integrated, full, interior, launch };
 }
 
 export const conceptFee = (total: number) =>
