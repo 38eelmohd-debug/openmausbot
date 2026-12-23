@@ -7,19 +7,16 @@ import { contractors, type Contractor } from "./providers";
 
 const cities = [...new Set(contractors.map((c) => c.city))];
 
-const says = (c: Contractor) => [
-  ...(c.shellOpen ? ["عظم"] : []),
-  ...scopes.filter((s) => c.says.includes(s.id)).map((s) => s.label),
-];
+const says = (c: Contractor) =>
+  scopes.filter((s) => c.says.includes(s.id)).map((s) => s.label).join("، ");
 
 const rows = (items: Contractor[]) =>
   items.map((c) => ({
     name: c.name,
     place: c.city,
-    does: [...says(c), ...(c.sakani ? [pick.sakani] : [])].join("، "),
+    does: says(c),
     google: c.google,
     offer: c.offer,
-    pending: c.pending,
   }));
 
 export default function ContractorPicker({

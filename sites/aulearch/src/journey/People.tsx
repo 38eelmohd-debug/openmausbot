@@ -10,7 +10,6 @@ type Row = {
   does: string;
   google?: Listing;
   offer?: Offer;
-  pending?: boolean;
 };
 
 const still = () => () => {};
@@ -64,7 +63,6 @@ export default function People({ items }: { items: Row[] }) {
             <span>{p.does}</span>
             <small>{rated(p.google)}</small>
           </Entry>
-          {p.pending ? <span className="pending">{page.pendingTag}</span> : null}
           {p.offer && isLive(p.offer, today) ? (
             <p className="offer">
               <svg viewBox="0 0 20 20" aria-hidden="true">

@@ -288,13 +288,6 @@ a.entry:hover strong {
   margin-top: 5px;
   fill: currentColor;
 }
-.pending {
-  display: inline-block;
-  margin-block: 8px;
-  padding: 1px 10px;
-  border: 1px dashed currentColor;
-  border-radius: 999px;
-}
 
 /* Permit timeline: the line inks in as you read down */
 .line {

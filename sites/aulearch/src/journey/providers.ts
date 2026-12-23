@@ -27,8 +27,6 @@ export type Provider = {
   does: string;
   google?: Listing;
   offer?: Offer;
-  /** Still waiting for Aqeel's answer. Never committed: only the private preview sets it. */
-  pending?: boolean;
 };
 
 export const mapsHref = (g: Listing) => `https://www.google.com/maps?cid=${g.cid}`;
@@ -38,18 +36,43 @@ export const providers: Record<Exclude<ProviderGroup, "build">, Provider[]> = {
     { name: "مكتب عبدالله العبدالمغني للمساحة", place: "الدمام، الإتصالات", does: "مساح", google: { rating: 3.9, reviews: 160, cid: "14117986866265467333" } },
   ],
   soil: [
+    { name: "مختبر الإمارات لفحص التربة", place: "سيهات، الزهور", does: "اختبار تربة", google: { rating: 4.6, reviews: 66, cid: "12091867058704472965" } },
+    { name: "مختبر إبراهيم الغامدي لمواد البناء", place: "الخبر، ابن سينا", does: "مهندس جيوتقني", google: { rating: 4.0, reviews: 4, cid: "408170852394016036" } },
     { name: "الكعبي لفحص التربة والمواد", place: "الدمام، الفردوس", does: "معدات مختبرات", google: { rating: 4.1, reviews: 40, cid: "11584651459772954167" } },
+    { name: "الحوطي ستانجر", place: "الخبر، التعاون", does: "مختبر", google: { rating: 4.0, reviews: 183, cid: "12571976274655828017" } },
+    { name: "ITIS مختبر التكامل التقني", place: "الدمام، الخالدية الجنوبية", does: "اختبار تربة", google: { rating: 5.0, reviews: 43, cid: "3565097858237090169" } },
   ],
   tank: [
     { name: "الوطني المهيدب لحلول المياه", place: "الدمام، المحمدية", does: "خزانات مياه", google: { rating: 4.1, reviews: 123, cid: "6488877124719069608" } },
     { name: "الزامل للخزانات", place: "الدمام", does: "تصنيع بلاستيك", google: { rating: 3.8, reviews: 56, cid: "13160243121068711743" }, offer: { text: "خصم 15% على خزانات 1000 إلى 4000 لتر في متجرهم", seen: "2026-12-22", source: "https://store.zamilco.com" } },
     { name: "مؤسسة الخزانات العالمية", place: "الدمام", does: "خزانات مياه", google: { rating: 4.4, reviews: 23, cid: "15725350746416156557" } },
   ],
-  ac: [],
-  smart: [],
-  shade: [],
-  trees: [],
-  kitchen: [],
+  ac: [
+    { name: "نجم التكييف للمقاولات", place: "الدمام، العنود", does: "مقاول تكييف", google: { rating: 4.9, reviews: 300, cid: "5044517677469697883" } },
+    { name: "مؤسسة نطاق التكييف للمقاولات", place: "الدمام، شارع الملك فهد", does: "مقاول تكييف", google: { rating: 4.6, reviews: 18, cid: "17590967470764336202" } },
+    { name: "مؤسسة ذرة أكسجين للتكييف", place: "الدمام، الخزان", does: "متجر تكييف", google: { rating: 4.2, reviews: 244, cid: "9875126443990685096" } },
+  ],
+  smart: [
+    { name: "ديار للأنظمة الذكية", place: "الدمام، الشاطئ الشرقي", does: "أتمتة منازل", google: { rating: 5.0, reviews: 2, cid: "11789265380435380130" } },
+    { name: "سمارتا", place: "الرياض", does: "أتمتة منازل", google: { rating: 4.8, reviews: 342, cid: "9091027980846187141" } },
+  ],
+  shade: [
+    { name: "مؤسسة مظلة الشرق", place: "الدمام", does: "مورد مظلات", google: { rating: 4.8, reviews: 22, cid: "1012966094686478246" } },
+    { name: "مدارات الشرقية للمظلات والبرجولات", place: "الدمام، الخضرية", does: "مظلات وبرجولات", google: { rating: 4.9, reviews: 157, cid: "5022382735015177545" } },
+    { name: "عالم التفوق للمظلات والسواتر", place: "الدمام، الخضرية", does: "مورد مظلات", google: { rating: 5.0, reviews: 31, cid: "5959760648931858857" } },
+  ],
+  trees: [
+    { name: "مشتل الوادي الأخضر", place: "القطيف، طريق الملك عبدالعزيز", does: "مشتل جملة", google: { rating: 4.8, reviews: 370, cid: "11052987108145826307" } },
+    { name: "مشاتل الريان", place: "سيهات", does: "مشتل", google: { rating: 4.1, reviews: 327, cid: "8812817353439393139" } },
+    { name: "نخلة الزراعية", place: "الدمام، المحمدية", does: "مشتل", google: { rating: 4.5, reviews: 124, cid: "10999938340190106252" } },
+    { name: "القرية الخضراء للحدائق والري", place: "الدمام، الزهور", does: "مستلزمات حدائق", google: { rating: 4.3, reviews: 15, cid: "8565011703346141989" } },
+  ],
+  kitchen: [
+    { name: "نادكو", place: "الخبر، مدينة العمال", does: "متجر مطابخ", google: { rating: 4.5, reviews: 184, cid: "2638518057622600411" } },
+    { name: "مطابخ نانو", place: "الخبر الشمالية", does: "متجر مطابخ", google: { rating: 4.6, reviews: 238, cid: "14857179069635967169" } },
+    { name: "فخامة المطابخ", place: "الخبر الشمالية", does: "متجر مطابخ", google: { rating: 4.9, reviews: 189, cid: "11579738209900312600" } },
+    { name: "شيخ المطابخ", place: "الخبر، طريق الملك فهد", does: "متجر مطابخ", google: { rating: 4.7, reviews: 25, cid: "11810386080167529769" } },
+  ],
   furniture: [
     { name: "ايكيا الظهران", place: "الظهران", does: "متجر أثاث", google: { rating: 4.3, reviews: 26209, cid: "5743512383503918433" }, offer: { text: "خصم 20% إلى 70% على منتجات مختارة", until: "2027-02-07", seen: "2026-12-22", source: "https://ikea.com/sa/ar/campaigns/new-year-offers-pub3b565660" } },
     { name: "أبيات", place: "الظهران", does: "متجر أثاث", google: { rating: 4.0, reviews: 8848, cid: "4747730424068180225" }, offer: { text: "كاش باك 15% على المطابخ، و15% إلى 25% على أبواب ونوافذ الألمنيوم", until: "2026-12-31", seen: "2026-12-22", source: "https://3rooodnews.net/907262" } },
@@ -64,12 +87,8 @@ export type Contractor = {
   city: "الدمام" | "الخبر";
   /** Scopes the contractor states. Anything missing shows as "ask them". */
   says: ScopeId[];
-  /** Says it does shell work without saying who supplies the materials. */
-  shellOpen?: boolean;
-  sakani?: boolean;
   google?: Listing;
   offer?: Offer;
-  pending?: boolean;
   /** muqawil.org membership, to recheck that it is still active. Not shown. */
   id: number;
 };
