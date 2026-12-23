@@ -51,6 +51,14 @@ export default function VillaSection({
         <path d="M376 336v-8h8v-8h8v-8h8v-8h8v-8h8v-8h8v-8h8v-6" />
       </g>
 
+      <g {...part("supervise")}>
+        <g transform="translate(46 0)">
+          <path d="M100 312q0-7 7-7t7 7zM97 312h20" />
+          <path d="M102 313q0 6 5 6t5-6M107 319V331M107 331l-4 10M107 331l4 10M107 323l9 2M107 323l-5 6" />
+          <path d="M115 319h9v11h-9zM118 323h3M118 326h3" />
+        </g>
+      </g>
+
       <g {...part("tank")}>
         <rect x="112" y="354" width="50" height="40" rx="3" />
         <path d="M112 366q6-4 12.500 0t12.500 0t12.500 0t12.500 0M128 354v-13h14v13" />

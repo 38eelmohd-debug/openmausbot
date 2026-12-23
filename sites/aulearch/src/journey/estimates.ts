@@ -69,7 +69,9 @@ const shades: Record<string, [Range, Range]> = {
   alu: [[5000, 9000], [8000, 15000]],
 };
 
-export const estimators: Record<StageId, Estimator> = {
+/** Supervision has none: no published Saudi price was found (23 Dec 2026), so none is shown. */
+export type PricedStage = Exclude<StageId, "supervise">;
+export const estimators: Record<PricedStage, Estimator> = {
   survey: {
     title: "كم يكلف التقرير المساحي؟",
     fields: [{ id: "land", kind: "number", label: "مساحة الأرض", unit: "م²", def: 500, min: 100, max: 2000 }],

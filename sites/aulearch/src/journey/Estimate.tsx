@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { page, type ScopeId, type StageId } from "./data";
-import { estimators, money, type Values } from "./estimates";
+import { page, type ScopeId } from "./data";
+import { estimators, money, type PricedStage, type Values } from "./estimates";
 import NumberField from "./NumberField";
 
 export default function Estimate({
@@ -12,7 +12,7 @@ export default function Estimate({
   scope,
   onScope,
 }: {
-  id: StageId;
+  id: PricedStage;
   area: number;
   onArea: (n: number) => void;
   scope: ScopeId | null;

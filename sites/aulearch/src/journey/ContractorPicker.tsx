@@ -5,7 +5,7 @@ import { pick, scopes, type ScopeId } from "./data";
 import People from "./People";
 import { contractors, type Contractor } from "./providers";
 
-const cities = [...new Set(contractors.map((c) => c.city))];
+const cities = [...new Set(contractors.flatMap((c) => c.city ?? []))];
 
 const says = (c: Contractor) =>
   scopes.filter((s) => c.says.includes(s.id)).map((s) => s.label).join("، ");
@@ -17,6 +17,7 @@ const rows = (items: Contractor[]) =>
     does: says(c),
     google: c.google,
     offer: c.offer,
+    tried: c.tried,
   }));
 
 export default function ContractorPicker({

@@ -7,6 +7,7 @@ export type ProviderGroup =
   | "survey"
   | "soil"
   | "build"
+  | "supervise"
   | "tank"
   | "ac"
   | "smart"
@@ -27,6 +28,8 @@ export type Provider = {
   does: string;
   google?: Listing;
   offer?: Offer;
+  /** One of our clients worked with them (Aqeel's word). Never name the client here. */
+  tried?: boolean;
 };
 
 export const mapsHref = (g: Listing) => `https://www.google.com/maps?cid=${g.cid}`;
@@ -41,6 +44,11 @@ export const providers: Record<Exclude<ProviderGroup, "build">, Provider[]> = {
     { name: "الكعبي لفحص التربة والمواد", place: "الدمام، الفردوس", does: "معدات مختبرات", google: { rating: 4.1, reviews: 40, cid: "11584651459772954167" } },
     { name: "الحوطي ستانجر", place: "الخبر، التعاون", does: "مختبر", google: { rating: 4.0, reviews: 183, cid: "12571976274655828017" } },
     { name: "ITIS مختبر التكامل التقني", place: "الدمام، الخالدية الجنوبية", does: "اختبار تربة", google: { rating: 5.0, reviews: 43, cid: "3565097858237090169" } },
+  ],
+  supervise: [
+    { name: "شركة ديار الصفوة للاستشارات الهندسية", place: "الدمام، العنود", does: "مهندس استشاري", tried: true, google: { rating: 3.9, reviews: 14, cid: "6964070172650941067" } },
+    { name: "شركة غيم موف للاستشارات الهندسية", place: "الدمام، العنود", does: "مهندس استشاري", tried: true, google: { rating: 4.6, reviews: 30, cid: "14289294545195893294" } },
+    { name: "فدن للاستشارات الهندسية", place: "الدمام، طريق الملك فهد", does: "مهندس استشاري", tried: true, google: { rating: 4.3, reviews: 166, cid: "5667301378664219714" } },
   ],
   tank: [
     { name: "الوطني المهيدب لحلول المياه", place: "الدمام، المحمدية", does: "خزانات مياه", google: { rating: 4.1, reviews: 123, cid: "6488877124719069608" } },
@@ -84,16 +92,20 @@ export const providers: Record<Exclude<ProviderGroup, "build">, Provider[]> = {
 
 export type Contractor = {
   name: string;
-  city: "الدمام" | "الخبر";
+  city?: "الدمام" | "الخبر";
   /** Scopes the contractor states. Anything missing shows as "ask them". */
   says: ScopeId[];
   google?: Listing;
   offer?: Offer;
+  tried?: boolean;
   /** muqawil.org membership, to recheck that it is still active. Not shown. Missing = no confirmed match there. */
   id?: number;
 };
 
 export const contractors: Contractor[] = [
+  { name: "شركة إبراهيم يوسف الجديدي", city: "الخبر", says: [], tried: true, google: { reviews: 0, cid: "9655948754923470239" } },
+  { name: "حسين علي آل درويش للمقاولات", says: [], tried: true },
+  { name: "جميل للمقاولات", says: [], tried: true },
   { name: "ديار وإعمار للمقاولات", city: "الدمام", says: ["materials"], id: 20001766, google: { rating: 4.8, reviews: 20, cid: "5452537482748820025" } },
   { name: "مؤسسة عبدالله حسين المطاوعة للمقاولات", city: "الدمام", says: ["materials", "finish"], id: 20019705, google: { rating: 1.0, reviews: 1, cid: "3418504104511998430" } },
   { name: "شركة روعة عالم التصميم للمقاولات", city: "الدمام", says: ["finish"], id: 20001556, google: { rating: 4.5, reviews: 46, cid: "1892829401453824331" } },

@@ -192,7 +192,9 @@ export default function Journey() {
                   {s.group === "build" ? (
                     <ContractorPicker scope={scope} onScope={setScope} />
                   ) : null}
-                  <Estimate id={s.id} area={area} onArea={setArea} scope={scope} onScope={setScope} />
+                  {s.id !== "supervise" ? (
+                    <Estimate id={s.id} area={area} onArea={setArea} scope={scope} onScope={setScope} />
+                  ) : null}
                 </StageBody>
                 {s.group === "build" ? <OfferCheck scope={scope} onScope={setScope} /> : null}
               </article>
