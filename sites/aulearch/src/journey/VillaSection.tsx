@@ -84,6 +84,28 @@ export default function VillaSection({
         <path d="M263 296h9v14h-9zM266 306h3" />
       </g>
 
+      <g {...part("windows")}>
+        <path d="M178 288h10v36h-10zM178 306h10M178 220h10v32h-10zM178 236h10M452 288h10v36h-10zM452 306h10M452 220h10v32h-10zM452 236h10" />
+      </g>
+
+      <g {...part("doors")}>
+        <path d="M258 268V226H278V268M273 248v4M429 268V226H447V268M433 248v4" />
+      </g>
+
+      <g {...part("railing")}>
+        <path d="M380 328V314L420 274M388 320V306M396 312V298M404 304V290M412 296V282" />
+      </g>
+
+      <g {...part("garage")}>
+        <path d="M563 341V310q0-8-8-8H520M559 341V311q0-5-5-5H520M559 332h4M559 322h4M546 302v4M534 302v4" />
+        <path d="M509 299h11v10h-11z" />
+      </g>
+
+      <g {...part("paint")}>
+        <path d="M130 206H162V217H130zM162 211H168V224H147V232M143 232h8v24h-8z" />
+        <path d="M130 200V176M137 200V168M144 200V180M151 200V170M158 200V184" />
+      </g>
+
       <g {...part("shade")}>
         <path d="M468 341V290M476 341V290M462 290L566 280V286L462 296z" />
         <path d="M476 316L508 290" />

@@ -37,6 +37,14 @@
 .rate main {
   margin-top: 40px;
 }
+.rate-phase {
+  padding-block: 32px 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.rate main > .rate-phase:first-child {
+  padding-top: 0;
+}
 .rate details {
   padding: 0;
   border: 0;

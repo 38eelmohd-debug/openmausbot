@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState } from "react";
+import { Fragment, useId, useState } from "react";
 import { brand } from "@/content";
-import { stages, type StageId } from "@/journey/data";
+import { page, stages, type StageId } from "@/journey/data";
 import { contractors, providers } from "@/journey/providers";
 import { copy } from "./copy";
 
@@ -16,6 +16,7 @@ type Person = { key: string; name: string; place?: string; own?: boolean };
 const listed = stages.map((s) => ({
   id: s.id,
   label: s.short,
+  phase: s.phase,
   people: (s.group === "build"
     ? contractors.map((c) => ({ name: c.name, place: c.city }))
     : providers[s.group].map((p) => ({ name: p.name, place: p.place }))
@@ -213,28 +214,33 @@ export default function Rate() {
       </header>
 
       <main className="wrap">
-        {groups.map((g) => {
+        {groups.map((g, i) => {
           const n = g.people.filter(voted).length;
           return (
-            <details key={g.id}>
-              <summary>
-                <h2>{g.label}</h2>
-                <span>{n ? copy.picked(n) : null}</span>
-              </summary>
-              <ul>
-                {g.people.map((p) => (
-                  <Row
-                    key={p.key}
-                    person={p}
-                    answer={answers[p.key]}
-                    onVote={(v) => vote(p.key, v)}
-                    onNote={(note) => setAnswers((old) => ({ ...old, [p.key]: { ...old[p.key], note } }))}
-                    onRemove={p.own ? () => remove(g.id, p.key) : undefined}
-                  />
-                ))}
-              </ul>
-              <AddName label={g.label} onAdd={(name) => add(g, name)} />
-            </details>
+            <Fragment key={g.id}>
+              {i === 0 || groups[i - 1].phase !== g.phase ? (
+                <p className="rate-phase">{page.phases[g.phase]}</p>
+              ) : null}
+              <details>
+                <summary>
+                  <h2>{g.label}</h2>
+                  <span>{n ? copy.picked(n) : null}</span>
+                </summary>
+                <ul>
+                  {g.people.map((p) => (
+                    <Row
+                      key={p.key}
+                      person={p}
+                      answer={answers[p.key]}
+                      onVote={(v) => vote(p.key, v)}
+                      onNote={(note) => setAnswers((old) => ({ ...old, [p.key]: { ...old[p.key], note } }))}
+                      onRemove={p.own ? () => remove(g.id, p.key) : undefined}
+                    />
+                  ))}
+                </ul>
+                <AddName label={g.label} onAdd={(name) => add(g, name)} />
+              </details>
+            </Fragment>
           );
         })}
 
