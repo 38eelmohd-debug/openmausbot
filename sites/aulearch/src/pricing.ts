@@ -8,6 +8,7 @@
  * Integrated = max(min, base + tiered rate × area) × style × shape × level
  *   × units × launch, floored at min again, rounded to 50.
  * Basic = max(basicMin, integrated before launch − basicDeduction).
+ * No package goes below 21,000 (Aqeel, 23 Dec 2026; v4 first had basicMin 16,500).
  */
 export const pricing = {
   coverage: [
@@ -32,7 +33,7 @@ export const pricing = {
     { upTo: Infinity, rate: 8 },
   ],
   basicDeduction: 4500,
-  basicMin: 16500,
+  basicMin: 21000,
   launch: {
     factor: 0.9,
     // Ends after the first 5 signed contracts or on `until`, whichever comes
