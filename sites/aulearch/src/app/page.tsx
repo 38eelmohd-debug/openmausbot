@@ -17,6 +17,7 @@ import SiteNav from "@/components/SiteNav";
 import SocialIcon from "@/components/SocialIcon";
 import WorkReel from "@/components/WorkReel";
 import { brand, closing, faq, nav, offer, register, story } from "@/content";
+import { guideLive } from "@/guide-live";
 
 const whatsapp = `https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(brand.whatsappText)}`;
 
@@ -125,7 +126,7 @@ export default function Home() {
 
         <PriceCalc />
 
-        <JourneyTeaser />
+        {guideLive ? <JourneyTeaser /> : null}
 
         <LatestPosts />
 

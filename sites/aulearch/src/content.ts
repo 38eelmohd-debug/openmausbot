@@ -1,3 +1,5 @@
+import { guideLive } from "./guide-live";
+
 // Every word on the page lives here, so a copy change is one file.
 // Source of truth for facts: the studio's live Apps Script site and its "AuleArch — الموقع والتسعير" sheet
 // (Portfolio + Settings tabs). Nothing here is invented; anything to confirm is marked TODO.
@@ -41,7 +43,7 @@ export const nav = {
     { href: "#work", label: "مشاريعنا" },
     { href: "#process", label: "وش تستلم" },
     { href: "#calc", label: "احسب السعر" },
-    { href: "#journey", label: "دليل البناء" },
+    ...(guideLive ? [{ href: "#journey", label: "دليل البناء" }] : []),
     { href: "#faq", label: "أسئلة" },
   ],
   cta: "احجز اجتماعك الأول",

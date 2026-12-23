@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { guideLive } from "@/guide-live";
 import Journey from "@/journey/Journey";
 import "@/journey/journey.css";
 
@@ -13,5 +15,6 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
+  if (!guideLive) notFound();
   return <Journey />;
 }

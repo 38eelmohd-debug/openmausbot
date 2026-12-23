@@ -1,0 +1,229 @@
+/* /tajruba. One narrow column, made to be filled in on a phone. */
+.rate {
+  min-height: 100svh;
+  padding-bottom: 72px;
+}
+.rate .wrap {
+  max-width: 720px;
+}
+.rate button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.rate-brand {
+  display: inline-flex;
+  align-items: center;
+  height: 72px;
+  font-weight: 700;
+}
+.rate h1 {
+  margin-top: clamp(20px, 5vw, 56px);
+  font-size: clamp(36px, 7vw, 60px);
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.rate header p {
+  margin-top: 16px;
+  font-size: 18px;
+  max-width: 52ch;
+}
+.rate header .rate-promise {
+  margin-top: 8px;
+  font-size: 16px;
+  color: var(--color-ink-2);
+}
+.rate main {
+  margin-top: 40px;
+}
+.rate details {
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+}
+/* The home page's FAQ styles every details, so its text colour and padding are reset here. */
+.rate details p {
+  padding: 0;
+  max-width: none;
+  color: var(--color-ink);
+}
+.rate summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 0;
+  cursor: pointer;
+  list-style: none;
+}
+.rate summary::-webkit-details-marker {
+  display: none;
+}
+.rate summary::after {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-inline: 4px 6px;
+  border: solid var(--color-ink);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  translate: 0 -3px;
+}
+.rate details[open] > summary::after {
+  rotate: 225deg;
+  translate: 0 3px;
+}
+.rate h2 {
+  flex: 1;
+  font-size: 21px;
+  font-weight: 700;
+}
+.rate summary span {
+  font-weight: 600;
+}
+.rate details ul {
+  list-style: none;
+}
+.rate li {
+  padding-block: 12px;
+  border-top: 1px solid var(--color-line);
+}
+.rate-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.rate-row strong {
+  display: block;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.rate-row span {
+  font-size: 14px;
+  color: var(--color-ink-2);
+}
+.rate-row span button {
+  padding: 8px 14px;
+  border: 0;
+  background: none;
+}
+.rate-votes {
+  flex: none;
+  display: flex;
+  gap: 8px;
+}
+.rate-votes button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #b9ad9b;
+  border-radius: 50%;
+  background: none;
+  transition: background-color 200ms var(--ease-out);
+}
+.rate-votes button:hover {
+  border-color: var(--color-ink);
+}
+.rate-votes button[aria-pressed="true"] {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: #fff;
+}
+.rate-votes svg {
+  width: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+.rate-note {
+  margin-top: 12px;
+}
+.rate-note label,
+.rate-add label {
+  display: block;
+  font-size: 15px;
+}
+.rate textarea,
+.rate-add input {
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 14px;
+  border: 1px solid #b9ad9b;
+  border-radius: 4px;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+.rate textarea {
+  resize: vertical;
+}
+.rate textarea::placeholder {
+  color: #6f6a62;
+}
+.rate-add {
+  padding-block: 18px 28px;
+  border-top: 1px solid var(--color-line);
+}
+.rate-add label {
+  font-weight: 600;
+}
+.rate-add div {
+  display: flex;
+  gap: 8px;
+}
+.rate-add input {
+  min-width: 0;
+  min-height: 48px;
+}
+.rate-add button {
+  flex: none;
+  margin-top: 6px;
+  padding-inline: 22px;
+  border: 1px solid var(--color-ink);
+  border-radius: 4px;
+  background: none;
+  font-weight: 600;
+}
+.rate-add button:hover {
+  background: var(--color-ink);
+  color: #fff;
+}
+.rate-add p {
+  font-size: 15px;
+}
+.rate-send {
+  padding-top: 28px;
+  border-top: 2px solid var(--color-ink);
+}
+.rate-send label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  cursor: pointer;
+}
+.rate-send input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  accent-color: var(--color-ink);
+}
+.rate-send .btn {
+  margin-top: 16px;
+}
+.rate-send p {
+  margin-top: 14px;
+  min-height: 1.8em;
+}
+@media (max-width: 480px) {
+  .rate-send .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
