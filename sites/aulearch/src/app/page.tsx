@@ -6,6 +6,7 @@ import {
 } from "@/components/FooterLive";
 import HeroStage from "@/components/HeroStage";
 import MobileDock from "@/components/MobileDock";
+import JourneyTeaser from "@/journey/JourneyTeaser";
 import SplitTitle from "@/components/SplitTitle";
 import Ticker from "@/components/Ticker";
 import LatestPosts from "@/components/LatestPosts";
@@ -16,6 +17,7 @@ import SiteNav from "@/components/SiteNav";
 import SocialIcon from "@/components/SocialIcon";
 import WorkReel from "@/components/WorkReel";
 import { brand, closing, faq, nav, offer, register, story } from "@/content";
+import { guideLive } from "@/guide-live";
 
 const whatsapp = `https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(brand.whatsappText)}`;
 
@@ -123,6 +125,8 @@ export default function Home() {
         </section>
 
         <PriceCalc />
+
+        {guideLive ? <JourneyTeaser /> : null}
 
         <LatestPosts />
 

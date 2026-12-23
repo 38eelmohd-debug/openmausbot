@@ -432,7 +432,7 @@ img {
     transform: translate3d(0, 18px, 0);
   }
 }
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
   .nav-links,
   .nav-cta {
     display: none;

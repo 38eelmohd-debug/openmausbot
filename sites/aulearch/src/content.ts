@@ -1,3 +1,5 @@
+import { guideLive } from "./guide-live";
+
 // Every word on the page lives here, so a copy change is one file.
 // Source of truth for facts: the studio's live Apps Script site and its "AuleArch — الموقع والتسعير" sheet
 // (Portfolio + Settings tabs). Nothing here is invented; anything to confirm is marked TODO.
@@ -41,6 +43,7 @@ export const nav = {
     { href: "#work", label: "مشاريعنا" },
     { href: "#process", label: "وش تستلم" },
     { href: "#calc", label: "احسب السعر" },
+    ...(guideLive ? [{ href: "#journey", label: "دليل البناء" }] : []),
     { href: "#faq", label: "أسئلة" },
   ],
   cta: "احجز اجتماعك الأول",
@@ -190,6 +193,13 @@ export const offer = {
   title: "أول مفهوم لفيلتك",
   text: "ترسل لنا الصك وطلباتك، ونرسم لك مساقط مبدئية للأرضي والأول والملحق خلال 7 أيام عمل، ونعرضها عليك في اجتماع أونلاين. عجبك؟ نكمل والمبلغ ينخصم من الدفعة الأولى. ما عجبك؟ رسوماتك لك، وما عليك أي التزام.",
   cta: "احسب مبلغ المفهوم لفيلتك",
+};
+
+export const journey = {
+  eyebrow: "دليل البناء",
+  title: "من الأرض لين تسكن",
+  text: "مين يرفع أرضك، ومين يفحص تربتها، وكيف تختار المقاول وتفحص عرضه، ومين يشرف عليه، وبعدها الخزان والتكييف والسمارت هوم والمظلة والمطبخ والأثاث. رتّبناها لك 11 مرحلة.",
+  cta: "افتح الدليل",
 };
 
 export const faq = {
