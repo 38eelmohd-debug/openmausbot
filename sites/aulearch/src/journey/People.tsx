@@ -12,6 +12,7 @@ type Row = {
   google?: Listing;
   offer?: Offer;
   tried?: boolean;
+  brand?: boolean;
 };
 
 const still = () => () => {};
@@ -62,9 +63,9 @@ export default function People({ items }: { items: Row[] }) {
           <li key={p.name}>
             <Entry google={p.google}>
               <strong>{p.name}</strong>
-              <span>{p.place}</span>
+              {p.place ? <span>{p.place}</span> : null}
               {p.does ? <span>{p.does}</span> : null}
-              <small>{rated(p.google)}</small>
+              {p.brand ? null : <small>{rated(p.google)}</small>}
             </Entry>
             {p.tried ? (
               <p className="tried">

@@ -76,7 +76,7 @@ function StageBody({ stage, children }: { stage: Stage; children?: React.ReactNo
       {children}
       {people ? (
         <>
-          <h3>{page.peopleTitle}</h3>
+          <h3>{people.some((p) => p.brand) ? page.brandsTitle : page.peopleTitle}</h3>
           {people.length ? <People items={people} /> : <p className="quiet">{page.soon}</p>}
         </>
       ) : null}
@@ -185,7 +185,10 @@ export default function Journey() {
           {stages.map((s, i) => (
             <div key={s.id}>
               {i === 0 || stages[i - 1].phase !== s.phase ? (
-                <p className="phase">{page.phases[s.phase]}</p>
+                <p className="phase">
+                  {page.phases[s.phase]}
+                  <span>{page.phaseNotes[s.phase]}</span>
+                </p>
               ) : null}
               <article id={s.id} className="step">
                 <StageBody stage={s}>

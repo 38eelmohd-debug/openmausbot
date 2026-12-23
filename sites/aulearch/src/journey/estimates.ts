@@ -152,6 +152,80 @@ export const estimators: Record<PricedStage, Estimator> = {
     run: (v) => res(n(v, "area") < 400 ? [7000, 12000] : [12000, 25000]),
     note: "لنظام لاسلكي متوسط: إنارة ومفاتيح وحساسات. نظام KNX السلكي أغلى ويحتاج عرض خاص.",
   },
+  windows: {
+    title: "كم تكلف النوافذ؟",
+    fields: [
+      { id: "glass", kind: "number", label: "مساحة النوافذ", unit: "م²", def: 40, min: 1, max: 500 },
+      {
+        id: "type", kind: "choice", label: "النوع", def: "slide",
+        options: [{ id: "slide", label: "سحاب عادي" }, { id: "hinge", label: "مفصلي عادي" }, { id: "thermal", label: "سحاب عازل دبل" }],
+      },
+    ],
+    // magico-sa.com, 2026 guide.
+    run: (v) => res(times(({ slide: [550, 750], hinge: [650, 850], thermal: [950, 1250] } as Record<string, Range>)[v.type], n(v, "glass"))),
+    note: "ألمنيوم. اسأل عن التركيب والشبك والشتر، لأنهم ينحسبون لحالهم عند بعض الموردين.",
+  },
+  doors: {
+    title: "كم تكلف الأبواب الداخلية؟",
+    fields: [{ id: "doors", kind: "number", label: "عدد الأبواب", unit: "باب", def: 12, min: 1, max: 60 }],
+    // delmaaljazeera.com price list: plain, carved, glazed and raised WPC doors.
+    run: (v) => res(times([870, 1200], n(v, "doors"))),
+    note: "أبواب WPC من السادة للديكور البارز. اسأل عن التركيب، وباب المدخل الرئيسي ينحسب لحاله.",
+  },
+  railing: {
+    title: "كم يكلف هاندريل الدرج؟",
+    fields: [
+      { id: "run", kind: "number", label: "طول الهاندريل", unit: "متر", def: 10, min: 1, max: 100 },
+      {
+        id: "type", kind: "choice", label: "النوع", def: "glass",
+        options: [
+          { id: "iron", label: "حديد سادة" },
+          { id: "steel", label: "استانلس" },
+          { id: "glass", label: "زجاج سيكوريت" },
+          { id: "frameless", label: "زجاج بدون إطار" },
+        ],
+      },
+    ],
+    // haddaad.com, 2026, installed; frameless from skritsaudi.com (Dammam and Khobar), without installation.
+    run: (v) =>
+      res(
+        times(({ iron: [300, 500], steel: [400, 800], glass: [600, 1200], frameless: [1300, 2000] } as Record<string, Range>)[v.type], n(v, "run")),
+        [],
+        v.type === "frameless" ? "سعر الزجاج بدون إطار ما يشمل التركيب." : undefined,
+      ),
+    note: "قِس طول الدرج المايل مع أي حافة مفتوحة فوق، مو ارتفاع الدور.",
+  },
+  garage: {
+    title: "كم يكلف باب الكراج؟",
+    fields: [
+      { id: "count", kind: "number", label: "عدد الأبواب", unit: "باب", def: 1, min: 1, max: 6 },
+      {
+        id: "type", kind: "choice", label: "النوع", def: "section",
+        options: [{ id: "roll", label: "رول أوتوماتيك" }, { id: "section", label: "سكشنال" }],
+      },
+    ],
+    // mstaml.com guide: automatic roll 3.7 to 4.4 m wide, sectional by size and insulation.
+    run: (v) => res(times(({ roll: [2650, 3600], section: [4300, 8400] } as Record<string, Range>)[v.type], n(v, "count"))),
+    note: "الرول لفتحة عرضها 4 متر تقريباً. اسأل إذا السعر شامل المحرك والتركيب.",
+  },
+  paint: {
+    title: "كم يكلف الدهان؟",
+    fields: [
+      { id: "wall", kind: "number", label: "مساحة الجدران", unit: "م²", def: 1000, min: 10, max: 10000 },
+      {
+        id: "type", kind: "choice", label: "النوع", def: "brand",
+        options: [
+          { id: "eco", label: "داخلي اقتصادي" },
+          { id: "brand", label: "داخلي ماركة معروفة" },
+          { id: "decor", label: "ديكوري" },
+          { id: "profile", label: "بروفايل خارجي" },
+        ],
+      },
+    ],
+    // Interior mzlatnjd.com, exterior profile alittihad.sa, supply and labour.
+    run: (v) => res(times(({ eco: [12, 20], brand: [30, 45], decor: [50, 80], profile: [12, 18] } as Record<string, Range>)[v.type], n(v, "wall"))),
+    note: "مساحة الجدران غير مسطح البيت: اجمع أطوال الجدران واضربها في الارتفاع. السعر مواد مع تنفيذ.",
+  },
   shade: {
     title: "كم تكلف المظلة؟",
     fields: [

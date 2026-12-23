@@ -11,6 +11,11 @@ export type ProviderGroup =
   | "tank"
   | "ac"
   | "smart"
+  | "windows"
+  | "doors"
+  | "railing"
+  | "garage"
+  | "paint"
   | "shade"
   | "trees"
   | "kitchen"
@@ -30,7 +35,11 @@ export type Provider = {
   offer?: Offer;
   /** One of our clients worked with them (Aqeel's word). Never name the client here. */
   tried?: boolean;
+  /** A product brand, not a place to visit: only its name is shown. */
+  brand?: boolean;
 };
+
+const brandName = (name: string): Provider => ({ name, place: "", does: "", brand: true });
 
 export const mapsHref = (g: Listing) => `https://www.google.com/maps?cid=${g.cid}`;
 
@@ -64,6 +73,31 @@ export const providers: Record<Exclude<ProviderGroup, "build">, Provider[]> = {
     { name: "ديار للأنظمة الذكية", place: "الدمام، الشاطئ الشرقي", does: "أتمتة منازل", google: { rating: 5.0, reviews: 2, cid: "11789265380435380130" } },
     { name: "سمارتا", place: "الرياض", does: "أتمتة منازل", google: { rating: 4.8, reviews: 342, cid: "9091027980846187141" } },
   ],
+  windows: [
+    { name: "المعماري السعودية للنوافذ والأبواب", place: "الخبر، شارع الملك عبدالعزيز", does: "نوافذ وأبواب UPVC", google: { rating: 4.5, reviews: 44, cid: "15915271188620058347" } },
+    { name: "مصنع أساس الواجهات للصناعة والألمنيوم", place: "الدمام، الخضرية", does: "نوافذ ألمنيوم", google: { rating: 4.6, reviews: 60, cid: "8331881926491316828" } },
+    { name: "ألمنيوم أدما", place: "الدمام، شارع الخليج", does: "تركيب نوافذ", google: { rating: 4.7, reviews: 70, cid: "15425318188769537514" } },
+    { name: "شركة سدرة الشتر", place: "سيهات، الرابية", does: "شتر وألمنيوم", google: { rating: 5.0, reviews: 132, cid: "14810953308697663958" } },
+  ],
+  doors: [
+    { name: "هاي لاند لأبواب WPC وUPVC", place: "الدمام، غرناطة", does: "أبواب", google: { rating: 4.7, reviews: 309, cid: "18276736653870385091" } },
+    { name: "نرجس الجزيرة لأبواب WPC", place: "الدمام، المزروعية", does: "أبواب", google: { rating: 4.5, reviews: 181, cid: "13783664353914293951" } },
+    { name: "سعودي دورز للأبواب والنوافذ الخشبية", place: "الدمام، غرناطة", does: "أبواب ونوافذ خشب", google: { rating: 4.2, reviews: 132, cid: "17564083035363180893" } },
+  ],
+  railing: [
+    { name: "زمكو لإكسسوارات الزجاج والدرابزين", place: "الدمام، الخضرية", does: "درابزين زجاج واستانلس", google: { rating: 4.4, reviews: 154, cid: "1062971811713864012" } },
+    { name: "أندلسية الخليج", place: "سيهات، الكوثر", does: "درابزين زجاج", google: { rating: 5.0, reviews: 82, cid: "14879817645196806603" } },
+    { name: "مصنع سعودي ستيل للصناعة", place: "سيهات، الغدير", does: "تشكيل معادن", google: { rating: 4.2, reviews: 68, cid: "8000209724760607314" } },
+    { name: "Asmetal", place: "الخبر الشمالية", does: "استانلس وحديد وألمنيوم", google: { rating: 4.4, reviews: 22, cid: "11179362692459439686" } },
+    { name: "مجاب لأعمال الزجاج والاستانلس ستيل", place: "الدمام، الخضرية", does: "زجاج واستانلس وحديد", google: { rating: 4.2, reviews: 21, cid: "2925656706095372872" } },
+  ],
+  garage: [
+    { name: "مؤسسة بوابة داري للأبواب الأوتوماتيكية", place: "سيهات، الزهور", does: "مورد أبواب كراج", google: { rating: 4.4, reviews: 36, cid: "859040890253739630" } },
+    { name: "مؤسسة الدعم الخليجي للأبواب الأوتوماتيكية", place: "الدمام، البادية", does: "صيانة أبواب كراج", google: { rating: 5.0, reviews: 108, cid: "4273778631522499231" } },
+    { name: "أنظمتي للأبواب الأوتوماتيكية", place: "الدمام، شارع الملك عبدالعزيز", does: "أبواب كراج وأبواب أوتوماتيكية", google: { rating: 4.3, reviews: 12, cid: "2087634456441941444" } },
+    { name: "شركة رندا للأبواب والنوافذ الأوتوماتيكية", place: "الدمام، الخضرية", does: "مورد أبواب", google: { rating: 4.1, reviews: 17, cid: "719323254184287979" } },
+  ],
+  paint: ["دهانات الجزيرة", "جوتن", "ناشونال", "كابارول", "أوسكار", "عسيب"].map(brandName),
   shade: [
     { name: "مؤسسة مظلة الشرق", place: "الدمام", does: "مورد مظلات", google: { rating: 4.8, reviews: 22, cid: "1012966094686478246" } },
     { name: "مدارات الشرقية للمظلات والبرجولات", place: "الدمام، الخضرية", does: "مظلات وبرجولات", google: { rating: 4.9, reviews: 157, cid: "5022382735015177545" } },
