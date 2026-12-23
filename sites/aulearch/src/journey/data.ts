@@ -367,7 +367,7 @@ export const pick = {
   yesTitle: "يقدمونها",
   askTitle: "ما وضّحوها، اسألهم",
   empty: "ما عندنا أحد هنا بهالمدينة للحين. جرّب كل المدن.",
-  basis: "كل الأسماء عضويتها نشطة في منصة مقاول وقت المراجعة.",
+  basis: "قبل ما توقّع، تأكد إن عضوية المقاول نشطة في منصة مقاول.",
   search: "دوّر على غيرهم في منصة مقاول",
   searchHref: "https://muqawil.org/ar/contractors?region_id=5&activity_id=3",
 };

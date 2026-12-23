@@ -89,11 +89,17 @@ export type Contractor = {
   says: ScopeId[];
   google?: Listing;
   offer?: Offer;
-  /** muqawil.org membership, to recheck that it is still active. Not shown. */
-  id: number;
+  /** muqawil.org membership, to recheck that it is still active. Not shown. Missing = no confirmed match there. */
+  id?: number;
 };
 
 export const contractors: Contractor[] = [
   { name: "ديار وإعمار للمقاولات", city: "الدمام", says: ["materials"], id: 20001766, google: { rating: 4.8, reviews: 20, cid: "5452537482748820025" } },
   { name: "مؤسسة عبدالله حسين المطاوعة للمقاولات", city: "الدمام", says: ["materials", "finish"], id: 20019705, google: { rating: 1.0, reviews: 1, cid: "3418504104511998430" } },
+  { name: "شركة روعة عالم التصميم للمقاولات", city: "الدمام", says: ["finish"], id: 20001556, google: { rating: 4.5, reviews: 46, cid: "1892829401453824331" } },
+  { name: "شركة الأنهر للمقاولات", city: "الدمام", says: [], id: 20021104, google: { rating: 4.1, reviews: 25, cid: "14248158079203761283" } },
+  { name: "شركة تلال الظهران للمقاولات", city: "الخبر", says: [], id: 20001848, google: { rating: 4.6, reviews: 15, cid: "3627653275845226064" } },
+  { name: "شركة إعمار القمة للمقاولات", city: "الدمام", says: [], google: { rating: 5.0, reviews: 5, cid: "7070000480075212821" } },
+  { name: "نايف الموسى للمقاولات", city: "الدمام", says: [], google: { rating: 5.0, reviews: 1, cid: "10060139938470268621" } },
+  { name: "مؤسسة أيمن بن علي المؤمن للمقاولات", city: "الدمام", says: [], id: 20011118 },
 ];

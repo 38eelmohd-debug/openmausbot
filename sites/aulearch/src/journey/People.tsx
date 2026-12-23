@@ -60,7 +60,7 @@ export default function People({ items }: { items: Row[] }) {
           <Entry google={p.google}>
             <strong>{p.name}</strong>
             <span>{p.place}</span>
-            <span>{p.does}</span>
+            {p.does ? <span>{p.does}</span> : null}
             <small>{rated(p.google)}</small>
           </Entry>
           {p.offer && isLive(p.offer, today) ? (
