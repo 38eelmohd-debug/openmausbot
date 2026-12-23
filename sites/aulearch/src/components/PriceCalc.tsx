@@ -56,7 +56,7 @@ const SHAPES = [
 ];
 const LEVELS = [
   { v: "flat", t: "مستوية" },
-  { v: "slope", t: "منحدر أقل من متر" },
+  { v: "slope", t: "منحدر أقل من مترين" },
   { v: "steep", t: "منحدر أكثر من مترين أو على شارعين" },
 ];
 const WANTS = [
@@ -543,7 +543,9 @@ export default function PriceCalc() {
                   {pricing.payments.map((p, i) => (
                     <tr key={p.label}>
                       <td>
-                        {p.label}{" "}
+                        {pkg === "basic" && i === pricing.payments.length - 1
+                          ? pricing.basicLastPayment
+                          : p.label}{" "}
                         <span dir="ltr">({Math.round(p.pct * 100)}%)</span>
                       </td>
                       <td className="tabular" dir="ltr">

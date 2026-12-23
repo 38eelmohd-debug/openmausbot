@@ -66,6 +66,8 @@ export const pricing = {
     { pct: 0.2, label: "بعد استلام المخططات التنفيذية كاملة" },
     { pct: 0.15, label: "عند البدء بإجراءات الرخصة" },
   ],
+  // The basic package has no permit follow-up, so its last payment is on delivery.
+  basicLastPayment: "عند تسليم الملفات النهائية",
 };
 
 export type Quote = {

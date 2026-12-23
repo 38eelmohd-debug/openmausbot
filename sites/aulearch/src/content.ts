@@ -6,7 +6,7 @@ export const brand = {
   nameAr: "أوليه أرتش",
   nameLatin: "Aulē",
   descriptor: "Architectural Design",
-  tagline: "رفيق التصميم، من الخبر",
+  tagline: "شريكك في رحلة التصميم، من الخبر إلى كل السعودية",
   whatsapp: "966582849517",
   whatsappText: "السلام عليكم، أبغى عرض سعر لتصميم فيلتي",
   calendly: "https://calendly.com/aulearch/1",
@@ -215,7 +215,7 @@ export const closing = {
   steps: [
     "ترسل موقع الأرض ومساحتها",
     "نرد خلال 48 ساعة بتصور مبدئي للتكلفة",
-    "نبدأ المفهوم بدفعة أولى 25٪ فقط",
+    "نبدأ المفهوم الأولي بـ2% من قيمة العقد، وتنخصم من الدفعة الأولى",
   ],
   sitemapTitle: "الصفحة",
   contactTitle: "تواصل",
