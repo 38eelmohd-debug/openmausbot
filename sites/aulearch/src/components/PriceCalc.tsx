@@ -56,7 +56,7 @@ const SHAPES = [
 ];
 const LEVELS = [
   { v: "flat", t: "مستوية" },
-  { v: "slope", t: "منحدر أقل من متر" },
+  { v: "slope", t: "منحدر أقل من مترين" },
   { v: "steep", t: "منحدر أكثر من مترين أو على شارعين" },
 ];
 const WANTS = [
@@ -99,11 +99,31 @@ type Next = (typeof NEXT)[number]["v"];
 
 const STEPS = 7;
 
+const SPECIAL = {
+  area: {
+    lead: "أرض أكبر من 1,000 م²",
+    t: "أرضك أكبر من 1,000 م²، ولها سعر خاص",
+    s: "تواصل معنا ونجهّز لك عرض على قياس مشروعك.",
+  },
+  group: {
+    lead: "مجموعة فلل",
+    t: "لمجموعات الفلل سعر خاص",
+    s: "من فيلتين وأكثر. تواصل معنا ونجهّز لك عرض للمجموعة كاملة.",
+  },
+  value: {
+    lead: "فيلا فوق حد الحاسبة",
+    t: "فيلتك لها سعر خاص",
+    s: "حجمها وتفاصيلها تحتاج عرض مخصص. تواصل معنا ونجهّزه لك.",
+  },
+};
+
 export default function PriceCalc() {
   const [step, setStep] = useState(0);
   const [city, setCity] = useState("");
   const [area, setArea] = useState(600);
+  const [overArea, setOverArea] = useState(false);
   const [units, setUnits] = useState(1);
+  const [group, setGroup] = useState(false);
   const [floors, setFloors] = useState("2.5");
   const [style, setStyle] = useState("modern");
   const [shape, setShape] = useState("regular");
@@ -152,8 +172,21 @@ export default function PriceCalc() {
     };
   }, [area, units, floors, style, shape, level, interior, intArea, pkg]);
 
+  const tooBig = overArea || area > pricing.maxArea;
+  const special = group
+    ? "group"
+    : tooBig
+      ? "area"
+      : result.value > pricing.maxValue
+        ? "value"
+        : null;
+
   const go = (n: number) => {
-    if (step === 2 && n > 2 && area < 150) return;
+    if (step === 2 && n > 2) {
+      if (!overArea && area < 150) return;
+      if (tooBig) n = STEPS;
+    }
+    if (step === 3 && n > 3 && group) n = STEPS;
     setStep(Math.max(0, Math.min(STEPS, n)));
     root.current
       ?.querySelector<HTMLElement>(".calc-stage")
@@ -166,15 +199,21 @@ export default function PriceCalc() {
 
   const floorsText = FLOORS.find((f) => f.v === floors)!.t;
   const styleText = STYLES.find((s) => s.v === style)!.t;
-  const unitsText = UNITS.find((u) => u.v === units)!.t;
+  const unitsText = group ? "مجموعة فلل" : UNITS.find((u) => u.v === units)!.t;
+  const areaText = overArea
+    ? `أكبر من ${fmt(pricing.maxArea)} م²`
+    : `${fmt(area)} م²`;
   const pkgText = pkg === "basic" ? "الأساسية" : "المتكاملة";
 
   async function submit(ev: React.FormEvent<HTMLFormElement>) {
     ev.preventDefault();
     const f = new FormData(ev.currentTarget);
     setStatus("sending");
-    const label =
-      next === "concept"
+    // Area and group skip the later questions, so their defaults are not answers.
+    const skipped = special === "area" || special === "group";
+    const label = special
+      ? `سعر خاص — ${SPECIAL[special].lead}`
+      : next === "concept"
         ? `مفهوم أولي 2% (${fmt(result.concept)} ريال حسب الحاسبة)`
         : next === "contract"
           ? `${pkgText}${result.ia ? ` + داخلي ${result.ia} م²` : ""} — يبغى العقد بهذا السعر`
@@ -185,15 +224,22 @@ export default function PriceCalc() {
       email: f.get("email"),
       website: f.get("website"),
       location: city,
-      area,
-      floors: `${unitsText} — ${floorsText}`,
-      style: styleText,
+      area: overArea ? "" : area,
+      floors: skipped
+        ? group
+          ? unitsText
+          : ""
+        : `${unitsText} — ${floorsText}`,
+      style: skipped ? "" : styleText,
       pkg: label,
-      price: next === "concept" ? result.concept : result.total,
+      price: special ? "" : next === "concept" ? result.concept : result.total,
       details: [
         String(f.get("details") || ""),
         wants.length ? `طلباته من الحاسبة: ${wants.join("، ")}` : "",
-        `الأرض: ${SHAPES.find((s) => s.v === shape)!.t}، ${LEVELS.find((l) => l.v === level)!.t}`,
+        overArea ? `مساحة الأرض: ${areaText}` : "",
+        skipped
+          ? ""
+          : `الأرض: ${SHAPES.find((s) => s.v === shape)!.t}، ${LEVELS.find((l) => l.v === level)!.t}`,
       ]
         .filter(Boolean)
         .join("\n"),
@@ -216,7 +262,17 @@ export default function PriceCalc() {
     }
   }
 
-  const waSummary = `السلام عليكم، أرسلت طلب من الموقع: ${NEXT.find((n) => n.v === next)!.t}. ${city ? city + "، " : ""}أرض ${area} م²، ${unitsText}، ${floorsText}، ${styleText}، الباقة ${pkgText} تقريباً ${fmt(result.total)} ريال.`;
+  const waSpecial = `السلام عليكم، أبغى عرض سعر خاص. ${[
+    city,
+    `أرض ${areaText}`,
+    special === "area" ? "" : unitsText,
+    special === "value" ? `${floorsText}، ${styleText}` : "",
+  ]
+    .filter(Boolean)
+    .join("، ")}.`;
+  const waSummary = special
+    ? waSpecial
+    : `السلام عليكم، أرسلت طلب من الموقع: ${NEXT.find((n) => n.v === next)!.t}. ${city ? city + "، " : ""}أرض ${area} م²، ${unitsText}، ${floorsText}، ${styleText}، الباقة ${pkgText} تقريباً ${fmt(result.total)} ريال.`;
   const wa = `https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(waSummary)}`;
 
   return (
@@ -305,12 +361,26 @@ export default function PriceCalc() {
                     key={a}
                     type="button"
                     className="chip"
-                    aria-pressed={area === a}
-                    onClick={() => pick(setArea, a)}
+                    aria-pressed={!overArea && area === a}
+                    onClick={() => {
+                      setOverArea(false);
+                      pick(setArea, a);
+                    }}
                   >
                     <span dir="ltr">{a} م²</span>
                   </button>
                 ))}
+                <button
+                  type="button"
+                  className="chip"
+                  aria-pressed={overArea}
+                  onClick={() => {
+                    setOverArea(true);
+                    window.setTimeout(() => setStep(STEPS), 160);
+                  }}
+                >
+                  أكبر من {fmt(pricing.maxArea)} م²
+                </button>
               </div>
               <label className="field">
                 <span>أو اكتب المساحة بالضبط (م²)</span>
@@ -318,18 +388,21 @@ export default function PriceCalc() {
                   type="number"
                   inputMode="numeric"
                   min={150}
-                  value={area || ""}
-                  onChange={(e) =>
+                  value={overArea ? "" : area || ""}
+                  onChange={(e) => {
+                    setOverArea(false);
                     setArea(
                       Math.max(0, Math.min(20000, Number(e.target.value) || 0)),
-                    )
-                  }
+                    );
+                  }}
                 />
               </label>
               <p className="hint">
-                {area > 0 && area < 150
-                  ? "اكتب مساحة 150 م² أو أكثر."
-                  : "المساحة مكتوبة في الصك."}
+                {tooBig
+                  ? "للأراضي الأكبر من 1,000 م² سعر خاص، نجهّزه لك بعد ما تتواصل معنا."
+                  : area > 0 && area < 150
+                    ? "اكتب مساحة 150 م² أو أكثر."
+                    : "المساحة مكتوبة في الصك."}
               </p>
             </fieldset>
           )}
@@ -343,13 +416,28 @@ export default function PriceCalc() {
                     key={u.v}
                     type="button"
                     className="card"
-                    aria-pressed={units === u.v}
-                    onClick={() => pick(setUnits, u.v)}
+                    aria-pressed={!group && units === u.v}
+                    onClick={() => {
+                      setGroup(false);
+                      pick(setUnits, u.v);
+                    }}
                   >
                     <strong>{u.t}</strong>
                     <small>{u.s}</small>
                   </button>
                 ))}
+                <button
+                  type="button"
+                  className="card"
+                  aria-pressed={group}
+                  onClick={() => {
+                    setGroup(true);
+                    window.setTimeout(() => setStep(STEPS), 160);
+                  }}
+                >
+                  <strong>مجموعة فلل</strong>
+                  <small>فيلتين وأكثر، بسعر خاص</small>
+                </button>
               </div>
             </fieldset>
           )}
@@ -481,80 +569,112 @@ export default function PriceCalc() {
 
           {step === STEPS && (
             <div className="calc-step calc-result">
-              <div className="pkgs" role="radiogroup" aria-label="الباقة">
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={pkg === "basic"}
-                  className="pkg"
-                  onClick={() => setPkg("basic")}
-                >
-                  <strong>الباقة الأساسية</strong>
-                  <small>
-                    تصميم معماري، واجهات بتصور ثلاثي الأبعاد، ومخططات تنفيذية
-                    كاملة
-                  </small>
-                  <span className="tabular" dir="ltr">
-                    {fmt(result.basic)}
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={pkg === "integrated"}
-                  className="pkg"
-                  onClick={() => setPkg("integrated")}
-                >
-                  <strong>الباقة المتكاملة</strong>
-                  <small>
-                    نفس الأساسية، ومعها متابعة رخصة البناء حتى تستلمها
-                  </small>
-                  <span className="tabular" dir="ltr">
-                    {result.launch && result.full > result.integrated ? (
-                      <s className="was">{fmt(result.full)}</s>
-                    ) : null}{" "}
-                    {fmt(result.integrated)}
-                  </span>
-                </button>
-              </div>
-              {result.launch ? (
-                <p className="muted launch">{pricing.launch.label}</p>
-              ) : null}
-              <p className="total">
-                <span className="tabular" dir="ltr">
-                  {fmt(result.total)}
-                </span>{" "}
-                ريال تقريباً
-              </p>
-              <p className="muted">
-                النطاق المتوقع من <span dir="ltr">{fmt(result.range[0])}</span>{" "}
-                إلى <span dir="ltr">{fmt(result.range[1])}</span> ريال. مسطح
-                البناء التقديري <span dir="ltr">{fmt(result.gfa)}</span> م²
-                {result.ia ? (
-                  <>
-                    ، ويشمل تصميم داخلي <span dir="ltr">{fmt(result.ia)}</span>{" "}
-                    م²
-                  </>
-                ) : null}
-                .
-              </p>
-              <table className="pay">
-                <tbody>
-                  {pricing.payments.map((p, i) => (
-                    <tr key={p.label}>
-                      <td>
-                        {p.label}{" "}
-                        <span dir="ltr">({Math.round(p.pct * 100)}%)</span>
-                      </td>
-                      <td className="tabular" dir="ltr">
-                        {fmt(paymentAmounts(result.total)[i])}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              {special ? (
+                <div className="calc-special">
+                  <p className="calc-special-title">{SPECIAL[special].t}</p>
+                  <p className="muted">{SPECIAL[special].s}</p>
+                  {status !== "done" ? (
+                    <div className="calc-cta">
+                      <a
+                        className="btn btn-primary btn-lg"
+                        href={wa}
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        تواصل معنا واتساب
+                      </a>
+                      <button
+                        type="button"
+                        className="linkbtn"
+                        onClick={() => go(1)}
+                      >
+                        عدّل إجاباتك
+                      </button>
+                    </div>
+                  ) : null}
+                </div>
+              ) : (
+                <>
+                  <div className="pkgs" role="radiogroup" aria-label="الباقة">
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked={pkg === "basic"}
+                      className="pkg"
+                      onClick={() => setPkg("basic")}
+                    >
+                      <strong>الباقة الأساسية</strong>
+                      <small>
+                        تصميم معماري، واجهات بتصور ثلاثي الأبعاد، ومخططات
+                        تنفيذية كاملة
+                      </small>
+                      <span className="tabular" dir="ltr">
+                        {fmt(result.basic)}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked={pkg === "integrated"}
+                      className="pkg"
+                      onClick={() => setPkg("integrated")}
+                    >
+                      <strong>الباقة المتكاملة</strong>
+                      <small>
+                        نفس الأساسية، ومعها متابعة رخصة البناء حتى تستلمها
+                      </small>
+                      <span className="tabular" dir="ltr">
+                        {result.launch && result.full > result.integrated ? (
+                          <s className="was">{fmt(result.full)}</s>
+                        ) : null}{" "}
+                        {fmt(result.integrated)}
+                      </span>
+                    </button>
+                  </div>
+                  {result.launch ? (
+                    <p className="muted launch">{pricing.launch.label}</p>
+                  ) : null}
+                  <p className="total">
+                    <span className="tabular" dir="ltr">
+                      {fmt(result.total)}
+                    </span>{" "}
+                    ريال تقريباً
+                  </p>
+                  <p className="muted">
+                    النطاق المتوقع من{" "}
+                    <span dir="ltr">{fmt(result.range[0])}</span> إلى{" "}
+                    <span dir="ltr">{fmt(result.range[1])}</span> ريال. مسطح
+                    البناء التقديري <span dir="ltr">{fmt(result.gfa)}</span> م²
+                    {result.ia ? (
+                      <>
+                        ، ويشمل تصميم داخلي{" "}
+                        <span dir="ltr">{fmt(result.ia)}</span> م²
+                      </>
+                    ) : null}
+                    .
+                  </p>
+                  <table className="pay">
+                    <tbody>
+                      {pricing.payments.map((p, i) => (
+                        <tr key={p.label}>
+                          <td>
+                            {pkg === "basic" &&
+                            i === pricing.payments.length - 1
+                              ? pricing.basicLastPayment
+                              : p.label}{" "}
+                            <span dir="ltr">({Math.round(p.pct * 100)}%)</span>
+                          </td>
+                          <td className="tabular" dir="ltr">
+                            {fmt(paymentAmounts(result.total)[i])}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </>
+              )}
 
-              {!locked ? (
+              {!locked && !special ? (
                 <div className="calc-cta">
                   <button
                     type="button"
@@ -589,32 +709,36 @@ export default function PriceCalc() {
                 </div>
               ) : (
                 <form className="calc-form" onSubmit={submit}>
-                  <fieldset>
-                    <legend>وش خطوتك الجاية؟</legend>
-                    <div className="cards">
-                      {NEXT.map((n) => (
-                        <label
-                          key={n.v}
-                          className="card"
-                          data-on={next === n.v || undefined}
-                        >
-                          <input
-                            type="radio"
-                            name="next"
-                            value={n.v}
-                            checked={next === n.v}
-                            onChange={() => setNext(n.v)}
-                          />
-                          <strong>{n.t}</strong>
-                          <small>
-                            {n.v === "concept"
-                              ? `${n.s}: ${fmt(result.concept)} ريال لفيلتك، وتنخصم إذا كمّلت`
-                              : n.s}
-                          </small>
-                        </label>
-                      ))}
-                    </div>
-                  </fieldset>
+                  {special ? (
+                    <p className="sub">أو اترك رقمك ونتواصل معك</p>
+                  ) : (
+                    <fieldset>
+                      <legend>وش خطوتك الجاية؟</legend>
+                      <div className="cards">
+                        {NEXT.map((n) => (
+                          <label
+                            key={n.v}
+                            className="card"
+                            data-on={next === n.v || undefined}
+                          >
+                            <input
+                              type="radio"
+                              name="next"
+                              value={n.v}
+                              checked={next === n.v}
+                              onChange={() => setNext(n.v)}
+                            />
+                            <strong>{n.t}</strong>
+                            <small>
+                              {n.v === "concept"
+                                ? `${n.s}: ${fmt(result.concept)} ريال لفيلتك، وتنخصم إذا كمّلت`
+                                : n.s}
+                            </small>
+                          </label>
+                        ))}
+                      </div>
+                    </fieldset>
+                  )}
                   <div className="form-grid">
                     <label className="field">
                       <span>الاسم *</span>
@@ -649,13 +773,21 @@ export default function PriceCalc() {
                     </label>
                     <label className="field field-wide">
                       <span>
-                        {next === "question" ? "سؤالك *" : "تفاصيل إضافية"}
+                        {special === "group"
+                          ? "كم فيلا؟ وكم مساحة كل أرض؟ *"
+                          : special
+                            ? "تفاصيل مشروعك"
+                            : next === "question"
+                              ? "سؤالك *"
+                              : "تفاصيل إضافية"}
                       </span>
                       <textarea
                         name="details"
                         rows={3}
                         maxLength={1200}
-                        required={next === "question"}
+                        required={
+                          special ? special === "group" : next === "question"
+                        }
                       />
                     </label>
                     <label className="hp" aria-hidden="true">
@@ -670,11 +802,13 @@ export default function PriceCalc() {
                   >
                     {status === "sending"
                       ? "جاري الإرسال"
-                      : next === "concept"
-                        ? "أرسل طلب المفهوم"
-                        : next === "contract"
-                          ? "ثبّت هذا السعر وابدأ"
-                          : "أرسل سؤالك"}
+                      : special
+                        ? "اطلب السعر الخاص"
+                        : next === "concept"
+                          ? "أرسل طلب المفهوم"
+                          : next === "contract"
+                            ? "ثبّت هذا السعر وابدأ"
+                            : "أرسل سؤالك"}
                   </button>
                   {status === "error" ? (
                     <p className="calc-error" role="alert">
@@ -692,10 +826,12 @@ export default function PriceCalc() {
                   ) : null}
                 </form>
               )}
-              <p className="fine">
-                الأسعار تقريبية ولا تشمل رسوم الجهات الحكومية، فحص التربة، الرفع
-                المساحي، أو الإشراف على التنفيذ.
-              </p>
+              {special ? null : (
+                <p className="fine">
+                  الأسعار تقريبية ولا تشمل رسوم الجهات الحكومية، فحص التربة،
+                  الرفع المساحي، أو الإشراف على التنفيذ.
+                </p>
+              )}
             </div>
           )}
 
@@ -712,7 +848,7 @@ export default function PriceCalc() {
                 type="button"
                 className="btn btn-primary"
                 onClick={() => go(step + 1)}
-                disabled={step === 2 && area < 150}
+                disabled={step === 2 && !overArea && area < 150}
               >
                 {step === STEPS - 1 ? "اعرض السعر" : "التالي"}
               </button>
