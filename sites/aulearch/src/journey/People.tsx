@@ -2,14 +2,13 @@
 
 import { useSyncExternalStore } from "react";
 import { page } from "./data";
-import type { Offer } from "./providers";
+import { mapsHref, type Listing, type Offer } from "./providers";
 
 type Row = {
   name: string;
   place: string;
   does: string;
-  href: string;
-  link?: string;
+  google?: Listing;
   offer?: Offer;
   pending?: boolean;
 };
@@ -32,6 +31,22 @@ const dateAr = (iso: string) =>
     timeZone: "UTC",
   });
 
+const rated = (g?: Listing) =>
+  !g ? page.notOnMaps
+  : g.rating ? `${page.rating} ${g.rating.toFixed(1)} ${page.ratingOf} (${g.reviews.toLocaleString("en-US")})`
+  : page.noRating;
+
+/** Google Maps is the only place a name links to. */
+function Entry({ google, children }: { google?: Listing; children: React.ReactNode }) {
+  return google ? (
+    <a className="entry" href={mapsHref(google)} target="_blank" rel="noopener">
+      {children}
+    </a>
+  ) : (
+    <div className="entry">{children}</div>
+  );
+}
+
 export default function People({ items }: { items: Row[] }) {
   // The page is prerendered, so the date is only known in the browser.
   const today = useSyncExternalStore(
@@ -43,15 +58,15 @@ export default function People({ items }: { items: Row[] }) {
     <ul className="people">
       {items.map((p) => (
         <li key={p.name}>
-          <a href={p.href} target="_blank" rel="noopener">
+          <Entry google={p.google}>
             <strong>{p.name}</strong>
             <span>{p.place}</span>
             <span>{p.does}</span>
-            {p.link ? <small>{p.link}</small> : null}
-          </a>
+            <small>{rated(p.google)}</small>
+          </Entry>
           {p.pending ? <span className="pending">{page.pendingTag}</span> : null}
           {p.offer && isLive(p.offer, today) ? (
-            <a className="offer" href={p.offer.href} target="_blank" rel="noopener">
+            <p className="offer">
               <svg viewBox="0 0 20 20" aria-hidden="true">
                 <path d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z" />
               </svg>
@@ -59,7 +74,7 @@ export default function People({ items }: { items: Row[] }) {
                 <b>{page.offerTag}:</b> {p.offer.text}
                 {p.offer.until ? ` (${page.offerUntil} ${dateAr(p.offer.until)})` : ""}
               </span>
-            </a>
+            </p>
           ) : null}
         </li>
       ))}

@@ -235,7 +235,7 @@
 .people {
   list-style: none;
 }
-.people a {
+.entry {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: 16px;
@@ -243,10 +243,10 @@
   border-bottom: 1px solid var(--color-line);
   transition: border-color 200ms var(--ease-out);
 }
-.people a:hover {
+a.entry:hover {
   border-color: var(--color-ink);
 }
-.people a:hover strong {
+a.entry:hover strong {
   text-decoration: underline;
   text-underline-offset: 5px;
   text-decoration-thickness: 1px;
@@ -262,20 +262,19 @@
   text-align: end;
 }
 .people small {
-  font-size: 13px;
-  text-align: end;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-color: #b9ad9b;
-  grid-column: 2;
+  grid-column: 1 / -1;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
 }
 .offer {
-  display: flex !important;
+  display: flex;
+  padding-block: 6px 14px;
+  border-bottom: 1px solid var(--color-line);
   gap: 8px;
   align-items: flex-start;
   font-size: 15px;
 }
-.people li:has(.offer) > a:first-child {
+.people li:has(.offer) > .entry {
   border-bottom: 0;
   padding-bottom: 0;
 }
@@ -664,7 +663,7 @@
   .vs-part,
   .line li::before,
   .line li::after,
-  .people a,
+  .entry,
   .chips button {
     transition: none;
   }

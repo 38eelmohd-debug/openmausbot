@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { pick, scopes, type ScopeId } from "./data";
 import People from "./People";
-import { contractors, recordHref, type Contractor } from "./providers";
+import { contractors, type Contractor } from "./providers";
 
 const cities = [...new Set(contractors.map((c) => c.city))];
 
@@ -17,8 +17,7 @@ const rows = (items: Contractor[]) =>
     name: c.name,
     place: c.city,
     does: [...says(c), ...(c.sakani ? [pick.sakani] : [])].join("، "),
-    href: recordHref(c.id),
-    link: pick.record,
+    google: c.google,
     offer: c.offer,
     pending: c.pending,
   }));
