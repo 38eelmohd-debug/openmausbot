@@ -188,7 +188,8 @@ export default function Rate() {
         `*${g.label}*`,
         ...people.flatMap((p) => {
           const a = answers[p.key];
-          const line = `${a.vote === "up" ? "👍" : "👎"} ${p.name}${p.own ? ` (${copy.message.added})` : ""}`;
+          // Words, not emoji: WhatsApp on Windows turns emoji from a link into "�".
+          const line = `${copy[a.vote!]}: ${p.name}${p.own ? ` (${copy.message.added})` : ""}`;
           return a.note.trim() ? [line, `${copy.message.note}: ${a.note.trim()}`] : [line];
         }),
       ];
