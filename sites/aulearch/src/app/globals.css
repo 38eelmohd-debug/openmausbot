@@ -1332,6 +1332,11 @@ img {
 .pay td:last-child {
   text-align: end;
 }
+.calc-special-title {
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 700;
+  line-height: 1.35;
+}
 .calc-cta {
   display: flex;
   flex-wrap: wrap;

@@ -38,7 +38,7 @@ function sourceOption(s: string) {
 }
 
 function serviceOption(pkg: string) {
-  if (pkg.startsWith("سؤال")) return "أخرى";
+  if (/^(سؤال|سعر خاص)/.test(pkg)) return "أخرى";
   return pkg.includes("الأساسية") ? "فيلا — أساسية" : "فيلا — متكاملة";
 }
 
