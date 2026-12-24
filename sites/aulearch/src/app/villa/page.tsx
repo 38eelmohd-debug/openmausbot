@@ -1,0 +1,74 @@
+/* eslint-disable @next/next/no-img-element -- private pictures come from a signed-in route, not the optimizer */
+import Link from "next/link";
+import { Suspense } from "react";
+import Bar from "@/villa/Bar";
+import { copy, news } from "@/villa/copy";
+import Foot from "@/villa/Foot";
+import Login from "@/villa/Login";
+import { currentOwner, villaOf } from "@/villa/vault";
+import { Plans, Shots } from "@/villa/Viewer";
+
+async function Villa() {
+  const id = await currentOwner();
+  if (!id) return <Login />;
+  const v = await villaOf(id);
+  return (
+    <>
+      <Bar at="project" />
+      <main>
+        <img
+          className="vl-hero"
+          src={`/api/villa/img/${v.hero}`}
+          alt=""
+          draggable={false}
+          style={{ objectFit: v.heroFit, objectPosition: v.heroAt }}
+        />
+        <div className="vl-hi">
+          <div className="wrap">
+            <div>
+              <h1>{copy.dear} {v.name}</h1>
+              <p>{copy.lead}</p>
+            </div>
+            <dl>
+              {v.facts.map(([t, d]) => (
+                <div key={t}>
+                  <dt>{t}</dt>
+                  <dd>{d}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+        <section className="wrap vl-sec">
+          <h2>{copy.plans}</h2>
+          <p>{copy.plansLead}</p>
+          <Plans floors={v.floors} size={v.size} />
+          <p className="vl-note">{v.note ?? copy.note}</p>
+        </section>
+        <section className="vl-shots">
+          <div className="wrap vl-sec">
+            <h2>{v.shotsTitle ?? copy.shots}</h2>
+            <p>{copy.shotsLead}</p>
+            <Shots shots={v.shots} ratio={v.ratio} />
+          </div>
+        </section>
+        <section className="wrap vl-sec vl-tease">
+          <div>
+            <h2>{copy.tease}</h2>
+            <p>{copy.last} {news[0].title}</p>
+          </div>
+          <Link className="btn btn-primary" href="/villa/news">{copy.seeNews}</Link>
+        </section>
+      </main>
+      <Foot />
+    </>
+  );
+}
+
+export default function Page() {
+  return (
+    <Suspense fallback={<div className="vl-wait" />}>
+      <Villa />
+    </Suspense>
+  );
+}

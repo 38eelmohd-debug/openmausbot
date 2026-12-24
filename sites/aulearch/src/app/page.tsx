@@ -1,3 +1,4 @@
+import Link from "next/link";
 import FitWordmark from "@/components/FitWordmark";
 import {
   BackToTop,
@@ -295,6 +296,7 @@ export default function Home() {
         <div className="wrap closing-foot">
           <span>© {brand.nameAr}</span>
           <span>{brand.tagline}</span>
+          <Link href={nav.owners.href}>{nav.owners.label}</Link>
           <span dir="ltr">{brand.descriptor}</span>
           <BackToTop label={closing.top} />
         </div>
