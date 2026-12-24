@@ -44,6 +44,7 @@ export default function Login() {
       </Link>
       <div className="vl-gate-body">
         <div>
+          <p className="vl-gate-kicker">{copy.title}</p>
           <h1>{copy.loginTitle}</h1>
           <p>{copy.loginLead}</p>
         </div>

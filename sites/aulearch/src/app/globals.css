@@ -254,13 +254,17 @@ img {
     opacity 250ms var(--ease-out);
 }
 .nav-owners {
-  font-size: 15px;
-  padding-block: 8px;
-  margin-inline: auto 190px;
-  white-space: nowrap;
+  /* The name is long, so it sits on two lines beside the booking button. */
+  width: 110px;
+  text-wrap: balance;
+  flex-shrink: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  padding-block: 4px;
+  margin-inline: auto 180px;
 }
 /* Below this width the row is full; the footer and the phone menu carry the link. */
-@media (max-width: 1239px) {
+@media (max-width: 1279px) {
   .nav-owners {
     display: none;
   }

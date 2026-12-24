@@ -47,7 +47,7 @@ export const nav = {
     { href: "#faq", label: "أسئلة" },
   ],
   cta: "احجز اجتماعك الأول",
-  owners: { href: "/villa", label: "دخول الملاك" },
+  owners: { href: "/villa", label: "بوابة شركائنا في رحلة التصميم" },
   menu: "القائمة",
   close: "إغلاق القائمة",
   menuTitle: "تنقّل في الصفحة",
