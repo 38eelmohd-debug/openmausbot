@@ -38,6 +38,7 @@ if (new Set(names).size !== names.length) throw new Error("Two owners share a si
 seal("accounts", Buffer.from(JSON.stringify(list)));
 
 for (const { id } of list) {
+  if (id === "studio") continue; // our own account: sees owners' photos, has no villa
   const v = JSON.parse(fs.readFileSync(path.join(src, id, "villa.json"), "utf8"));
   seal(`${id}/villa`, Buffer.from(JSON.stringify(v)));
   for (const f of new Set([v.hero, ...v.shots.map((s) => s[0]), ...v.floors.map((x) => x.img)]))

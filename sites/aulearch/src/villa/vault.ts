@@ -30,6 +30,9 @@ export type Villa = {
 };
 type Account = { id: string; names: string[]; salt: string; hash: string };
 
+/** The studio's own account: sees every owner's stage and photos, has no villa. */
+export const STUDIO = "studio";
+
 export const COOKIE = "aule_villa";
 export const DAYS = 60;
 
@@ -97,6 +100,15 @@ export async function currentOwner() {
   const acc = (await openJson<Account[]>("accounts")).find((x) => x.id === id);
   return acc?.hash.startsWith(ver) ? id : null;
 }
+
+/** Signed-in owner with a villa; the studio account is not one. */
+export async function currentVilla() {
+  const id = await currentOwner();
+  return id === STUDIO ? null : id;
+}
+
+export const ownerIds = async () =>
+  (await openJson<Account[]>("accounts")).map((a) => a.id).filter((id) => id !== STUDIO);
 
 export const villaOf = (id: string) => openJson<Villa>(`${id}/villa`);
 

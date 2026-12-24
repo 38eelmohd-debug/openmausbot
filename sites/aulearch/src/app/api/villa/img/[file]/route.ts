@@ -1,11 +1,11 @@
-import { currentOwner, pictureOf } from "@/villa/vault";
+import { currentVilla, pictureOf } from "@/villa/vault";
 
 export async function GET(
   _: Request,
   { params }: { params: Promise<{ file: string }> },
 ) {
   const { file } = await params;
-  const id = await currentOwner();
+  const id = await currentVilla();
   const pic = id ? await pictureOf(id, file) : null;
   if (!pic) return new Response(null, { status: 404 });
   return new Response(new Uint8Array(pic), {

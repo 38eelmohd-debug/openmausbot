@@ -45,6 +45,10 @@ the plans are stored encrypted (AES-256-GCM) in `owners-data/`, under file names
 - Add or change an owner: edit the private source folder, run
   `OWNERS_KEY=... node scripts/seal-owners.mjs /path/to/source`, commit `owners-data/`. A changed code signs that owner out.
 - News for every owner: `news` in `src/villa/copy.ts`.
+- `/villa/track`: the owner marks the stage the build has reached, which opens its tips, and uploads site photos. Stages and
+  tips are in `src/villa/journey.ts`. Stage and photo list live in Redis; the photos in a **private** Vercel Blob store
+  connected to the project (it sets `BLOB_STORE_ID`). Without a store, uploading is hidden. Previews keep separate records.
+- The `studio` account has no villa: it sees every owner's stage and photos at `/villa`.
 
 ## Games: `/tahaddi` and `/khabeer`
 
