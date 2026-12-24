@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   env: { GUIDE_LIVE: process.env.VERCEL_ENV === "production" ? "" : "1" },
   cacheComponents: true,
   partialPrefetching: true,
+  // The owners' area reads its sealed files at request time.
+  outputFileTracingIncludes: { "/villa/**": ["./owners-data/*.bin"], "/villa": ["./owners-data/*.bin"], "/api/villa/**": ["./owners-data/*.bin"] },
   turbopack: {
     rules: {
       "*.css": {

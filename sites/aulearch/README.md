@@ -36,6 +36,16 @@ node scripts/optimize-images.mjs /path/to/renders
 
 and add the frames to `projects` in `src/content.ts`.
 
+## Owners' area: `/villa`
+
+Each owner signs in with a name and a code and sees their own plans and renders, view only. This repo is public, so
+the plans are stored encrypted (AES-256-GCM) in `owners-data/`, under file names that don't say whose they are.
+`OWNERS_KEY` opens them; it lives in Vercel (Preview and Production) and never here.
+
+- Add or change an owner: edit the private source folder, run
+  `OWNERS_KEY=... node scripts/seal-owners.mjs /path/to/source`, commit `owners-data/`. A changed code signs that owner out.
+- News for every owner: `news` in `src/villa/copy.ts`.
+
 ## Games: `/tahaddi` and `/khabeer`
 
 - `/tahaddi`: «أي منطقة تعرف عمارتها؟», six timed questions opening with a Saudi-series question; every

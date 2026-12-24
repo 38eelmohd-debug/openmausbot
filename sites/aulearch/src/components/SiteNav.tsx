@@ -162,6 +162,9 @@ export default function SiteNav() {
             ))}
             <span ref={marker} className="nav-marker" aria-hidden="true" />
           </nav>
+          <a className="nav-owners" href={nav.owners.href}>
+            {nav.owners.label}
+          </a>
           <span className="nav-now" aria-hidden="true">
             {active >= 0 ? (
               <>
@@ -239,6 +242,9 @@ export default function SiteNav() {
               rel="noopener"
             >
               {nav.cta}
+            </a>
+            <a className="btn btn-ghost-light" href={nav.owners.href}>
+              {nav.owners.label}
             </a>
             <ul className="menu-socials">
               {brand.socials.map((s) => (

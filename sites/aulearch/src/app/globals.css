@@ -253,6 +253,18 @@ img {
     width 450ms var(--ease-out),
     opacity 250ms var(--ease-out);
 }
+.nav-owners {
+  font-size: 15px;
+  padding-block: 8px;
+  margin-inline: auto 190px;
+  white-space: nowrap;
+}
+/* Below this width the row is full; the footer and the phone menu carry the link. */
+@media (max-width: 1239px) {
+  .nav-owners {
+    display: none;
+  }
+}
 .nav-now,
 .nav-toggle {
   display: none;
