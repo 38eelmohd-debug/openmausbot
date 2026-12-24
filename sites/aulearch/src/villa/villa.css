@@ -319,6 +319,171 @@
   align-items: center;
 }
 
+/* Follow-up: the ten stages */
+.vl-where {
+  border-bottom: 1px solid var(--color-line);
+}
+.vl-where .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 32px;
+}
+.vl-where h2 {
+  font-size: 26px;
+}
+.vl-track h1 + p,
+.vl-studio h1 + p {
+  margin-top: 6px;
+  color: var(--color-ink-2);
+}
+.vl-warn {
+  font-weight: 600;
+  margin-top: 12px;
+}
+.vl-warn:empty {
+  display: none;
+}
+.vl-steps {
+  margin-top: 36px;
+  border-top: 1px solid var(--color-line);
+}
+.vl-steps > li {
+  border-bottom: 1px solid var(--color-line);
+}
+.vl-steps > li[data-state="now"] {
+  background: #fff;
+  box-shadow: inset -4px 0 var(--color-clay);
+}
+.vl-step-head {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 4px 20px;
+  align-items: center;
+  padding: 22px 24px;
+}
+.vl-step-n {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.vl-steps li[data-state="next"] .vl-step-n {
+  color: #8a8a8a;
+}
+.vl-steps h2 {
+  font-size: 22px;
+}
+.vl-steps h2 button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-color: var(--color-line);
+  text-underline-offset: 7px;
+}
+.vl-step-state {
+  font-size: 14px;
+  color: var(--color-ink-2);
+}
+.vl-step-head .vl-line-btn {
+  margin: 0;
+}
+.vl-text-btn {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.vl-step-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 36px 56px;
+  padding: 12px 108px 36px 24px;
+}
+.vl-step-body h3 {
+  font-size: 17px;
+  font-weight: 700;
+}
+.vl-step-body dl > div {
+  padding-block: 14px;
+  border-bottom: 1px solid var(--color-line);
+}
+.vl-step-body dt {
+  font-weight: 700;
+  font-size: 18px;
+}
+.vl-extra {
+  margin-top: 14px;
+  color: var(--color-ink-2);
+}
+.vl-photos ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.vl-photos li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+.vl-photo {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--color-line);
+}
+.vl-photo img,
+.vl-studio-pics img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.vl-add {
+  margin-top: 16px;
+  position: relative;
+  cursor: pointer;
+}
+.vl-add input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.vl-add:focus-within {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+.vl-add[aria-disabled="true"] {
+  opacity: 0.7;
+}
+.vl-studio section {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-line);
+}
+.vl-studio-pics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.vl-studio-pics span {
+  display: block;
+  font-size: 14px;
+  padding-top: 6px;
+}
+
 /* News */
 .vl-news ul {
   margin-top: 36px;
@@ -408,6 +573,7 @@
 
 @media (max-width: 800px) {
   .vl-gate-body,
+  .vl-step-body,
   .vl-hi .wrap,
   .vl-news li {
     grid-template-columns: minmax(0, 1fr);
@@ -416,6 +582,22 @@
     margin-block: 24px auto;
     padding-block: 24px;
     gap: 32px;
+  }
+  .vl-step-head {
+    grid-template-columns: 40px minmax(0, 1fr);
+    padding: 18px 16px;
+  }
+  .vl-step-head > button {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .vl-step-n {
+    align-self: start;
+    font-size: 30px;
+    padding-top: 6px;
+  }
+  .vl-step-body {
+    padding: 4px 16px 28px;
   }
   .vl-map {
     display: flex;
@@ -442,7 +624,8 @@
     display: none;
   }
   .vl-bar nav > * {
-    padding-inline: 10px;
+    padding-inline: 8px;
+    font-size: 15px;
   }
   .vl-tabs button {
     flex: 1;

@@ -5,13 +5,19 @@ import Bar from "@/villa/Bar";
 import { copy, news } from "@/villa/copy";
 import Foot from "@/villa/Foot";
 import Login from "@/villa/Login";
-import { currentOwner, villaOf } from "@/villa/vault";
+import { steps } from "@/villa/journey";
+import { track } from "@/villa/journey-copy";
+import { progressOf } from "@/villa/progress";
+import Studio from "@/villa/Studio";
+import { currentOwner, STUDIO, villaOf } from "@/villa/vault";
 import { Plans, Shots } from "@/villa/Viewer";
 
 async function Villa() {
   const id = await currentOwner();
   if (!id) return <Login />;
+  if (id === STUDIO) return <Studio />;
   const v = await villaOf(id);
+  const step = await progressOf(id).then((p) => p.step, () => 0);
   return (
     <>
       <Bar at="project" />
@@ -39,6 +45,15 @@ async function Villa() {
             </dl>
           </div>
         </div>
+        <section className="vl-where">
+          <div className="wrap">
+            <div>
+              <h2>{track.title}</h2>
+              <p>{step ? `${track.at(step)}: ${steps[step - 1].name}` : track.teaseNew}</p>
+            </div>
+            <Link className="btn btn-primary" href="/villa/track">{track.open}</Link>
+          </div>
+        </section>
         <section className="wrap vl-sec">
           <h2>{copy.plans}</h2>
           <p>{copy.plansLead}</p>

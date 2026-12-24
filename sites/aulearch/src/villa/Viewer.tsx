@@ -6,9 +6,9 @@ import { copy } from "./copy";
 import type { Floor } from "./vault";
 
 const src = (file: string) => `/api/villa/img/${file}`;
-type Pic = { src: string; title: string; zoom: number };
+export type Pic = { src: string; title: string; zoom: number };
 
-function Zoom({ pic, onClose }: { pic: Pic; onClose: () => void }) {
+export function Zoom({ pic, onClose }: { pic: Pic; onClose: () => void }) {
   const box = useRef<HTMLDialogElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const img = useRef<HTMLImageElement>(null);

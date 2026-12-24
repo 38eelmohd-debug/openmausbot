@@ -71,6 +71,8 @@ export const news: News[] = [
 ];
 
 const months = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+/** A saved moment, as its day in Saudi Arabia. */
+export const dayAt = (ms: number) => day(new Date(ms + 3 * 3600e3).toISOString().slice(0, 10));
 export const day = (iso: string) => {
   const [y, m, d] = iso.split("-").map(Number);
   return `${d} ${months[m - 1]} ${y}`;
