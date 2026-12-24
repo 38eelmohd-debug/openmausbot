@@ -54,6 +54,11 @@
   color: #d8d8d8;
   max-width: 44ch;
 }
+.vl-gate-body .vl-gate-kicker {
+  margin: 0 0 12px;
+  font-weight: 600;
+  color: #fff;
+}
 .vl-gate form {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
