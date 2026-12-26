@@ -2,13 +2,16 @@
 /* eslint-disable @next/next/no-img-element -- private pictures come from a signed-in route, not the optimizer */
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition, type ChangeEvent } from "react";
-import { track } from "./journey-copy";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { percent, STEPS, track } from "./journey-copy";
+import { shareCard } from "./share";
+import Sketch, { partState, type PartState } from "./Sketch";
 import { Zoom, type Pic } from "./Viewer";
 
 export type StepView = {
   name: string;
   what: string;
+  checks: [string, string, string] | null;
   shoot: string[];
   since: string | null;
   tips: [string, string][] | null;
@@ -108,76 +111,212 @@ function Photos({ n, step, canUpload }: { n: number; step: StepView; canUpload: 
   );
 }
 
-export default function Steps({ at, steps, canUpload }: { at: number; steps: StepView[]; canUpload: boolean }) {
-  const router = useRouter();
-  const [open, setOpen] = useState(at);
-  const [error, setError] = useState("");
-  const [pending, start] = useTransition();
+const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const reach = (step: number) =>
-    start(async () => {
-      const res = await fetch("/api/villa/step", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ step }),
-      }).catch(() => null);
-      setError(res?.ok ? "" : track.errors.net);
-      if (res?.ok) router.refresh();
+/** Follows a number with a short ease, so the percentage rolls instead of jumping. */
+function useRolling(target: number) {
+  const [shown, setShown] = useState(target);
+  const from = useRef(target);
+  useEffect(() => {
+    const start = from.current;
+    const t0 = performance.now();
+    const time = still() ? 1 : 500;
+    let raf = requestAnimationFrame(function tick(t) {
+      const p = Math.min(1, Math.max(0, (t - t0) / time));
+      from.current = start + (target - start) * (1 - (1 - p) ** 3);
+      setShown(from.current);
+      if (p < 1) raf = requestAnimationFrame(tick);
     });
+    return () => cancelAnimationFrame(raf);
+  }, [target]);
+  return Math.round(shown);
+}
+
+export default function Steps({ at, ticked, steps, canUpload }: { at: number; ticked: number[]; steps: StepView[]; canUpload: boolean }) {
+  const router = useRouter();
+  const [ticks, setTicks] = useState(ticked);
+  const [sel, setSel] = useState(at || 1);
+  const [replay, setReplay] = useState<number | null>(null); // parts drawn so far while the house builds itself
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  // Moving to another stage brings that stage's own ticks from the server.
+  const [seen, setSeen] = useState(at);
+  if (seen !== at) {
+    setSeen(at);
+    setTicks(ticked);
+    setSel(at);
+    setBusy(false);
+  }
+  const board = useRef<HTMLDivElement>(null);
+
+  const total = at ? (at - 1) * 3 + ticks.length : 0;
+  useEffect(() => {
+    if (replay === null) return;
+    const t = setTimeout(() => setReplay(replay < total ? replay + 1 : null), replay < total ? 130 : 500);
+    return () => clearTimeout(t);
+  }, [replay, total]);
+
+  const send = async (body: object) => {
+    const res = await fetch("/api/villa/step", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body),
+    }).catch(() => null);
+    setMessage(res?.ok ? "" : track.errors.net);
+    return Boolean(res?.ok);
+  };
+
+  const reach = async (n: number) => {
+    setBusy(true);
+    if (await send({ step: n })) router.refresh();
+    else setBusy(false);
+  };
+  const tick = async (i: number) => {
+    const on = !ticks.includes(i);
+    const flip = (yes: boolean) => setTicks((was) => (yes ? [...was.filter((x) => x !== i), i] : was.filter((x) => x !== i)));
+    flip(on);
+    if (!(await send({ step: at, check: i, on }))) flip(!on);
+  };
+  const pick = (n: number) => {
+    setReplay(null);
+    setSel(n);
+  };
+
+  const all = ticks.length === 3;
+  const built = percent(at, ticks.length);
+  const replayStage = replay === null ? 0 : Math.min(STEPS, Math.floor(replay / 3) + 1);
+  const shown = useRolling(replay === null ? built : replay < total ? percent(replayStage, replay % 3) : built);
+
+  const state = (n: number, i: number): PartState => {
+    if (replay === null) return partState(n, i, at, ticks, sel);
+    const order = (n - 1) * 3 + i;
+    if (order < replay) return partState(n, i, replayStage, [0, 1, 2], 0);
+    return order === replay && order < total ? "now" : "next";
+  };
+
+  const share = async () => {
+    const svg = board.current?.querySelector("svg");
+    if (!svg) return;
+    const kept = await shareCard(svg, built, steps[at - 1].name).catch(() => null);
+    setMessage(kept === null ? track.errors.net : kept ? track.saved : "");
+  };
+
+  const s = steps[sel - 1];
+  const where = sel < at ? "done" : sel === at ? "now" : "next";
+  const covered = steps.filter((x) => x.photos.length).length;
 
   return (
     <>
-      <p role="alert" className="vl-warn">{error}</p>
-      <ol className="vl-steps">
-        {steps.map((s, i) => {
-          const n = i + 1;
-          const state = n < at ? "done" : n === at ? "now" : "next";
-          const shown = open === n && s.tips;
-          return (
-            <li key={s.name} data-state={state}>
-              <div className="vl-step-head">
-                <span className="vl-step-n" aria-hidden="true">{n}</span>
-                <div>
-                  <h2>
-                    {s.tips ? (
-                      <button type="button" aria-expanded={Boolean(shown)} onClick={() => setOpen(shown ? 0 : n)}>{s.name}</button>
-                    ) : (
-                      s.name
-                    )}
-                  </h2>
-                  <p>{s.what}</p>
-                  <p className="vl-step-state">
-                    {state === "now" ? track.now : state === "done" ? track.done : track.locked}
-                    {s.since && state === "now" ? `، ${track.since} ${s.since}` : ""}
-                  </p>
-                </div>
-                {state === "now" ? null : (
-                  <button type="button" className={state === "done" ? "vl-text-btn" : "vl-line-btn"} disabled={pending} onClick={() => reach(n)}>
-                    {state === "done" ? track.back : track.reach}
-                  </button>
-                )}
-              </div>
-              {shown && s.tips ? (
-                <div className="vl-step-body">
-                  <div>
-                    <h3>{track.tips}</h3>
-                    <dl>
-                      {(s.extra ? [...s.tips, s.extra] : s.tips).map(([t, d]) => (
-                        <div key={t}>
-                          <dt>{t}</dt>
-                          <dd>{d}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                    {s.extra || !canUpload ? null : <p className="vl-extra">{track.extraLocked}</p>}
-                  </div>
-                  <Photos n={n} step={s} canUpload={canUpload} />
+      <div className="vl-board">
+        <div className="vl-draw" ref={board}>
+          {at ? (
+            <div className="vl-built">
+              <p>
+                <strong className="vl-pct">{shown}%</strong> <span>{track.built}</span>
+              </p>
+              <p>{track.ahead(at, all)}</p>
+            </div>
+          ) : null}
+          <Sketch state={state} label={track.drawing(built)} onPick={pick} />
+          <ol className="vl-rail" aria-label={track.stages}>
+            {steps.map((x, i) => (
+              <li key={x.name} data-state={i + 1 < at ? "done" : i + 1 === at ? "now" : "next"}>
+                <button type="button" aria-pressed={sel === i + 1} aria-label={`${i + 1}. ${x.name}`} onClick={() => pick(i + 1)}>
+                  {i + 1}
+                </button>
+              </li>
+            ))}
+          </ol>
+          {at ? (
+            <div className="vl-acts">
+              <button type="button" className="vl-line-btn" onClick={() => setReplay(still() ? null : 0)}>{track.play}</button>
+              <button type="button" className="vl-line-btn" onClick={share}>{track.share}</button>
+            </div>
+          ) : null}
+        </div>
+
+        <section className="vl-step" aria-live="polite">
+          <p className="vl-step-state">
+            {track.at(sel)}
+            {where === "done" ? `، ${track.done}` : ""}
+            {where === "now" ? `، ${track.now}${s.since ? ` ${track.since} ${s.since}` : ""}` : ""}
+          </p>
+          <h2>{s.name}</h2>
+          <p>{s.what}</p>
+          {where === "now" && s.checks ? (
+            <div className="vl-checks">
+              <h3>{track.checks}</h3>
+              {s.checks.map((c, i) => (
+                <label key={c}>
+                  <input type="checkbox" checked={ticks.includes(i)} onChange={() => tick(i)} />
+                  <i aria-hidden="true" />
+                  {c}
+                </label>
+              ))}
+              {all ? (
+                <div className="vl-next">
+                  <p>{at < STEPS ? track.stageDone : track.ahead(at, true)}</p>
+                  {at < STEPS ? (
+                    <button type="button" className="btn btn-primary" disabled={busy} onClick={() => reach(at + 1)}>{track.next(steps[at].name)}</button>
+                  ) : null}
                 </div>
               ) : null}
-            </li>
-          );
-        })}
-      </ol>
+            </div>
+          ) : null}
+          {where === "next" ? (
+            <div className="vl-next">
+              <p>{track.locked}</p>
+              <button type="button" className="btn btn-primary" disabled={busy} onClick={() => reach(sel)}>{track.reach}</button>
+            </div>
+          ) : null}
+          <p role="status" className="vl-warn">{message}</p>
+          {s.tips ? (
+            <>
+              <h3>{track.tips}</h3>
+              <dl>
+                {(s.extra ? [...s.tips, s.extra] : s.tips).map(([t, d]) => (
+                  <div key={t}>
+                    <dt>{t}</dt>
+                    <dd>{d}</dd>
+                  </div>
+                ))}
+              </dl>
+              {s.extra || !canUpload ? null : <p className="vl-extra">{track.extraLocked}</p>}
+              <Photos key={sel} n={sel} step={s} canUpload={canUpload} />
+            </>
+          ) : null}
+          {where === "done" ? (
+            <button type="button" className="vl-text-btn" disabled={busy} onClick={() => reach(sel)}>{track.back}</button>
+          ) : null}
+        </section>
+      </div>
+
+      {at ? (
+        <section className="vl-album">
+          <h2>{track.album}</h2>
+          <p>{track.albumLead(covered)}</p>
+          <ol>
+            {steps.map((x, i) => (
+              <li key={x.name}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    pick(i + 1);
+                    board.current?.scrollIntoView({ behavior: still() ? "auto" : "smooth" });
+                  }}
+                >
+                  {x.photos[0] ? (
+                    <img src={`/api/villa/photos/${x.photos[0].id}`} alt="" loading="lazy" />
+                  ) : (
+                    <span className="vl-frame">{track.albumEmpty}</span>
+                  )}
+                  <span>{i + 1}. {x.name}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
     </>
   );
 }

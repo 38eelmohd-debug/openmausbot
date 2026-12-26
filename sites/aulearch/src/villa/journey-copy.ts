@@ -2,12 +2,42 @@
 // the owner has not reached never ship to the browser.
 export const STEPS = 10;
 
+// Each stage's share of the whole build, out of 100. Our own estimate of the work, not of the cost.
+const share = [4, 8, 8, 22, 10, 12, 11, 12, 8, 5];
+
+/** How much of the house is built, with `ticks` of the current stage's three checks done. */
+export const percent = (step: number, ticks: number) =>
+  step ? Math.round(share.slice(0, step - 1).reduce((a, b) => a + b, 0) + (share[step - 1] * ticks) / 3) : 0;
+
+const FRAME = 5; // the shell is complete after this stage
+const left = (n: number) => (n === 1 ? "مرحلة وحدة" : n === 2 ? "مرحلتين" : `${n} مراحل`);
+
 export const track = {
   tab: "المتابعة",
   title: "وين وصل بيتك؟",
-  lead: "اختر مرحلتك، وتنفتح لك نصايحها. وصوّر لنا الشغل عشان نتابع معك.",
-  start: "ما اخترت مرحلتك للحين. اضغط «وصلنا هنا» على المرحلة اللي فيها بيتك اليوم.",
+  lead: "كل ما خلصت شي في الموقع، علّم عليه هنا وشوف بيتك يكتمل.",
+  start: "اختر المرحلة اللي فيها بيتك اليوم، ويبدأ الرسم من عندها.",
   at: (n: number) => `المرحلة ${n} من ${STEPS}`,
+  drawing: (p: number) => `مقطع البيت، مكتمل منه ${p}%`,
+  built: "من بيتك اكتمل",
+  ahead: (step: number, all: boolean) => {
+    if (step === STEPS && all) return "مبروك البيت، الله يجعله عامر بأهله.";
+    const done = all ? step : step - 1;
+    if (done < FRAME) return `باقي ${left(FRAME - done)} ويكتمل العظم.`;
+    return done === FRAME ? "اكتمل العظم. الحين يبدأ التشطيب." : `باقي ${left(STEPS - done)} على السكن.`;
+  },
+  play: "شوف بيتك ينبني",
+  share: "شارك وين وصلنا",
+  shareTitle: "بيتنا وصل",
+  saved: "انحفظت الصورة عندك.",
+  stages: "مراحل البناء",
+  checks: "علّم على اللي خلص",
+  next: (name: string) => `ندخل على: ${name}`,
+  stageDone: "خلصت هالمرحلة، الله يتمم على خير.",
+  album: "ألبوم البيت",
+  albumLead: (n: number) =>
+    n === STEPS ? "عندك صورة من كل مرحلة، من الأرض لين السكن." : `صورة من كل مرحلة، من الأرض لين السكن. عندك ${n} من ${STEPS}.`,
+  albumEmpty: "ما فيه صورة",
   now: "أنت هنا",
   done: "خلصت",
   reach: "وصلنا هنا",
@@ -26,6 +56,7 @@ export const track = {
   sure: "تأكيد الحذف",
   rule: "النصايح عامة وتساعدك تسأل صح. المرجع في موقعك هو المهندس المشرف والمخططات المعتمدة.",
   open: "تابع بيتك",
+  estimate: "النسبة تقديرية حسب حجم الشغل في كل مرحلة، مو حسب التكلفة.",
   teaseNew: "حدد مرحلتك، وتنفتح لك نصايح مهمة لها.",
   errors: {
     type: "هالملف ما قدرنا نقراه كصورة. جرّب صورة ثانية.",

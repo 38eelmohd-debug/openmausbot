@@ -23,6 +23,7 @@ async function Track() {
     return {
       name: s.name,
       what: s.what,
+      checks: open ? s.checks : null,
       shoot: s.shoot,
       since: open && p.since[n] ? dayAt(p.since[n]) : null,
       tips: open ? s.tips : null,
@@ -36,8 +37,8 @@ async function Track() {
       <main className="wrap vl-sec vl-track">
         <h1>{track.title}</h1>
         <p>{p.step ? track.lead : track.start}</p>
-        <Steps key={p.step} at={p.step} steps={view} canUpload={photosReady()} />
-        <p className="vl-note">{track.rule}</p>
+        <Steps at={p.step} ticked={p.ticks} steps={view} canUpload={photosReady()} />
+        <p className="vl-note">{track.rule} {track.estimate}</p>
       </main>
       <Foot />
     </>
