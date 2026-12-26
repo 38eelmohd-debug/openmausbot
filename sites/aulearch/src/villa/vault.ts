@@ -14,12 +14,22 @@ import { connection } from "next/server";
 // sealed by scripts/seal-owners.mjs. OWNERS_KEY opens them and is set in Vercel only.
 
 export type Room = [name: string, m2: number, dims: string, boxes: number[][]];
-export type Floor = { name: string; img: string; rooms: Room[] };
+export type Floor = {
+  name: string;
+  img: string;
+  rooms: Room[];
+  /** Axonometric picture of this floor. Every floor shares one camera, so they stack. */
+  iso?: string;
+  /** Outline of that picture in %, the area that can be pressed. */
+  shape?: [number, number][];
+};
 export type Villa = {
   name: string;
   facts: [string, string][];
   size: [number, number];
   floors: Floor[];
+  /** Dashed corner lines above each floor: x, y on this floor, y on the next, in % of the picture's width. */
+  posts?: [x: number, below: number, above: number][][];
   hero: string;
   heroFit?: "contain";
   heroAt?: string;
@@ -117,6 +127,6 @@ export const villaOf = (id: string) => openJson<Villa>(`${id}/villa`);
 /** One of this owner's own pictures; anything else is null. */
 export async function pictureOf(id: string, file: string) {
   const v = await villaOf(id);
-  const own = [v.hero, ...v.shots.map((s) => s[0]), ...v.floors.map((f) => f.img)];
+  const own = [v.hero, ...v.shots.map((s) => s[0]), ...v.floors.flatMap((f) => (f.iso ? [f.img, f.iso] : [f.img]))];
   return own.includes(file) ? open(`${id}/${file}`) : null;
 }
