@@ -2,7 +2,7 @@
 import Bar from "./Bar";
 import { dayAt } from "./copy";
 import { steps } from "./journey";
-import { studio, track } from "./journey-copy";
+import { percent, studio, track } from "./journey-copy";
 import { progressOf } from "./progress";
 import { ownerIds, villaOf } from "./vault";
 
@@ -25,7 +25,7 @@ export default async function Studio() {
           <section key={o.id}>
             <h2>{o.name}</h2>
             <p>
-              {o.step ? `${track.at(o.step)}: ${steps[o.step - 1].name}` : studio.none}
+              {o.step ? `${percent(o.step, o.ticks.length)}%، ${track.at(o.step)}: ${steps[o.step - 1].name}` : studio.none}
               {o.last ? `، ${studio.last} ${dayAt(o.last)}` : ""}
             </p>
             {o.photos.length ? (

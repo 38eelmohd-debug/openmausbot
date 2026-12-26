@@ -6,8 +6,9 @@ import { copy, news } from "@/villa/copy";
 import Foot from "@/villa/Foot";
 import Login from "@/villa/Login";
 import { steps } from "@/villa/journey";
-import { track } from "@/villa/journey-copy";
+import { percent, track } from "@/villa/journey-copy";
 import { progressOf } from "@/villa/progress";
+import Sketch, { partState } from "@/villa/Sketch";
 import Studio from "@/villa/Studio";
 import { currentOwner, STUDIO, villaOf } from "@/villa/vault";
 import { Plans, Shots } from "@/villa/Viewer";
@@ -17,7 +18,8 @@ async function Villa() {
   if (!id) return <Login />;
   if (id === STUDIO) return <Studio />;
   const v = await villaOf(id);
-  const step = await progressOf(id).then((p) => p.step, () => 0);
+  const { step, ticks } = await progressOf(id).catch(() => ({ step: 0, ticks: [] as number[] }));
+  const built = percent(step, ticks.length);
   return (
     <>
       <Bar at="project" />
@@ -47,11 +49,16 @@ async function Villa() {
         </div>
         <section className="vl-where">
           <div className="wrap">
+            <Sketch
+              label={track.drawing(built)}
+              state={(n, i) => partState(n, i, step, ticks)}
+            />
             <div>
               <h2>{track.title}</h2>
+              {step ? <p className="vl-pct">{built}%</p> : null}
               <p>{step ? `${track.at(step)}: ${steps[step - 1].name}` : track.teaseNew}</p>
+              <Link className="btn btn-primary" href="/villa/track">{track.open}</Link>
             </div>
-            <Link className="btn btn-primary" href="/villa/track">{track.open}</Link>
           </div>
         </section>
         <section className="wrap vl-sec">
