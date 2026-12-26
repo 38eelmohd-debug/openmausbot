@@ -30,6 +30,8 @@ export type Villa = {
   floors: Floor[];
   /** Dashed corner lines above each floor: x, y on this floor, y on the next, in % of the picture's width. */
   posts?: [x: number, below: number, above: number][][];
+  /** Room between two floors in % of the picture's width, for a deep house whose floors would hide each other. */
+  gap?: number;
   hero: string;
   heroFit?: "contain";
   heroAt?: string;

@@ -831,6 +831,10 @@
   font-weight: 700;
   line-height: 1.4;
 }
+/* a deep house reaches further up its picture's right side */
+.vl-iso[data-deep] .vl-iso-name {
+  top: 7%;
+}
 .vl-iso-floor:has(a:hover) .vl-iso-name,
 .vl-iso-floor:has(a:focus-visible) .vl-iso-name {
   text-decoration: underline;
