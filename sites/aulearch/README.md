@@ -49,6 +49,7 @@ the plans are stored encrypted (AES-256-GCM) in `owners-data/`, under file names
   Each check inks in one part of the drawing (`src/villa/Sketch.tsx`); the percentage uses the shares in `journey-copy.ts`. Stages and
   tips are in `src/villa/journey.ts`. Stage and photo list live in Redis; the photos in a **private** Vercel Blob store
   connected to the project (it sets `BLOB_STORE_ID`). Without a store, uploading is hidden. Previews keep separate records.
+- Tips about one owner's own house: `tips` in their `villa.json` (stage number to `[title, text]` pairs). They ship sealed, never in the code.
 - The `studio` account has no villa: it sees every owner's stage and photos at `/villa`.
 
 ## Games: `/tahaddi` and `/khabeer`

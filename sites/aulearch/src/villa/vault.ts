@@ -27,6 +27,8 @@ export type Villa = {
   shotsTitle?: string;
   ratio?: string;
   note?: string;
+  /** Tips about this very house, by stage number. Sealed here because the repo is public. */
+  tips?: Record<string, [title: string, text: string][]>;
 };
 type Account = { id: string; names: string[]; salt: string; hash: string };
 
