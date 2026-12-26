@@ -14,6 +14,8 @@ export type StepView = {
   checks: [string, string, string] | null;
   shoot: string[];
   since: string | null;
+  /** Written for this owner's own plans. */
+  own: [string, string][] | null;
   tips: [string, string][] | null;
   extra: [string, string] | null;
   photos: { id: string; day: string }[];
@@ -111,6 +113,17 @@ function Photos({ n, step, canUpload }: { n: number; step: StepView; canUpload: 
   );
 }
 
+const Tips = ({ list }: { list: [string, string][] }) => (
+  <dl>
+    {list.map(([t, d]) => (
+      <div key={t}>
+        <dt>{t}</dt>
+        <dd>{d}</dd>
+      </div>
+    ))}
+  </dl>
+);
+
 const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Follows a number with a short ease, so the percentage rolls instead of jumping. */
@@ -132,7 +145,7 @@ function useRolling(target: number) {
   return Math.round(shown);
 }
 
-export default function Steps({ at, ticked, steps, canUpload }: { at: number; ticked: number[]; steps: StepView[]; canUpload: boolean }) {
+export default function Steps({ at, ticked, steps, canUpload, personal }: { at: number; ticked: number[]; steps: StepView[]; canUpload: boolean; personal: boolean }) {
   const router = useRouter();
   const [ticks, setTicks] = useState(ticked);
   const [sel, setSel] = useState(at || 1);
@@ -265,22 +278,21 @@ export default function Steps({ at, ticked, steps, canUpload }: { at: number; ti
           ) : null}
           {where === "next" ? (
             <div className="vl-next">
-              <p>{track.locked}</p>
+              <p>{personal ? track.lockedOwn : track.locked}</p>
               <button type="button" className="btn btn-primary" disabled={busy} onClick={() => reach(sel)}>{track.reach}</button>
             </div>
           ) : null}
           <p role="status" className="vl-warn">{message}</p>
           {s.tips ? (
             <>
-              <h3>{track.tips}</h3>
-              <dl>
-                {(s.extra ? [...s.tips, s.extra] : s.tips).map(([t, d]) => (
-                  <div key={t}>
-                    <dt>{t}</dt>
-                    <dd>{d}</dd>
-                  </div>
-                ))}
-              </dl>
+              {s.own ? (
+                <div className="vl-own">
+                  <h3>{track.own}</h3>
+                  <Tips list={s.own} />
+                </div>
+              ) : null}
+              <h3>{s.own ? track.tipsToo : track.tips}</h3>
+              <Tips list={s.extra ? [...s.tips, s.extra] : s.tips} />
               {s.extra || !canUpload ? null : <p className="vl-extra">{track.extraLocked}</p>}
               <Photos key={sel} n={sel} step={s} canUpload={canUpload} />
             </>

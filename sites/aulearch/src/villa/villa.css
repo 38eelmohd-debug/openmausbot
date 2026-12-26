@@ -788,3 +788,15 @@
     padding-inline: 8px;
   }
 }
+/* Tips about this owner's own house: first, and set apart from the general ones. */
+.vl-own {
+  margin-block: 26px 30px;
+  padding: 18px 20px 4px;
+  border: 1.5px solid var(--color-ink);
+}
+.vl-own dl {
+  margin-bottom: 0;
+}
+.vl-own dl > div:last-child {
+  border-bottom: 0;
+}
