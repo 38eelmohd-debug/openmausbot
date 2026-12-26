@@ -41,7 +41,7 @@ for (const { id } of list) {
   if (id === "studio") continue; // our own account: sees owners' photos, has no villa
   const v = JSON.parse(fs.readFileSync(path.join(src, id, "villa.json"), "utf8"));
   seal(`${id}/villa`, Buffer.from(JSON.stringify(v)));
-  for (const f of new Set([v.hero, ...v.shots.map((s) => s[0]), ...v.floors.map((x) => x.img)]))
+  for (const f of new Set([v.hero, ...v.shots.map((s) => s[0]), ...v.floors.flatMap((x) => (x.iso ? [x.img, x.iso] : [x.img]))]))
     seal(`${id}/${f}`, fs.readFileSync(path.join(src, id, f)));
 }
 

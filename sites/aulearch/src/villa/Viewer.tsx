@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- private pictures come from a signed-in route, not the optimizer */
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { copy } from "./copy";
 import type { Floor } from "./vault";
@@ -53,8 +54,10 @@ export function Zoom({ pic, onClose }: { pic: Pic; onClose: () => void }) {
   );
 }
 
-export function Plans({ floors, size }: { floors: Floor[]; size: [number, number] }) {
-  const [at, setAt] = useState(0);
+/** With `page`, each floor has its own page and the tabs are links to them. */
+export function Plans({ floors, size, page }: { floors: Floor[]; size: [number, number]; page?: number }) {
+  const [picked, setAt] = useState(0);
+  const at = page ?? picked;
   const [room, setRoom] = useState(0);
   const [pic, setPic] = useState<Pic | null>(null);
   const floor = floors[at];
@@ -64,7 +67,9 @@ export function Plans({ floors, size }: { floors: Floor[]; size: [number, number
   return (
     <>
       <div className="vl-tabs">
-        {floors.map((f, i) => (
+        {floors.map((f, i) => page !== undefined ? (
+          <Link key={f.img} href={`/villa/plan/${i + 1}`} aria-current={i === at ? "page" : undefined}>{f.name}</Link>
+        ) : (
           <button key={f.img} type="button" aria-pressed={i === at} onClick={() => { setAt(i); setRoom(0); }}>
             {f.name}
           </button>

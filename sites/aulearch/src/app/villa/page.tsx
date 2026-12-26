@@ -8,6 +8,7 @@ import Login from "@/villa/Login";
 import { steps } from "@/villa/journey";
 import { percent, track } from "@/villa/journey-copy";
 import { progressOf } from "@/villa/progress";
+import Stack from "@/villa/Stack";
 import Sketch, { partState } from "@/villa/Sketch";
 import Studio from "@/villa/Studio";
 import { currentOwner, STUDIO, villaOf } from "@/villa/vault";
@@ -20,17 +21,20 @@ async function Villa() {
   const v = await villaOf(id);
   const { step, ticks } = await progressOf(id).catch(() => ({ step: 0, ticks: [] as number[] }));
   const built = percent(step, ticks.length);
+  const hero = (
+    <img
+      className="vl-hero"
+      src={`/api/villa/img/${v.hero}`}
+      alt=""
+      draggable={false}
+      style={{ objectFit: v.heroFit, objectPosition: v.heroAt }}
+    />
+  );
   return (
     <>
       <Bar at="project" />
       <main>
-        <img
-          className="vl-hero"
-          src={`/api/villa/img/${v.hero}`}
-          alt=""
-          draggable={false}
-          style={{ objectFit: v.heroFit, objectPosition: v.heroAt }}
-        />
+        {v.posts ? null : hero}
         <div className="vl-hi">
           <div className="wrap">
             <div>
@@ -47,6 +51,13 @@ async function Villa() {
             </dl>
           </div>
         </div>
+        {/* A redrawn house opens on its floors; the picture follows them. */}
+        {v.posts ? (
+          <>
+            <Stack floors={v.floors} posts={v.posts} />
+            {hero}
+          </>
+        ) : null}
         <section className="vl-where">
           <div className="wrap">
             <Sketch
@@ -61,12 +72,14 @@ async function Villa() {
             </div>
           </div>
         </section>
-        <section className="wrap vl-sec">
-          <h2>{copy.plans}</h2>
-          <p>{copy.plansLead}</p>
-          <Plans floors={v.floors} size={v.size} />
-          <p className="vl-note">{v.note ?? copy.note}</p>
-        </section>
+        {v.posts ? null : (
+          <section className="wrap vl-sec">
+            <h2>{copy.plans}</h2>
+            <p>{copy.plansLead}</p>
+            <Plans floors={v.floors} size={v.size} />
+            <p className="vl-note">{v.note ?? copy.note}</p>
+          </section>
+        )}
         <section className="vl-shots">
           <div className="wrap vl-sec">
             <h2>{v.shotsTitle ?? copy.shots}</h2>
