@@ -6,17 +6,19 @@ import { useEffect, useRef, useState } from "react";
 import { copy } from "./copy";
 import type { Floor, Villa } from "./vault";
 
-// All in % of the picture's width: room between two floors, the empty strip above the top
+// All in % of the picture's width: the usual room between two floors, the empty strip above the top
 // floor's picture that is cut off, and where the ground floor ends inside its picture.
 const GAP = 50;
 const HEAD = 10;
 const END = 80;
 
-export default function Stack({ floors, posts }: { floors: Floor[]; posts: NonNullable<Villa["posts"]> }) {
+type Props = { floors: Floor[]; posts: NonNullable<Villa["posts"]>; gap?: number; note?: string };
+
+export default function Stack({ floors, posts, gap = GAP, note = copy.displayNote }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const last = floors.length - 1;
-  const top = (i: number) => (last - i) * GAP - HEAD;
+  const top = (i: number) => (last - i) * gap - HEAD;
   const tall = top(0) + END;
 
   // The house opens once, when a good part of it is on screen.
@@ -52,12 +54,13 @@ export default function Stack({ floors, posts }: { floors: Floor[]; posts: NonNu
             ))}
           </ul>
           <p className="vl-note"><span className="vl-label">{copy.display}</span></p>
-          <p className="vl-note">{copy.displayNote}</p>
+          <p className="vl-note">{note}</p>
         </div>
         <div
           ref={box}
           className="vl-iso"
           data-open={open || undefined}
+          data-deep={gap > GAP || undefined}
           style={{ aspectRatio: `100 / ${tall}` }}
           onContextMenu={(e) => e.preventDefault()}
         >

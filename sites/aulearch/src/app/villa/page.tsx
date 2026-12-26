@@ -54,7 +54,7 @@ async function Villa() {
         {/* A redrawn house opens on its floors; the picture follows them. */}
         {v.posts ? (
           <>
-            <Stack floors={v.floors} posts={v.posts} />
+            <Stack floors={v.floors} posts={v.posts} gap={v.gap} note={v.note} />
             {hero}
           </>
         ) : null}

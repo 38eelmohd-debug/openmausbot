@@ -46,6 +46,7 @@ the plans are stored encrypted (AES-256-GCM) in `owners-data/`, under file names
   `OWNERS_KEY=... node scripts/seal-owners.mjs /path/to/source`, commit `owners-data/`. A changed code signs that owner out.
 - Floors stacked at `/villa`, each opening `/villa/plan/N`: a house whose `villa.json` has `posts`, and `iso` + `shape` on every floor
   (`src/villa/Stack.tsx`). Its plans are redrawn for display and say so. Houses without them keep the plan viewer on `/villa`.
+  `gap` (default 50) sets the room between floors; a deep plot needs about 66.
 - News for every owner: `news` in `src/villa/copy.ts`.
 - `/villa/track`: the owner marks the stage the build has reached, which opens its tips, ticks off its three checks, and uploads site photos.
   Each check inks in one part of the drawing (`src/villa/Sketch.tsx`); the percentage uses the shares in `journey-copy.ts`. Stages and

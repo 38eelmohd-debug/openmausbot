@@ -26,7 +26,7 @@ async function FloorPlan({ params }: Props) {
         <h1>{v.floors[at].name}</h1>
         <p className="vl-label">{copy.display}</p>
         <Plans key={at} floors={v.floors} size={v.size} page={at} />
-        <p className="vl-note">{copy.displayNote}</p>
+        <p className="vl-note">{v.note ?? copy.displayNote}</p>
       </main>
       <Foot />
     </>
