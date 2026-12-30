@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
+import { OG_IMAGE, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/seo";
 
 const arabic = IBM_Plex_Sans_Arabic({
   variable: "--font-arabic",
@@ -9,9 +10,18 @@ const arabic = IBM_Plex_Sans_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: "أوليه أرتش | استوديو معماري من الخبر إلى كل السعودية",
-  description:
-    "أوليه أرتش، استوديو معماري من الخبر إلى كل السعودية. مخططات كاملة وواجهات ثلاثية الأبعاد ومتابعة الرخصة، وأنت في بيتك.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    siteName: "أوليه أرتش",
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "تصور ثلاثي الأبعاد لفيلا في الدمام صمّمها أوليه أرتش" }],
+    locale: "ar_SA",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION, images: [OG_IMAGE] },
 };
 
 export const viewport: Viewport = { themeColor: "#efefef" };

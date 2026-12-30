@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import FitWordmark from "@/components/FitWordmark";
 import {
@@ -19,6 +20,10 @@ import SocialIcon from "@/components/SocialIcon";
 import WorkReel from "@/components/WorkReel";
 import { brand, closing, faq, nav, offer, register, story } from "@/content";
 import { guideLive } from "@/guide-live";
+import { homeJsonLd, jsonLdString } from "@/lib/seo";
+
+// Only the home page names itself as the canonical address; other routes keep their own.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const whatsapp = `https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(brand.whatsappText)}`;
 
@@ -38,6 +43,7 @@ function Arrow() {
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(homeJsonLd()) }} />
       <ScrollRoot />
       <SiteNav />
 
