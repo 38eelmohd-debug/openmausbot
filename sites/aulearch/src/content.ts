@@ -75,9 +75,11 @@ export const story = {
   body: "أوليه أرتش استوديو معماري يقوده م. عقيل الناصر، معماري ومخطط عمراني من المنطقة الشرقية. تجتمع مع المعماري نفسه أونلاين، وكل تخصص يصممه مهندس معتمد في الهيئة السعودية للمهندسين، ومعهم مكتب معتمد لإصدار الرخصة.",
   facts: [
     // Row 1: track record. Row 2: how we work with you.
-    { value: "+5", label: "فلل صمّمناها ورخّصناها" },
-    { value: "3", label: "مشاريع تحت الإنشاء" },
-    { value: "3", label: "مشاريع اكتمل بناؤها" },
+    // Per Aqeel (Dec 31): 8 projects = 4 built/under construction,
+    // 2 farms with full drawings, 2 at concept stage only.
+    { value: "8", label: "مشاريع صمّمناها" },
+    { value: "6", label: "مشاريع مخططاتها مكتملة" },
+    { value: "4", label: "مشاريع تحت الإنشاء" },
     // 290 completed Calendly bookings since Jun 2023, ~218 h, rounded down.
     { value: "+200", label: "ساعة اجتماعات مع عملائنا" },
     { value: "20", label: "اجتماع أونلاين في العقد" },
