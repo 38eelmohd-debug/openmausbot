@@ -754,7 +754,6 @@ img {
 .wi-title {
   font-size: clamp(20px, 2vw, 28px);
   font-weight: 700;
-  transition: transform 300ms var(--ease-out);
 }
 .wi-place,
 .wi-count {
@@ -782,9 +781,6 @@ img {
   object-fit: cover;
 }
 @media (hover: hover) {
-  .work-index a:hover .wi-title {
-    transform: translateX(-8px);
-  }
   .work-index a:hover .wi-thumb {
     opacity: 1;
     transform: translate3d(0, -50%, 0) scale(1);
@@ -827,7 +823,7 @@ img {
   position: absolute;
   inset: 0;
   aspect-ratio: auto;
-  clip-path: inset(0 0 0 100%);
+  clip-path: inset(100% 0 0 0);
   will-change: clip-path;
 }
 .js .ch-frame:first-child {
@@ -978,7 +974,6 @@ img {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wi-title,
   .wi-thumb {
     transition: none;
   }

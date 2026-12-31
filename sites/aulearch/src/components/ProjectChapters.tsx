@@ -18,7 +18,8 @@ const extra = (n: number) => OPEN + (n - 1) * STEP + HOLD;
 /**
  * One project as a pinned chapter. Scrolling opens its first render from an inset
  * card to full bleed (the same "courtyard opens" idea as the hero), then each next
- * render wipes in from the right, the way an Arabic page turns. Everything is
+ * render rises from below over the last one. All motion runs along the scroll's own
+ * axis, so nothing slides sideways while the visitor scrolls down. Everything is
  * written straight to the elements from the shared rAF loop; React only hears
  * about the active frame index.
  */
@@ -53,14 +54,14 @@ function Chapter({ project, index, total }: { project: Project; index: number; t
       for (let k = 0; k < n; k++) {
         const start = k === 0 ? 0 : (OPEN + (k - 1) * STEP) / e;
         const t = k === 0 ? 1 : smoothstep(range(p, start, start + WIPE / e));
-        if (k > 0) figs[k].style.clipPath = `inset(0 0 0 ${(1 - t) * 100}%)`;
+        if (k > 0) figs[k].style.clipPath = `inset(${(1 - t) * 100}% 0 0 0)`;
         if (t > 0.5) shown = k;
         if (reduced) continue;
-        // The incoming render slides with its wipe; the outgoing one is pushed aside.
+        // The incoming render rises with its reveal; the outgoing one drifts up behind it.
         const next = k + 1 < n ? smoothstep(range(p, (OPEN + k * STEP) / e, (OPEN + k * STEP + WIPE) / e)) : 0;
         const settle = k === 0 ? open : t;
         const scale = lerp(1.22, 1.04, settle) - 0.04 * range(p, start, 1);
-        imgs[k].style.transform = `translate3d(${(1 - t) * 14 - next * 8}%, 0, 0) scale(${scale})`;
+        imgs[k].style.transform = `translate3d(0, ${(1 - t) * 14 - next * 8}%, 0) scale(${scale})`;
       }
 
       if (card.current) {
