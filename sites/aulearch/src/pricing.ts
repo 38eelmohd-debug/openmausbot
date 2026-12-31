@@ -40,12 +40,19 @@ export const pricing = {
   basicMin: 21000,
   launch: {
     factor: 0.9,
-    // Ends after the first 5 signed contracts or on `until`, whichever comes
-    // first: set active to false then (the page is prerendered, so no clock).
+    // Ends on `until`: set active to false then (the page is prerendered, so
+    // no clock). The "first 5 contracts" count was dropped (decision 7, Aqeel,
+    // 31 Dec 2026) in favour of the capacity line below.
     active: true,
     until: "2027-03-31",
-    label: "سعر الإطلاق: خصم 10% لأول 5 عقود أو حتى 31 مارس 2027",
+    label: "سعر الإطلاق: خصم 10% حتى 31 مارس 2027",
   },
+  // Approved capacity wording (decision 7, 31 Dec 2026). Shorter approved
+  // alternative if space is ever tight: «في أوليه أرتش نفضّل نشتغل على عدد
+  // مدروس من الفلل في نفس الوقت، عشان نضمن لكل مالك متابعة مباشرة وتركيز كامل
+  // على تفاصيل بيته.»
+  capacity:
+    "مع التزامنا بمتابعة مشاريع عملائنا القائمة، نفتح المجال لعدد محدود من المشاريع الجديدة في كل فترة؛ عشان تاخذ كل فيلا في أوليه أرتش حقها الكامل من الدراسة والتفاصيل.",
   floors: { "1.5": 1.5, "2": 2, "2.5": 2.5, "3": 3, "3.5": 3.5 } as Record<
     string,
     number

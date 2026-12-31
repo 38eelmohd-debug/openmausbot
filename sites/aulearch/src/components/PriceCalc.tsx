@@ -289,7 +289,7 @@ export default function PriceCalc() {
             <SplitTitle text="كم يكلّف تصميم فيلتك؟" />
           </h2>
           <p className="lead">
-            سعر فيلتك أنت من تسعيرتنا الفعلية، مو رقم عام. 7 أسئلة قصيرة، وبدون
+            سعر فيلتك أنت من تسعيرتنا الفعلية، مو رقم عام. {STEPS - 1} أسئلة قصيرة، وبدون
             ما تعطينا رقم جوالك إلا إذا حبيت.
           </p>
           {step > 0 && step < STEPS ? (
@@ -634,6 +634,7 @@ export default function PriceCalc() {
                   {result.launch ? (
                     <p className="muted launch">{pricing.launch.label}</p>
                   ) : null}
+                  <p className="muted launch">{pricing.capacity}</p>
                   <p className="total">
                     <span className="tabular" dir="ltr">
                       {fmt(result.total)}
@@ -652,6 +653,15 @@ export default function PriceCalc() {
                       </>
                     ) : null}
                     .
+                  </p>
+                  <p className="muted">
+                    تبغى تجرّبنا قبل ما تلتزم؟ المفهوم الأولي بـ
+                    <span dir="ltr">{Math.round(pricing.conceptPct * 100)}%</span>
+                    {" "}من قيمة العقد:{" "}
+                    <strong className="tabular" dir="ltr">
+                      {fmt(result.concept)}
+                    </strong>{" "}
+                    ريال لفيلتك، وينخصم من الدفعة الأولى إذا كمّلت.
                   </p>
                   <table className="pay">
                     <tbody>
