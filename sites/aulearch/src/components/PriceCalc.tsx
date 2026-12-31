@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
+import NumberFlow from "@number-flow/react";
 import SplitTitle from "@/components/SplitTitle";
 import { brand } from "@/content";
 import {
@@ -12,6 +13,17 @@ import {
 } from "@/pricing";
 
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
+
+// Same digits and grouping as fmt(), but the change rolls in when the visitor
+// switches package. Motion is skipped under prefers-reduced-motion.
+const Num = ({ n }: { n: number }) => (
+  <NumberFlow
+    value={Math.round(n)}
+    locales="en-US"
+    format={{ maximumFractionDigits: 0 }}
+    respectMotionPreference
+  />
+);
 
 function readSource() {
   const p = new URLSearchParams(window.location.search);
@@ -637,7 +649,7 @@ export default function PriceCalc() {
                   <p className="muted launch">{pricing.capacity}</p>
                   <p className="total">
                     <span className="tabular" dir="ltr">
-                      {fmt(result.total)}
+                      <Num n={result.total} />
                     </span>{" "}
                     ريال تقريباً
                   </p>
@@ -659,7 +671,7 @@ export default function PriceCalc() {
                     <span dir="ltr">{Math.round(pricing.conceptPct * 100)}%</span>
                     {" "}من قيمة العقد:{" "}
                     <strong className="tabular" dir="ltr">
-                      {fmt(result.concept)}
+                      <Num n={result.concept} />
                     </strong>{" "}
                     ريال لفيلتك، وينخصم من الدفعة الأولى إذا كمّلت.
                   </p>
