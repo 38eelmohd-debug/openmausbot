@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import FactCount from "@/components/FactCount";
 import FitWordmark from "@/components/FitWordmark";
 import {
   BackToTop,
@@ -73,7 +74,7 @@ export default function Home() {
                     style={{ "--i": i } as React.CSSProperties}
                   >
                     <dt className="tabular" dir="ltr">
-                      {fact.value}
+                      <FactCount value={fact.value} delay={(i % 3) * 120} />
                     </dt>
                     <dd>{fact.label}</dd>
                   </div>
