@@ -1,67 +1,45 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import NumberFlow from "@number-flow/react";
+import { useEffect, useRef } from "react";
+import { onFrame, range } from "@/lib/scroll";
 
-// A story fact like "+5" or "200". The server renders the final number, so
-// visitors without JS (and crawlers) see it as written. Once the page
-// hydrates it drops to 0 while the row is still hidden by its reveal, then
-// rolls up to the number the first time the row scrolls into view.
-// Under prefers-reduced-motion it just stays on the final number.
-export default function FactCount({
-  value,
-  delay = 0,
-}: {
-  value: string;
-  delay?: number;
-}) {
+// A fact like "+8" or "200" whose number follows the scroll: 0 as its row
+// comes up from the bottom of the screen, the full value by the time it
+// reaches the middle, and back down again when the visitor scrolls up.
+// The server renders the final number, so visitors without JS and crawlers
+// see it as written; under prefers-reduced-motion it stays on that number.
+export default function FactCount({ value }: { value: string }) {
   const m = value.match(/^(\D*)(\d+)(\D*)$/);
-  const prefix = m?.[1] ?? "";
-  const target = m ? Number(m[2]) : 0;
-  const suffix = m?.[3] ?? "";
-
   const ref = useRef<HTMLSpanElement>(null);
-  const [n, setN] = useState(target);
 
   useEffect(() => {
     const el = ref.current;
     if (!el || !m) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!("IntersectionObserver" in window)) return;
-
-    let t: number | undefined;
-    // Drop to 0 on the next frame, while the row is still hidden by its reveal.
-    const raf = window.requestAnimationFrame(() => setN(0));
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        io.disconnect();
-        t = window.setTimeout(() => setN(target), 250 + delay);
-      },
-      { threshold: 0.6 },
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      window.cancelAnimationFrame(raf);
-      if (t) window.clearTimeout(t);
-    };
+    const [, prefix, digits, suffix] = m;
+    const target = Number(digits);
+    let shown = -1;
+    return onFrame(() => {
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // 0 when the number's top is at the bottom edge, 1 at 55% of the screen.
+      const p = range(vh - rect.top, 0, vh * 0.45);
+      const n = Math.round(target * p);
+      if (n === shown) return;
+      shown = n;
+      el.textContent = `${prefix}${n}${suffix}`;
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [target, delay]);
-
-  if (!m) return <span>{value}</span>;
+  }, [value]);
 
   return (
-    <span ref={ref}>
-      <NumberFlow
-        value={n}
-        prefix={prefix || undefined}
-        suffix={suffix || undefined}
-        locales="en-US"
-        format={{ maximumFractionDigits: 0, useGrouping: false }}
-        respectMotionPreference
-        spinTiming={{ duration: 1400, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }}
-      />
+    <span
+      ref={ref}
+      className="fact-count"
+      // Reserve the final width so the row never shifts while digits grow.
+      style={{ minWidth: `${value.length}ch` }}
+    >
+      {value}
     </span>
   );
 }

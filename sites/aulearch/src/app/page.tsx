@@ -74,7 +74,7 @@ export default function Home() {
                     style={{ "--i": i } as React.CSSProperties}
                   >
                     <dt className="tabular" dir="ltr">
-                      <FactCount value={fact.value} delay={(i % 3) * 120} />
+                      <FactCount value={fact.value} />
                     </dt>
                     <dd>{fact.label}</dd>
                   </div>

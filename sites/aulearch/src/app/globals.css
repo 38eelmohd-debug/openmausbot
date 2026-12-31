@@ -656,11 +656,19 @@ img {
 }
 .facts {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-top: 40px;
 }
+.facts.facts-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 420px;
+}
+.fact-count {
+  display: inline-block;
+  text-align: right;
+}
 /* Each cell carries its own top rule; with no column gap the rules join
-   into one line per row, so two rows read like the original single row. */
+   into one line per row, so wrapped rows on phones keep the same look. */
 .facts div {
   padding-top: 18px;
   padding-bottom: 26px;
@@ -672,11 +680,6 @@ img {
   font-weight: 300;
   line-height: 1.1;
   text-align: right;
-}
-/* NumberFlow pads its digits by 0.25em above and below for the rolling
-   mask; cancel it so the row keeps the height of plain text numbers. */
-.facts dt number-flow-react {
-  margin-block: -0.25em;
 }
 .facts dd {
   font-size: 14px;

@@ -74,7 +74,7 @@ export const story = {
   title: "البيت الخليجي يبدأ من فنائه، واحنا نبدأ من اللي تبغاه أنت",
   body: "أوليه أرتش استوديو معماري يقوده م. عقيل الناصر، معماري ومخطط عمراني من المنطقة الشرقية. تجتمع مع المعماري نفسه أونلاين، وكل تخصص يصممه مهندس معتمد في الهيئة السعودية للمهندسين، ومعهم مكتب معتمد لإصدار الرخصة.",
   facts: [
-    // Row 1: track record. Row 2: how we work with you.
+    // Only attraction facts here; contract terms live in the process section.
     // Per Aqeel (Dec 31): 8 projects = 4 built/under construction,
     // 2 farms with full drawings, 2 at concept stage only.
     { value: "8", label: "مشاريع صمّمناها" },
@@ -82,8 +82,6 @@ export const story = {
     { value: "4", label: "مشاريع تحت الإنشاء" },
     // 290 completed Calendly bookings since Jun 2023, ~218 h, rounded down.
     { value: "+200", label: "ساعة اجتماعات مع عملائنا" },
-    { value: "20", label: "اجتماع أونلاين في العقد" },
-    { value: "45", label: "يوم عمل للمخططات التنفيذية" },
   ],
   chapters: [
     {
@@ -161,6 +159,11 @@ export const process = {
   eyebrow: "وش تستلم",
   title: "من أول اجتماع إلى الرخصة",
   lead: "عقد واحد، سعر واضح قبل أول اجتماع، وعدد اجتماعات مكتوب في العقد. فتعرف متى يخلص التصميم بدل ما يمتد شهور.",
+  // Contract terms, moved here from the story facts at Aqeel's ask (Dec 31).
+  facts: [
+    { value: "20", label: "اجتماع أونلاين في العقد" },
+    { value: "45", label: "يوم عمل للمخططات التنفيذية" },
+  ],
   steps: [
     { when: "الأسبوع الأول", title: "اجتماع المتطلبات", text: "نسمع منك: كم غرفة، وش تحب، وكم ميزانيتك. وتحجز الموعد بنفسك من التقويم." },
     { when: "خلال 10 أيام عمل", title: "الفكرة والمساقط", text: "يوصلك المسقط الأرضي، وبعده باقي الأدوار." },
