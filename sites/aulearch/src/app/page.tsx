@@ -18,7 +18,7 @@ import ProcessPath from "@/components/ProcessPath";
 import ScrollRoot from "@/components/ScrollRoot";
 import SiteNav from "@/components/SiteNav";
 import SocialIcon from "@/components/SocialIcon";
-import WorkReel from "@/components/WorkReel";
+import ProjectChapters from "@/components/ProjectChapters";
 import { brand, closing, faq, nav, offer, register, story } from "@/content";
 import { guideLive } from "@/guide-live";
 import { homeJsonLd, jsonLdString } from "@/lib/seo";
@@ -99,7 +99,7 @@ export default function Home() {
 
         <Ticker />
 
-        <WorkReel />
+        <ProjectChapters />
 
         <ProcessPath />
 

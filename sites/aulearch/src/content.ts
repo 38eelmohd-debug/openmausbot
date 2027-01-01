@@ -102,13 +102,36 @@ export const story = {
   ],
 };
 
-export type Frame = { src: string; alt: string; w: number; h: number };
+// focus: CSS object-position for full-bleed crops (defaults to centre).
+export type Frame = { src: string; alt: string; w: number; h: number; focus?: string };
 export type Project = { code: string; title: string; place: string; style: string; desc: string; frames: Frame[] };
 
-const f = (name: string, alt: string, w: number, h: number): Frame => ({ src: `/projects/${name}`, alt, w, h });
+const f = (name: string, alt: string, w: number, h: number, focus?: string): Frame => ({
+  src: `/projects/${name}`,
+  alt,
+  w,
+  h,
+  focus,
+});
 
-// Order and wording follow the sheet's Portfolio tab.
+// Wording follows the sheet's Portfolio tab. The chalet (Drive folder AU-26012 chalets-01, renders dated Jan 2025)
+// opens the section because the hero already shows the Dammam villa. TODO: confirm the chalet's city with Aqeel;
+// Al-Ahsa comes from the studio's chalet quote of Aug 2024.
 export const projects: Project[] = [
+  {
+    code: "A-04",
+    title: "شاليه في مزرعة",
+    place: "الأحساء",
+    style: "دور أرضي، فناء بالنخيل والمسبح",
+    desc: "مبنى من دور واحد يلتف حول فناء مفتوح فيه المسبح والنخيل، ومظلات للجلسات الخارجية، وسور بإضاءة خطية على الشارع.",
+    frames: [
+      f("20-chalet-courtyard", "الشاليه يلتف حول الفناء: نخيل مضاء من تحت، ومظلة الجلسة الخارجية", 1600, 961, "50% 60%"),
+      f("21-chalet-pool", "المسبح بين النخيل، والمظلة الكبيرة فيها الجلسة والنار", 1600, 961, "40% 55%"),
+      f("22-chalet-aerial", "منظور علوي للمزرعة: المسبح والمسطحات والمظلات والسور", 1600, 961),
+      f("23-chalet-path", "ممر المدخل بين النخيل حتى واجهة الشاليه", 1600, 961, "55% 60%"),
+      f("24-chalet-pergola", "المظلة الخشبية والجلسة الخارجية بين النخيل", 1600, 961, "50% 60%"),
+    ],
+  },
   {
     code: "A-01",
     title: "فيلا في الدمام",
@@ -150,8 +173,10 @@ export const projects: Project[] = [
 
 export const work = {
   eyebrow: "مشاريعنا",
-  title: "فلل صمّمناها في الشرقية",
+  title: "مشاريع صمّمناها في الشرقية",
   note: "كل الصور تصور ثلاثي الأبعاد من مشاريع حقيقية سلّمناها لأصحابها.",
+  lead: "فلل وشاليه، كل مشروع بصوره كاملة. مرّر وشوف كل مشروع يفتح قدامك.",
+  indexLabel: "المشاريع",
   tag: "تصور ثلاثي الأبعاد",
 };
 
