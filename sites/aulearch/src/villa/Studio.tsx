@@ -5,6 +5,7 @@ import { steps } from "./journey";
 import { percent, studio, track } from "./journey-copy";
 import { progressOf } from "./progress";
 import { ownerIds, villaOf } from "./vault";
+import { likeCounts } from "@/lib/likes";
 
 /** What the studio account sees: every owner's stage and photos, latest first. */
 export default async function Studio() {
@@ -15,10 +16,29 @@ export default async function Studio() {
     }),
   );
   owners.sort((a, b) => b.last - a.last);
+  const likes = await likeCounts();
+  const top = Math.max(1, ...likes.map((l) => l.likes));
   return (
     <>
       <Bar />
       <main className="wrap vl-sec vl-studio">
+        <section className="vl-likes">
+          <h2>{studio.likesTitle}</h2>
+          <p>{studio.likesLead}</p>
+          <ol>
+            {[...likes]
+              .sort((a, b) => b.likes - a.likes)
+              .map((l) => (
+                <li key={l.code}>
+                  <span>
+                    {l.title} <small>{l.place}</small>
+                  </span>
+                  <span className="vl-likes-bar" style={{ "--w": `${(l.likes / top) * 100}%` } as React.CSSProperties} />
+                  <b className="tabular">{l.likes}</b>
+                </li>
+              ))}
+          </ol>
+        </section>
         <h1>{studio.title}</h1>
         <p>{studio.lead}</p>
         {owners.map((o) => (

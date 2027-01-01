@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     siteName: "أوليه أرتش",
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "تصور ثلاثي الأبعاد لفيلا في الدمام صمّمها أوليه أرتش" }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "تصور ثلاثي الأبعاد لفيلا الظِّل في الدمام، من تصميم أوليه أرتش" }],
     locale: "ar_SA",
     type: "website",
   },
