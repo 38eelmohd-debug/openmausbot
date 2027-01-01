@@ -114,9 +114,11 @@ const f = (name: string, alt: string, w: number, h: number, focus?: string): Fra
   focus,
 });
 
-// Order and "two best renders per project" set by Aqeel on 31 Dec 2026. Public titles name the city, not the client.
+// Order and "two best renders per project" set by Aqeel on 31 Dec 2026; on 1 Jan 2027 he asked to keep the Khafji
+// villa, to say that projects 1 and 3 follow the East Coast identity, and gave Ajyal, Dhahran for projects 2 and 3.
+// Public titles name the place, not the client.
 // Sources (Drive, 38eelmohd): Dammam travertine villa = AU-25007 renders; Dhahran villa = AU-24006 "Elevation 002";
-// Ajyal villa = AU-24004 presentation PDF (embedded renders are 1364 px wide, no larger copy found);
+// Ajyal villa (Dhahran) = AU-24004 presentation PDF (embedded renders are 1364 px wide, no larger copy found);
 // chalet = AU-26012 chalets-01. The second chalet's Drive folder holds only WhatsApp copies of the first chalet's
 // renders, so it waits for its own renders. TODO: confirm the chalet's city (Al-Ahsa from the Aug 2024 chalet quote).
 export const projects: Project[] = [
@@ -124,8 +126,8 @@ export const projects: Project[] = [
     code: "A-01",
     title: "فيلا في الدمام",
     place: "الدمام",
-    style: "مودرن، حجر ترافرتين وشاشة مثقّبة",
-    desc: "واجهة من حجر الترافرتين مع شاشة مثقّبة تعطي خصوصية للأدوار العلوية، وإضاءة مخفية تبرز الكتل في الليل.",
+    style: "هوية الساحل الشرقي، حجر ترافرتين وشاشة مثقّبة",
+    desc: "تصميم على هوية الساحل الشرقي: واجهة من حجر الترافرتين مع شاشة مثقّبة تعطي خصوصية للأدوار العلوية، وإضاءة مخفية تبرز الكتل في الليل.",
     frames: [
       f("04-dammam-entrance", "مدخل فيلا الدمام: الشاشة المثقّبة فوق الجلسة الخارجية", 1100, 1100),
       f("06-dammam-front", "الواجهة الأمامية لفيلا الدمام في ضوء النهار", 1600, 1600),
@@ -134,7 +136,7 @@ export const projects: Project[] = [
   {
     code: "A-02",
     title: "فيلا في الظهران",
-    place: "الظهران",
+    place: "حي أجيال، الظهران",
     style: "نيوكلاسيك",
     desc: "واجهة نيوكلاسيك متناظرة بأعمدة وكرانيش هادئة، وفتحات طويلة تدخل الضوء الطبيعي للمجالس.",
     frames: [
@@ -145,9 +147,9 @@ export const projects: Project[] = [
   {
     code: "A-03",
     title: "فيلا الحجر والقوس",
-    place: "الدمام",
-    style: "معاصر، حجر طبيعي وخشب",
-    desc: "واجهة من الحجر الطبيعي تتوسطها نافذة مقوّسة بإطار خشبي، تجمع روح البيت السعودي مع خطوط معاصرة، وإضاءة دافئة على السور والمداخل.",
+    place: "حي أجيال، الظهران",
+    style: "هوية الساحل الشرقي، حجر طبيعي وخشب",
+    desc: "تصميم على هوية الساحل الشرقي: واجهة من الحجر الطبيعي تتوسطها نافذة مقوّسة بإطار خشبي، بخطوط معاصرة وإضاءة دافئة على السور والمداخل.",
     frames: [
       f("30-ajyal-dusk", "الفيلا وقت المغرب: النافذة المقوّسة مضاءة فوق المدخل والسور الحجري", 1364, 768),
       f("31-ajyal-day", "منظور جانبي للفيلا في النهار يبيّن الحجر والخشب والكتل", 1364, 768),
@@ -155,6 +157,17 @@ export const projects: Project[] = [
   },
   {
     code: "A-04",
+    title: "فيلا في الخفجي",
+    place: "الخفجي",
+    style: "نيوكلاسيك، إضاءة خطية",
+    desc: "واجهة بيضاء بإطارات بارزة حول النوافذ، وإضاءة خطية تحدد الكتل بعد المغرب.",
+    frames: [
+      f("14-khafji-night", "فيلا الخفجي بعد المغرب بإضاءة خطية حول الكتل", 1600, 1230),
+      f("02-khafji", "زاوية لفيلا الخفجي بإطارات النوافذ البارزة", 1100, 772),
+    ],
+  },
+  {
+    code: "A-05",
     title: "شاليه في مزرعة",
     place: "الأحساء",
     style: "دور أرضي، فناء بالنخيل والمسبح",
