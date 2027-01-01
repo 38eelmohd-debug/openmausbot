@@ -119,8 +119,8 @@ const f = (name: string, alt: string, w: number, h: number, focus?: string): Fra
 // Public titles name the place, not the client.
 // Sources (Drive, 38eelmohd): Dammam travertine villa = AU-25007 renders; Dhahran villa = AU-24006 "Elevation 002";
 // Ajyal villa (Dhahran) = AU-24004 presentation PDF (embedded renders are 1364 px wide, no larger copy found);
-// chalet = AU-26012 chalets-01. The second chalet's Drive folder holds only WhatsApp copies of the first chalet's
-// renders, so it waits for its own renders. TODO: confirm the chalet's city (Al-Ahsa from the Aug 2024 chalet quote).
+// chalet = AU-26012 chalets-01; second chalet = renders Aqeel sent in the chat on 1 Jan 2027 (1280 px).
+// TODO: confirm both chalets' cities (Al-Ahsa from the Aug 2024 chalet quote; the second is left as the Eastern Province).
 export const projects: Project[] = [
   {
     code: "A-01",
@@ -177,13 +177,24 @@ export const projects: Project[] = [
       f("20-chalet-courtyard", "الشاليه يلتف حول الفناء: نخيل مضاء من تحت، ومظلة الجلسة الخارجية", 1600, 961, "50% 60%"),
     ],
   },
+  {
+    code: "A-06",
+    title: "شاليه بجلسة نار غاطسة",
+    place: "المنطقة الشرقية",
+    style: "دور أرضي، مسبح ومظلة دائرية",
+    desc: "شاليه من دور واحد بواجهات زجاجية على الحديقة، حوله مسبح ونافورة ومظلة دائرية فوق جلسة نار غاطسة، وسور بشرائح خشب وإضاءة جدارية.",
+    frames: [
+      f("40-chalet2-house", "واجهة الشاليه الزجاجية على النافورة والحديقة وقت المغرب", 1280, 636, "50% 55%"),
+      f("41-chalet2-firepit", "جلسة النار الغاطسة تحت المظلة الدائرية أمام الشاليه", 1280, 720, "50% 60%"),
+    ],
+  },
 ];
 
 export const work = {
   eyebrow: "مشاريعنا",
   title: "مشاريع صمّمناها في الشرقية",
   note: "كل الصور تصور ثلاثي الأبعاد من مشاريع حقيقية سلّمناها لأصحابها.",
-  lead: "فلل وشاليه صمّمناها لأصحابها. مرّر وشوف كل مشروع يفتح قدامك.",
+  lead: "فلل وشاليهات صمّمناها لأصحابها. مرّر وشوف كل مشروع يفتح قدامك.",
   indexLabel: "المشاريع",
   tag: "تصور ثلاثي الأبعاد",
 };
