@@ -23,8 +23,8 @@ export const brand = {
     {
       id: "tiktok",
       label: "تيك توك",
-      href: "https://www.tiktok.com/@aule_arch",
-      handle: "@aule_arch",
+      href: "https://www.tiktok.com/@aulearch",
+      handle: "@aulearch",
       note: "جولات فيديو داخل التصاميم",
     },
     {
@@ -318,7 +318,7 @@ export const latest: {
   },
   posts: [
     { platform: "instagram", url: "https://www.instagram.com/reel/DgnEpKYpEyZ/" },
-    { platform: "tiktok", url: "https://www.tiktok.com/@aule_arch/video/7716198296431299860" },
+    { platform: "tiktok", url: "https://www.tiktok.com/@aulearch/video/7716198296431299860" },
   ],
 };
 
