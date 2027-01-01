@@ -120,7 +120,8 @@ const f = (name: string, alt: string, w: number, h: number, focus?: string): Fra
 // Sources (Drive, 38eelmohd): Dammam travertine villa = AU-25007 renders; Dhahran villa = AU-24006 "Elevation 002";
 // Ajyal villa (Dhahran) = AU-24004 presentation PDF (embedded renders are 1364 px wide, no larger copy found);
 // chalet = AU-26012 chalets-01; second chalet = renders Aqeel sent in the chat on 1 Jan 2027 (1280 px).
-// TODO: confirm both chalets' cities (Al-Ahsa from the Aug 2024 chalet quote; the second is left as the Eastern Province).
+// Aqeel, 1 Jan 2027: the second chalet is in the same place as the first (shown as Al-Ahsa); the small "AQARCH" mark
+// on its renders is the studio's name before AuleArch.
 export const projects: Project[] = [
   {
     code: "A-01",
@@ -180,7 +181,7 @@ export const projects: Project[] = [
   {
     code: "A-06",
     title: "شاليه بجلسة نار غاطسة",
-    place: "المنطقة الشرقية",
+    place: "الأحساء",
     style: "دور أرضي، مسبح ومظلة دائرية",
     desc: "شاليه من دور واحد بواجهات زجاجية على الحديقة، حوله مسبح ونافورة ومظلة دائرية فوق جلسة نار غاطسة، وسور بشرائح خشب وإضاءة جدارية.",
     frames: [
