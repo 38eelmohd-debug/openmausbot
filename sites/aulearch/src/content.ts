@@ -114,24 +114,12 @@ const f = (name: string, alt: string, w: number, h: number, focus?: string): Fra
   focus,
 });
 
-// Wording follows the sheet's Portfolio tab. The chalet (Drive folder AU-26012 chalets-01, renders dated Jan 2025)
-// opens the section because the hero already shows the Dammam villa. TODO: confirm the chalet's city with Aqeel;
-// Al-Ahsa comes from the studio's chalet quote of Aug 2024.
+// Order and "two best renders per project" set by Aqeel on 31 Dec 2026. Public titles name the city, not the client.
+// Sources (Drive, 38eelmohd): Dammam travertine villa = AU-25007 renders; Dhahran villa = AU-24006 "Elevation 002";
+// Ajyal villa = AU-24004 presentation PDF (embedded renders are 1364 px wide, no larger copy found);
+// chalet = AU-26012 chalets-01. The second chalet's Drive folder holds only WhatsApp copies of the first chalet's
+// renders, so it waits for its own renders. TODO: confirm the chalet's city (Al-Ahsa from the Aug 2024 chalet quote).
 export const projects: Project[] = [
-  {
-    code: "A-04",
-    title: "شاليه في مزرعة",
-    place: "الأحساء",
-    style: "دور أرضي، فناء بالنخيل والمسبح",
-    desc: "مبنى من دور واحد يلتف حول فناء مفتوح فيه المسبح والنخيل، ومظلات للجلسات الخارجية، وسور بإضاءة خطية على الشارع.",
-    frames: [
-      f("20-chalet-courtyard", "الشاليه يلتف حول الفناء: نخيل مضاء من تحت، ومظلة الجلسة الخارجية", 1600, 961, "50% 60%"),
-      f("21-chalet-pool", "المسبح بين النخيل، والمظلة الكبيرة فيها الجلسة والنار", 1600, 961, "40% 55%"),
-      f("22-chalet-aerial", "منظور علوي للمزرعة: المسبح والمسطحات والمظلات والسور", 1600, 961),
-      f("23-chalet-path", "ممر المدخل بين النخيل حتى واجهة الشاليه", 1600, 961, "55% 60%"),
-      f("24-chalet-pergola", "المظلة الخشبية والجلسة الخارجية بين النخيل", 1600, 961, "50% 60%"),
-    ],
-  },
   {
     code: "A-01",
     title: "فيلا في الدمام",
@@ -139,10 +127,8 @@ export const projects: Project[] = [
     style: "مودرن، حجر ترافرتين وشاشة مثقّبة",
     desc: "واجهة من حجر الترافرتين مع شاشة مثقّبة تعطي خصوصية للأدوار العلوية، وإضاءة مخفية تبرز الكتل في الليل.",
     frames: [
-      f("01-dammam", "فيلا الدمام من الأعلى: الحوش والجلسة الخارجية خلف سور الترافرتين", 1100, 1100),
       f("04-dammam-entrance", "مدخل فيلا الدمام: الشاشة المثقّبة فوق الجلسة الخارجية", 1100, 1100),
       f("06-dammam-front", "الواجهة الأمامية لفيلا الدمام في ضوء النهار", 1600, 1600),
-      f("07-dammam-aerial", "منظور علوي لفيلا الدمام يبيّن الفناء الأمامي", 1600, 1600),
     ],
   },
   {
@@ -154,19 +140,28 @@ export const projects: Project[] = [
     frames: [
       f("10-dhahran-front", "الواجهة الأمامية المتناظرة لفيلا الظهران وقت المغرب", 1600, 960),
       f("11-dhahran-side", "واجهة جانبية لفيلا الظهران بإضاءة الكرانيش", 1600, 960),
-      f("12-dhahran-detail", "تفصيل المدخل والأعمدة في فيلا الظهران", 1600, 960),
-      f("13-dhahran-aerial", "منظور علوي لفيلا الظهران: السطح والمسبح والحوش", 1600, 960),
     ],
   },
   {
     code: "A-03",
-    title: "فيلا في الخفجي",
-    place: "الخفجي",
-    style: "نيوكلاسيك، إضاءة خطية",
-    desc: "واجهة بيضاء بإطارات بارزة حول النوافذ، وإضاءة خطية تحدد الكتل بعد المغرب.",
+    title: "فيلا الحجر والقوس",
+    place: "الدمام",
+    style: "معاصر، حجر طبيعي وخشب",
+    desc: "واجهة من الحجر الطبيعي تتوسطها نافذة مقوّسة بإطار خشبي، تجمع روح البيت السعودي مع خطوط معاصرة، وإضاءة دافئة على السور والمداخل.",
     frames: [
-      f("14-khafji-night", "فيلا الخفجي بعد المغرب بإضاءة خطية حول الكتل", 1600, 1230),
-      f("02-khafji", "زاوية لفيلا الخفجي بإطارات النوافذ البارزة", 1100, 772),
+      f("30-ajyal-dusk", "الفيلا وقت المغرب: النافذة المقوّسة مضاءة فوق المدخل والسور الحجري", 1364, 768),
+      f("31-ajyal-day", "منظور جانبي للفيلا في النهار يبيّن الحجر والخشب والكتل", 1364, 768),
+    ],
+  },
+  {
+    code: "A-04",
+    title: "شاليه في مزرعة",
+    place: "الأحساء",
+    style: "دور أرضي، فناء بالنخيل والمسبح",
+    desc: "مبنى من دور واحد يلتف حول فناء مفتوح فيه المسبح والنخيل، ومظلات للجلسات الخارجية، وسور بإضاءة خطية على الشارع.",
+    frames: [
+      f("23-chalet-path", "ممر المدخل بين النخيل حتى واجهة الشاليه", 1600, 961, "55% 60%"),
+      f("20-chalet-courtyard", "الشاليه يلتف حول الفناء: نخيل مضاء من تحت، ومظلة الجلسة الخارجية", 1600, 961, "50% 60%"),
     ],
   },
 ];
@@ -175,7 +170,7 @@ export const work = {
   eyebrow: "مشاريعنا",
   title: "مشاريع صمّمناها في الشرقية",
   note: "كل الصور تصور ثلاثي الأبعاد من مشاريع حقيقية سلّمناها لأصحابها.",
-  lead: "فلل وشاليه، كل مشروع بصوره كاملة. مرّر وشوف كل مشروع يفتح قدامك.",
+  lead: "فلل وشاليه صمّمناها لأصحابها. مرّر وشوف كل مشروع يفتح قدامك.",
   indexLabel: "المشاريع",
   tag: "تصور ثلاثي الأبعاد",
 };
