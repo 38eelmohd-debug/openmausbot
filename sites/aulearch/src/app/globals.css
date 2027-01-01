@@ -656,12 +656,24 @@ img {
 }
 .facts {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-top: 40px;
-  border-top: 1px solid var(--color-line);
 }
+.facts.facts-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 420px;
+}
+.fact-count {
+  display: inline-block;
+  text-align: right;
+}
+/* Each cell carries its own top rule; with no column gap the rules join
+   into one line per row, so wrapped rows on phones keep the same look. */
 .facts div {
   padding-top: 18px;
+  padding-bottom: 26px;
+  padding-inline-end: 12px;
+  border-top: 1px solid var(--color-line);
 }
 .facts dt {
   font-size: clamp(30px, 3vw, 42px);
@@ -705,6 +717,11 @@ img {
   .story-latin,
   .story-gloss {
     text-align: right;
+  }
+}
+@media (max-width: 600px) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

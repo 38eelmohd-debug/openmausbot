@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import FactCount from "@/components/FactCount";
 import SplitTitle from "@/components/SplitTitle";
 import StepIcon from "@/components/StepIcon";
 import { process } from "@/content";
@@ -45,6 +46,16 @@ export default function ProcessPath() {
             <SplitTitle text={process.title} />
           </h2>
           <p className="lead">{process.lead}</p>
+          <dl className="facts facts-2">
+            {process.facts.map((fact) => (
+              <div key={fact.label}>
+                <dt className="tabular" dir="ltr">
+                  <FactCount value={fact.value} />
+                </dt>
+                <dd>{fact.label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
         <div className="process-path">
           <span className="process-rail" aria-hidden="true">
