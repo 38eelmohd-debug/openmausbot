@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { projects, work, type Project } from "@/content";
+import LikeButton from "./LikeButton";
 import { drive, easeOutCubic, lerp, range, smoothstep } from "@/lib/scroll";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -67,6 +68,7 @@ function Chapter({ project, index, total }: { project: Project; index: number; t
       if (card.current) {
         const c = reduced ? 1 : range(open, 0.55, 1);
         card.current.style.opacity = String(c);
+        card.current.style.pointerEvents = c > 0.5 ? "auto" : "none";
         card.current.style.transform = `translate3d(0, ${(1 - c) * 24}px, 0)`;
       }
       bar.current!.style.transform = `scaleX(${p})`;
@@ -124,6 +126,7 @@ function Chapter({ project, index, total }: { project: Project; index: number; t
             {project.place} · {project.style}
           </p>
           <p className="ch-desc">{project.desc}</p>
+          <LikeButton code={project.code} title={project.title} />
           <p className="ch-count" aria-hidden="true">
             <span className="tabular" dir="ltr">
               {pad(active + 1)} / {pad(n)}

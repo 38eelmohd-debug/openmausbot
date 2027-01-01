@@ -86,7 +86,7 @@ export default function HeroStage() {
             <img
               ref={img}
               src="/projects/hero-1600.webp"
-              alt="تصور ثلاثي الأبعاد لفيلا في الدمام بواجهة ترافرتين وشاشة مثقّبة وجلسة خارجية"
+              alt="تصور ثلاثي الأبعاد لفيلا الظِّل في الدمام بواجهة ترافرتين وشاشة مثقّبة وجلسة خارجية"
               width={1600}
               height={1600}
               fetchPriority="high"
